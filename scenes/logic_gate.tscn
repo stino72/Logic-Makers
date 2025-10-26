@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://1ujpgs4h8pjl"]
+
+[ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
+[ext_resource type="Resource" uid="uid://whj06o8sp1ef" path="res://resources/OR gate.tres" id="2_ckfki"]
+
+[node name="LogicGate" type="Sprite2D"]
+script = ExtResource("1_8eqh7")
+logic_gate_data = ExtResource("2_ckfki")
+metadata/_custom_type_script = "uid://cpbxj6r4j3ywe"

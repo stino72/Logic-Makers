@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bp5ihnqk8n7c4"]
+
+[ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
+[ext_resource type="Texture2D" uid="uid://cxiuuap4qxd65" path="res://textures/highlight.png" id="2_7ax4e"]
+
+[node name="build zone" type="Node2D"]
+script = ExtResource("1_6tvb5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Highlight" type="Sprite2D" parent="."]
+z_index = 500
+texture = ExtResource("2_7ax4e")
