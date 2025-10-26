@@ -32,7 +32,8 @@ func _process(_delta: float) -> void:
 			place_line(over_lapping_gate)
 		
 		if Input.is_action_just_pressed("pickup"):
-			pick_up(over_lapping_gate)
+			over_lapping_gate.pick_up()
+			current_gate = over_lapping_gate
 	else:
 		highlight.hide()
 	
@@ -68,10 +69,3 @@ func is_with_in(pos: Vector2, range_array: PackedVector2Array) -> bool:
 	elif pos.y < range_array[0].y or pos.y > range_array[1].y:
 		return false
 	return true
-
-
-func pick_up(gate: LogicGate) -> void:
-	current_gate = gate
-	gate.remove_from_group("Logic gates")
-	gate.is_placed = false
-	gate.z_index = 100

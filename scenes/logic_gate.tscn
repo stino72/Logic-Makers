@@ -1,9 +1,51 @@
-[gd_scene load_steps=3 format=3 uid="uid://1ujpgs4h8pjl"]
+[gd_scene load_steps=6 format=3 uid="uid://1ujpgs4h8pjl"]
 
 [ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
+[ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/OR gate.png" id="1_51qvj"]
 [ext_resource type="Resource" uid="uid://whj06o8sp1ef" path="res://resources/OR gate.tres" id="2_ckfki"]
+[ext_resource type="PackedScene" uid="uid://b656cnrggf56g" path="res://scenes/line connection.tscn" id="5_0cgve"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iqory"]
+size = Vector2(256, 128)
 
 [node name="LogicGate" type="Sprite2D"]
+texture = ExtResource("1_51qvj")
 script = ExtResource("1_8eqh7")
 logic_gate_data = ExtResource("2_ckfki")
 metadata/_custom_type_script = "uid://cpbxj6r4j3ywe"
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="line connection" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(0, -96)
+
+[node name="line connection2" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(63.999996, -96)
+
+[node name="line connection3" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(-63.999996, -96)
+
+[node name="line connection6" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(0, 96)
+rotation = -3.1415925
+
+[node name="line connection7" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(63.999996, 96)
+rotation = -3.1415925
+
+[node name="line connection8" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(-63.999996, 96)
+rotation = -3.1415925
+
+[node name="line connection4" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(-160, 0)
+rotation = -1.5707964
+
+[node name="line connection5" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(160, 0)
+rotation = 1.5707964
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_iqory")

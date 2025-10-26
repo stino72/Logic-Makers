@@ -10,10 +10,13 @@ var is_placed: bool = false
 
 var connected_lines: Array[Line2D]
 
+@onready var node_2d: Node2D = $Node2D
+
 func _ready() -> void:
 	texture = logic_gate_data.texture
 	modulate = placing_color
 	z_index = 100
+	node_2d.hide()
 
 
 func _process(_delta: float) -> void:
@@ -30,6 +33,14 @@ func place() -> void:
 	add_to_group("Logic gates")
 	modulate = Color.WHITE
 	z_index = 10
+	node_2d.show()
+
+
+func pick_up() -> void:
+	is_placed = false
+	remove_from_group("Logic gates")
+	z_index = 100
+	node_2d.hide()
 
 
 func is_overlaping() -> bool:
