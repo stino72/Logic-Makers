@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dh1d5j1srfr60"]
 
 [ext_resource type="Texture2D" uid="uid://xut80oo3w804" path="res://textures/connection line.png" id="1_asxao"]
-[ext_resource type="Script" uid="uid://b2eiooxb8vwh7" path="res://scenes/connection_line.gd" id="2_nvon2"]
+[ext_resource type="Script" uid="uid://b2eiooxb8vwh7" path="res://scripts/connection_line.gd" id="2_nvon2"]
 
 [node name="connection line" type="Line2D"]
 width = 15.0
