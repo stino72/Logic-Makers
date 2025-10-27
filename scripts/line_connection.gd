@@ -3,6 +3,8 @@ extends Sprite2D
 
 var dir: Vector2
 
+var connected_lines: Array[ConnectionLine]
+
 @onready var start_point: Marker2D = $"start point"
 @onready var area_2d: Area2D = $Area2D
 

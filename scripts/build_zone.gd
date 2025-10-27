@@ -33,6 +33,8 @@ func _process(_delta: float) -> void:
 
 
 func gate_edit() -> void:
+	connection_highlight.hide()
+	
 	if current_gate == null and over_lapping_gate:
 		
 		highlight.position = over_lapping_gate.position
@@ -70,12 +72,18 @@ func connection_edit() -> void:
 	
 	if Input.is_action_just_pressed("place"):
 		place_line(over_lapping_connection)
+		return
+	
+	if Input.is_action_just_pressed("delete"):
+		var size: int = over_lapping_connection.connected_lines.size()
+		if size > 0:
+			over_lapping_connection.connected_lines[size - 1].delete()
 
 
 func place_line(conncetion: LineConnection) -> void:
 	if line_start == null:
 		line = CONNECTION_LINE.instantiate()
-		add_child(line)
+		add_child(line, true)
 		line_start = conncetion
 	else:
 		line.create_line(line_start, conncetion)

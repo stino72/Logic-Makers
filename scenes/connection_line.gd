@@ -1,18 +1,30 @@
 class_name ConnectionLine
 extends Line2D
 
-var start_gate: LogicGate
-var end_gate: LogicGate
+var start_point: LineConnection
+var end_point: LineConnection
 
 func create_line(start: LineConnection, end: LineConnection) -> void:
-	print("create_line")
+	start_point = start
+	end_point = end
+	
+	start.connected_lines.append(self)
+	end.connected_lines.append(self)
 	
 	var start_pos: Vector2 = start.global_position
 	var end_pos: Vector2 = end.global_position
 	
 	var flip: bool = roundf(end.dir.abs().x)
 	
-	print(end.dir)
+	match end.dir.round():
+		Vector2.DOWN when start_pos.y > end_pos.y:
+			flip = !flip
+		Vector2.UP when start_pos.y < end_pos.y:
+			flip = !flip
+		Vector2.RIGHT when start_pos.x > end_pos.x:
+			flip = !flip
+		Vector2.LEFT when start_pos.x < end_pos.x:
+			flip = !flip 
 	
 	var center_pos: Vector2 = Vector2(start_pos.x, end_pos.y) if flip else Vector2(end_pos.x, start_pos.y)
 	
@@ -21,5 +33,9 @@ func create_line(start: LineConnection, end: LineConnection) -> void:
 	add_point(center_pos)
 	add_point(end_pos)
 	add_point(end.start_point.global_position)
-	
-	print(points)
+
+
+func delete() -> void:
+	start_point.connected_lines.remove_at(start_point.connected_lines.find(self)) 
+	end_point.connected_lines.remove_at(end_point.connected_lines.find(self))
+	queue_free()
