@@ -1,16 +1,14 @@
+class_name LineConnection
 extends Sprite2D
 
 var dir: Vector2
 
 @onready var start_point: Marker2D = $"start point"
+@onready var area_2d: Area2D = $Area2D
 
 func _ready() -> void:
 	dir = global_position.direction_to(start_point.global_position)
-
-
-func _on_area_2d_mouse_entered() -> void:
-	print("entered ", name)
-
-
-func _on_area_2d_mouse_exited() -> void:
-	print("exited ", name)
+	
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	area_2d.mouse_entered.connect(buildzone._on_line_connection_mouse_entered.bind(self))
+	area_2d.mouse_exited.connect(buildzone._on_line_connection_mouse_exited.bind(self))

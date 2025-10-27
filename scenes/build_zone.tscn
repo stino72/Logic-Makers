@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Texture2D" uid="uid://cxiuuap4qxd65" path="res://textures/highlight.png" id="2_7ax4e"]
 
-[node name="build zone" type="Node2D"]
+[node name="build zone" type="Node2D" groups=["build zone"]]
 script = ExtResource("1_6tvb5")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -11,3 +11,16 @@ script = ExtResource("1_6tvb5")
 [node name="Highlight" type="Sprite2D" parent="."]
 z_index = 500
 texture = ExtResource("2_7ax4e")
+
+[node name="connection highlight" type="Sprite2D" parent="."]
+scale = Vector2(0.161, 0.329)
+texture = ExtResource("2_7ax4e")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1000
+offset_left = -728.0
+offset_top = -400.0
+offset_right = 728.0
+offset_bottom = 488.0
+mouse_filter = 2
+color = Color(0.054220617, 0.07459121, 0.10172378, 1)
