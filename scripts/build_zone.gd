@@ -9,7 +9,6 @@ var over_lapping_gate: LogicGate
 
 var over_lapping_connection: LineConnection
 var line_start: LineConnection
-var line: ConnectionLine
 
 @onready var highlight: Sprite2D = $Highlight
 @onready var connection_highlight: Sprite2D = $"connection highlight"
@@ -22,11 +21,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("new gate") and current_gate == null:
+	if line_start and Input.is_action_just_pressed("delete"):
+		line_start = null
+	
+	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start:
 		_ready()
 		return
 	
-	if over_lapping_gate or current_gate:
+	if (over_lapping_gate or current_gate) and not line_start:
 		gate_edit()
 	elif over_lapping_connection:
 		connection_edit()
@@ -82,12 +84,11 @@ func connection_edit() -> void:
 
 func place_line(conncetion: LineConnection) -> void:
 	if line_start == null:
-		line = CONNECTION_LINE.instantiate()
-		add_child(line, true)
 		line_start = conncetion
-	else:
+	elif line_start.owner != conncetion.owner:
+		var line: ConnectionLine = CONNECTION_LINE.instantiate()
+		add_child(line, true)
 		line.create_line(line_start, conncetion)
-		line = null
 		line_start = null
 
 

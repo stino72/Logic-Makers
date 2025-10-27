@@ -11,12 +11,18 @@ func create_line(start: LineConnection, end: LineConnection) -> void:
 	start.connected_lines.append(self)
 	end.connected_lines.append(self)
 	
-	var start_pos: Vector2 = start.global_position
-	var end_pos: Vector2 = end.global_position
+	upate_line()
+
+
+func upate_line() -> void:
+	clear_points()
 	
-	var flip: bool = roundf(end.dir.abs().x)
+	var start_pos: Vector2 = start_point.global_position
+	var end_pos: Vector2 = end_point.global_position
 	
-	match end.dir.round():
+	var flip: bool = roundf(end_point.dir.abs().x)
+	
+	match end_point.dir.round():
 		Vector2.DOWN when start_pos.y > end_pos.y:
 			flip = !flip
 		Vector2.UP when start_pos.y < end_pos.y:
@@ -28,11 +34,11 @@ func create_line(start: LineConnection, end: LineConnection) -> void:
 	
 	var center_pos: Vector2 = Vector2(start_pos.x, end_pos.y) if flip else Vector2(end_pos.x, start_pos.y)
 	
-	add_point(start.start_point.global_position)
+	add_point(start_point.start_point.global_position)
 	add_point(start_pos)
 	add_point(center_pos)
 	add_point(end_pos)
-	add_point(end.start_point.global_position)
+	add_point(end_point.start_point.global_position)
 
 
 func delete() -> void:

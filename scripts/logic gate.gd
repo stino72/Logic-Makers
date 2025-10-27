@@ -25,6 +25,10 @@ func _process(_delta: float) -> void:
 	position = get_global_mouse_position().snappedf(128)
 	
 	modulate = overlapping_color if is_overlaping() else placing_color
+	
+	for i: LineConnection in node_2d.get_children():
+		for j: ConnectionLine in i.connected_lines:
+			j.upate_line()
 
 
 func place() -> void:
