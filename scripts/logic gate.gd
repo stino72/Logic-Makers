@@ -54,6 +54,13 @@ func pick_up() -> void:
 	area_2d.mouse_exited.disconnect(buildzone._on_logic_gate_mouse_exited)
 
 
+func delete() -> void:
+	for i: LineConnection in node_2d.get_children():
+		for j: ConnectionLine in i.connected_lines:
+			j.delete()
+	queue_free()
+
+
 func is_overlaping() -> bool:
 	for i: Node2D in get_tree().get_nodes_in_group("Logic gates"):
 		if i.position.is_equal_approx(position):

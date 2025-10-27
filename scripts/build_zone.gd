@@ -42,7 +42,7 @@ func gate_edit() -> void:
 		highlight.position = over_lapping_gate.position
 		
 		if Input.is_action_just_pressed("delete"):
-			over_lapping_gate.queue_free()
+			over_lapping_gate.delete()
 			highlight.hide()
 			over_lapping_gate = null
 			return
@@ -57,7 +57,7 @@ func gate_edit() -> void:
 		return
 	
 	if Input.is_action_just_pressed("delete"):
-		current_gate.queue_free()
+		current_gate.delete()
 		current_gate = null
 	
 	if Input.is_action_just_pressed("place") and not current_gate.is_overlaping():
