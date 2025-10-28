@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c16eygq6jofdb"
-path="res://.godot/imported/OR gate.png-4f83fd39debc61e08c79fcde0714eb00.ctex"
+uid="uid://vvj71rop7rtn"
+path="res://.godot/imported/XOR gate.png-1ed7ee43ce11b9295669dba71ae33c3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/logic blocks/OR gate.png"
-dest_files=["res://.godot/imported/OR gate.png-4f83fd39debc61e08c79fcde0714eb00.ctex"]
+source_file="res://textures/logic blocks/Boolean/XOR gate.png"
+dest_files=["res://.godot/imported/XOR gate.png-1ed7ee43ce11b9295669dba71ae33c3d.ctex"]
 
 [params]
 

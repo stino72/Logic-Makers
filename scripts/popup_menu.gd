@@ -3,9 +3,9 @@ extends PopupMenu
 
 const BLOCKS = {
 	"Boolean OR": preload("uid://whj06o8sp1ef"),
-	"Boolean AND": null,
-	"Boolean XOR": null,
-	"Boolean NOR": null,
+	"Boolean AND": preload("uid://bcc3a8d7jnpl4"),
+	"Boolean XOR": preload("uid://08b67gqc6kqj"),
+	"Boolean NOR": preload("uid://cli7wn3vruidi"),
 	"Arithmetics Add ( + )": null,
 	"Arithmetics Subtract ( - )": null,
 	"Arithmetics Multiply ( x )": null,

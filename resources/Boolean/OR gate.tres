@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LogicGateData" load_steps=3 format=3 uid="uid://whj06o8sp1ef"]
 
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/logic gate data.gd" id="1_odqv2"]
-[ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/OR gate.png" id="2_1p1qs"]
+[ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="2_1p1qs"]
 
 [resource]
 script = ExtResource("1_odqv2")
