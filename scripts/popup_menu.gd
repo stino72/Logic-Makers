@@ -25,10 +25,10 @@ const BLOCKS = {
 	"Functions Ceil": null,
 	"Functions Rounding": null,
 	"Functions Floor": null,
-	"Aggregate Sum ( ∑ )": null,
-	"Aggregate Product ( ∏ )": null,
-	"Aggregate Minimum (∧)": null,
-	"Aggregate Maximum (∨)": null,
+	"Aggregate Sum ( ∑ )": preload("uid://c3vyslir1txna"),
+	"Aggregate Product ( ∏ )": preload("uid://dubf03ukmo4ts"),
+	"Aggregate Minimum ( ∧ )": preload("uid://brchtujdmm238"),
+	"Aggregate Maximum ( ∨ )": preload("uid://ct0ai1r2yol2e"),
 	"Comparison Less Than": null,
 	"Comparison Greater Than": null,
 	"Comparison Equals": null,
@@ -58,8 +58,11 @@ func _ready() -> void:
 
 
 func toggle_menu() -> void:
-	visible = !visible
 	position = position + Vector2i(get_mouse_position())
+	if not visible:
+		popup(Rect2i(position, Vector2i(200, 0)))
+	else:
+		hide()
 
 
 func _on_index_pressed(index: int, menu: PopupMenu) -> void:
