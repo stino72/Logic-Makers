@@ -60,7 +60,8 @@ func pick_up() -> void:
 
 func delete() -> void:
 	for i: LineConnection in node_2d.get_children():
-		for j: ConnectionLine in i.connected_lines:
+		var lines: Array[ConnectionLine] = i.connected_lines.duplicate()
+		for j: ConnectionLine in lines:
 			j.delete()
 	queue_free()
 

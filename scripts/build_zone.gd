@@ -10,6 +10,8 @@ var over_lapping_gate: LogicGate
 var over_lapping_connection: LineConnection
 var line_start: LineConnection
 
+var show_preview: bool = false
+
 @onready var highlight: Sprite2D = $Highlight
 @onready var connection_highlight: Sprite2D = $"connection highlight"
 
@@ -29,8 +31,13 @@ func new_gate(data: LogicGateData) -> void:
 
 
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("toggle preview"):
+		show_preview = !show_preview
+		get_tree().call_group(&"connections", &"set_visible", !show_preview)
+	
 	if line_start and Input.is_action_just_pressed("delete"):
 		line_start = null
+		return
 	
 	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start:
 		block_menu.toggle_menu()

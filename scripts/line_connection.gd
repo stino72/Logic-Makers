@@ -14,3 +14,6 @@ func _ready() -> void:
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	area_2d.mouse_entered.connect(buildzone._on_line_connection_mouse_entered.bind(self))
 	area_2d.mouse_exited.connect(buildzone._on_line_connection_mouse_exited.bind(self))
+	
+	if buildzone.show_preview == true:
+		hide()
