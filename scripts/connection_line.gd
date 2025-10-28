@@ -4,11 +4,14 @@ extends Line2D
 var start_point: LineConnection
 var end_point: LineConnection
 
+@onready var arrow_head: Sprite2D = $"Arrow head"
+
 func create_line(start: LineConnection, end: LineConnection) -> void:
 	start_point = start
 	end_point = end
 	
 	self_modulate = start_point.owner.color
+	arrow_head.self_modulate = start_point.owner.color
 	
 	start.connected_lines.append(self)
 	end.connected_lines.append(self)
@@ -39,8 +42,11 @@ func upate_line() -> void:
 	add_point(start_point.start_point.global_position)
 	add_point(start_pos)
 	add_point(center_pos)
-	add_point(end_pos)
-	add_point(end_point.start_point.global_position)
+	add_point(end_pos + Vector2(0, 0.01))
+	add_point((end_point.start_point.global_position + end_point.global_position) * 0.5)
+	
+	arrow_head.global_position = end_pos
+	arrow_head.look_at(end_point.start_point.global_position)
 
 
 func delete() -> void:
