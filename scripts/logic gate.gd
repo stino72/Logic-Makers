@@ -2,6 +2,7 @@ class_name LogicGate
 extends Sprite2D
 
 @export var logic_gate_data: LogicGateData = null
+@export var color: Color
 
 @export var placing_color: Color = Color(1, 1, 1, 0.5)
 @export var overlapping_color: Color = Color(1, 0, 0, 0.5)
@@ -10,8 +11,11 @@ var is_placed: bool = false
 
 @onready var node_2d: Node2D = $Node2D
 @onready var area_2d: Area2D = $Area2D
+@onready var base: Sprite2D = $base
 
 func _ready() -> void:
+	color = Color(randf(), randf(), randf())
+	base.self_modulate = color
 	texture = logic_gate_data.texture
 	modulate = placing_color
 	z_index = 100
