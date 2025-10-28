@@ -1,0 +1,71 @@
+class_name BlockMenu
+extends PopupMenu
+
+const BLOCKS = {
+	"Boolean OR": preload("uid://whj06o8sp1ef"),
+	"Boolean AND": null,
+	"Boolean XOR": null,
+	"Boolean NOR": null,
+	"Arithmetics Add ( + )": null,
+	"Arithmetics Subtract ( - )": null,
+	"Arithmetics Multiply ( x )": null,
+	"Arithmetics Divide ( ÷ )": null,
+	"Arithmetics Modulo (%)": null,
+	"Arithmetics Power (x^Constant)": null,
+	"Arithmetics Power (Constant^x)": null,
+	"Functions Absolute": null,
+	"Functions Sign": null,
+	"Functions Cos": null,
+	"Functions Sin": null,
+	"Functions Tan": null,
+	"Functions Square Root": null,
+	"Functions ArcCos": null,
+	"Functions ArcSin": null,
+	"Functions ArcTan": null,
+	"Functions Ceil": null,
+	"Functions Rounding": null,
+	"Functions Floor": null,
+	"Aggregate Sum ( ∑ )": null,
+	"Aggregate Product ( ∏ )": null,
+	"Aggregate Minimum (∧)": null,
+	"Aggregate Maximum (∨)": null,
+	"Comparison Less Than": null,
+	"Comparison Greater Than": null,
+	"Comparison Equals": null,
+	"Comparison Not Equals": null,
+	"Comparison Less Equals": null,
+	"Comparison Greater Equals": null,
+	"Other Accumulator": null,
+	"Other Number Display": null,
+	"Other Randomizer": null,
+}
+
+func _ready() -> void:
+	add_submenu_node_item("Boolean", $Boolean, 1)
+	add_submenu_node_item("Arithmetics", $Arithmetics, 2)
+	add_submenu_node_item("Comparison", $Comparison, 3)
+	add_submenu_node_item("Functions", $Functions, 4)
+	add_submenu_node_item("Aggregate", $Aggregate, 5)
+	add_submenu_node_item("Other", $Other, 6)
+	
+	for i: PopupMenu in get_children():
+		i.index_pressed.connect(_on_index_pressed.bind(i))
+	
+	# generates the Dictionary for "BLOCKS"
+	#for i: PopupMenu in get_children():
+		#for j: int in i.item_count:
+			#print("	" + "%c" % 34 + i.name + " " + i.get_item_text(j) + "%c" % 34 + ": null,")
+
+
+func toggle_menu() -> void:
+	visible = !visible
+	position = position + Vector2i(get_mouse_position())
+
+
+func _on_index_pressed(index: int, menu: PopupMenu) -> void:
+	var key: String = menu.name + " " + menu.get_item_text(index)
+	var data: LogicGateData = BLOCKS[key]
+	if data == null:
+		return
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	buildzone.new_gate(data)

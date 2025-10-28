@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=4 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Texture2D" uid="uid://cxiuuap4qxd65" path="res://textures/highlight.png" id="2_7ax4e"]
+[ext_resource type="PackedScene" uid="uid://dbrokfyw0njuv" path="res://scenes/ui/block_menu.tscn" id="3_bupna"]
 
 [node name="build zone" type="Node2D" groups=["build zone"]]
 script = ExtResource("1_6tvb5")
@@ -24,3 +25,5 @@ offset_right = 728.0
 offset_bottom = 488.0
 mouse_filter = 2
 color = Color(0.054220617, 0.07459121, 0.10172378, 1)
+
+[node name="block menu" parent="." instance=ExtResource("3_bupna")]

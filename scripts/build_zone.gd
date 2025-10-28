@@ -13,8 +13,16 @@ var line_start: LineConnection
 @onready var highlight: Sprite2D = $Highlight
 @onready var connection_highlight: Sprite2D = $"connection highlight"
 
+@onready var block_menu: BlockMenu = $"block menu"
+
 func _ready() -> void:
+	highlight.hide()
+	connection_highlight.hide()
+
+
+func new_gate(data: LogicGateData) -> void:
 	current_gate = LOGIC_GATE.instantiate()
+	current_gate.logic_gate_data = data
 	add_child(current_gate, true)
 	highlight.hide()
 	connection_highlight.hide()
@@ -25,7 +33,7 @@ func _process(_delta: float) -> void:
 		line_start = null
 	
 	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start:
-		_ready()
+		block_menu.toggle_menu()
 		return
 	
 	if (over_lapping_gate or current_gate) and not line_start:
