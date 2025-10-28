@@ -14,7 +14,7 @@ var is_placed: bool = false
 @onready var base: Sprite2D = $base
 
 func _ready() -> void:
-	color = Color(randf(), randf(), randf())
+	color = Colors.TRAILMAKERS_COLORS.pick_random()
 	base.self_modulate = color
 	texture = logic_gate_data.texture
 	modulate = placing_color
