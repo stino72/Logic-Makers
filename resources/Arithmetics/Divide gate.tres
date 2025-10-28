@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=3 format=3 uid="uid://b43fge4p28600"]
+
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/logic gate data.gd" id="1_hvy8b"]
+[ext_resource type="Texture2D" uid="uid://yidv3hwnnpi7" path="res://textures/logic blocks/Arithmetics/Divide gate.png" id="2_hvy8b"]
+
+[resource]
+script = ExtResource("1_hvy8b")
+texture = ExtResource("2_hvy8b")
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

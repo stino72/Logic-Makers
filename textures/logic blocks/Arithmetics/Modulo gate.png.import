@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daqreaqmbctiq"
-path="res://.godot/imported/NOR gate.png-b661bbc56851a805eb4a8ca32427a9c6.ctex"
+uid="uid://bfefaek1w7l4s"
+path="res://.godot/imported/Modulo gate.png-f345c108b918c26f8c270522c86cb5b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/logic blocks/NOR gate.png"
-dest_files=["res://.godot/imported/NOR gate.png-b661bbc56851a805eb4a8ca32427a9c6.ctex"]
+source_file="res://textures/logic blocks/Arithmetics/Modulo gate.png"
+dest_files=["res://.godot/imported/Modulo gate.png-f345c108b918c26f8c270522c86cb5b7.ctex"]
 
 [params]
 
