@@ -1,0 +1,1030 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6y8qk1cc37ej"]
+
+[ext_resource type="Script" uid="uid://dst1xfrr30s1h" path="res://scripts/block_edit_menu.gd" id="1_u7upm"]
+[ext_resource type="PackedScene" uid="uid://dbrokfyw0njuv" path="res://scenes/ui/block_menu.tscn" id="2_hffwh"]
+[ext_resource type="Script" uid="uid://b1aak7q6wkmpi" path="res://scripts/color_menu.gd" id="3_h61dh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hffwh"]
+bg_color = Color(0.101960786, 1, 0.101960786, 1)
+
+[node name="block edit menu" type="PopupMenu"]
+oversampling_override = 1.0
+size = Vector2i(162, 147)
+visible = true
+item_count = 2
+item_0/text = "Edit"
+item_0/id = 0
+item_0/separator = true
+item_1/text = "Show Configure"
+item_1/checkable = 1
+item_1/id = 1
+script = ExtResource("1_u7upm")
+
+[node name="block menu" parent="." instance=ExtResource("2_hffwh")]
+visible = false
+
+[node name="Color menu" type="PopupMenu" parent="."]
+oversampling_override = 1.0
+size = Vector2i(266, 170)
+visible = true
+item_count = 6
+item_0/text = "                                                           "
+item_0/id = 0
+item_0/disabled = true
+item_1/id = 1
+item_1/disabled = true
+item_2/id = 2
+item_2/disabled = true
+item_3/id = 3
+item_3/disabled = true
+item_4/id = 4
+item_4/disabled = true
+item_5/id = 5
+item_5/disabled = true
+script = ExtResource("3_h61dh")
+
+[node name="Color button Container" type="GridContainer" parent="Color menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -7.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 9
+
+[node name="Button" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button9" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button2" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button3" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button4" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button5" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button6" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button7" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button8" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button10" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button11" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button11"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button12" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button12"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button13" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button13"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button14" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button14"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button15" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button15"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button16" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button16"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button17" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button17"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button18" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button18"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button19" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button19"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button20" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button20"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button21" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button21"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button22" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button22"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button23" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button23"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button24" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button24"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button25" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button25"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button26" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button26"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button27" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button27"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button28" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button28"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button29" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button29"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button30" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button30"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button31" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button31"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button32" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button32"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button33" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button33"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button34" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button34"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button35" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button35"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button36" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button36"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button37" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button37"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button38" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button38"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button39" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button39"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button40" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button40"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button41" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button41"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button42" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button42"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button43" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button43"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button44" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button44"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button45" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button45"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button46" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button46"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button47" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button47"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button48" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button48"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button49" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button49"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button50" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button50"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button51" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button51"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button52" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button52"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button53" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button53"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[node name="Button54" type="Button" parent="Color menu/Color button Container"]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button54"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
+
+[connection signal="index_pressed" from="." to="." method="_on_index_pressed"]
