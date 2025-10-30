@@ -1,0 +1,24 @@
+extends Camera2D
+
+@export var pan_speed: float = 5
+
+@export var min_zoom = 0.375
+@export var max_zoom = 1
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.is_action_pressed("pickup"):
+		position = get_screen_center_position() + event.relative * -1 * pan_speed
+
+
+func _process(_delta: float) -> void:
+	var zoom_amount: float
+	if Input.is_action_just_released("zoom in"):
+		zoom_amount = 0.05
+	if Input.is_action_just_released("zoom out"):
+		zoom_amount = -0.05
+	
+	zoom += Vector2(zoom_amount, zoom_amount)
+	zoom = zoom.clampf(min_zoom, max_zoom)
+	
+	if Input.is_action_just_pressed("center camera"):
+		position = Vector2.ZERO
