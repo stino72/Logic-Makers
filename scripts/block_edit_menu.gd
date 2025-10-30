@@ -11,6 +11,9 @@ func _ready() -> void:
 
 
 func toggle_menu(gate: LogicGate) -> void:
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	buildzone.menus.close_all()
+	
 	position = position + Vector2i(get_mouse_position())
 	if not visible:
 		editing_gate = gate

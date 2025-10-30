@@ -15,8 +15,10 @@ var show_preview: bool = false
 @onready var highlight: Sprite2D = $Highlight
 @onready var connection_highlight: Sprite2D = $"connection highlight"
 
-@onready var block_menu: BlockMenu = $"block menu"
-@onready var block_edit_menu: BlockEditMenu = $"block edit menu"
+@onready var block_menu: BlockMenu = $"menus/block menu"
+@onready var block_edit_menu: BlockEditMenu = $"menus/block edit menu"
+
+@onready var menus: Menus = $menus
 
 func _ready() -> void:
 	highlight.hide()

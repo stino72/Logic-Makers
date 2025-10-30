@@ -60,6 +60,9 @@ func _ready() -> void:
 
 
 func toggle_menu() -> void:
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	buildzone.menus.close_all()
+	
 	position = position + Vector2i(get_mouse_position())
 	if not visible:
 		popup(Rect2i(position, Vector2i(200, 0)))
