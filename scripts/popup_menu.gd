@@ -40,6 +40,8 @@ const BLOCKS = {
 	"Other Randomizer": preload("uid://b5ct5m4ipyrbf"),
 }
 
+@export var editmode: bool = false
+
 func _ready() -> void:
 	add_submenu_node_item("Boolean", $Boolean, 1)
 	add_submenu_node_item("Arithmetics", $Arithmetics, 2)
@@ -70,5 +72,10 @@ func _on_index_pressed(index: int, menu: PopupMenu) -> void:
 	var data: LogicGateData = BLOCKS[key]
 	if data == null:
 		return
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	buildzone.new_gate(data)
+	
+	if editmode:
+		var block_edit_menu: BlockEditMenu = get_parent()
+		block_edit_menu.editing_gate.set_logic_gate_data(data)
+	else:
+		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+		buildzone.new_gate(data)

@@ -56,6 +56,10 @@ func set_color(color: Color) -> void:
 			j.update_color()
 
 
+func set_logic_gate_data(data: LogicGateData) -> void:
+	texture = data.texture
+
+
 func pick_up() -> void:
 	is_placed = false
 	remove_from_group("Logic gates")
