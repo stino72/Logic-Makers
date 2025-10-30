@@ -43,6 +43,7 @@ func _process(_delta: float) -> void:
 		return
 	
 	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start:
+		highlight.hide()
 		block_menu.toggle_menu()
 		return
 	
@@ -61,10 +62,10 @@ func gate_edit() -> void:
 		
 		if Input.is_action_just_pressed("delete"):
 			block_edit_menu.toggle_menu(over_lapping_gate)
-			#over_lapping_gate.delete()
 			return
 		
 		if Input.is_action_just_pressed("pickup"):
+			menus.close_all()
 			over_lapping_gate.pick_up()
 			highlight.hide()
 			current_gate = over_lapping_gate
@@ -111,6 +112,8 @@ func place_line(conncetion: LineConnection) -> void:
 
 func _on_logic_gate_mouse_entered(gate: LogicGate) -> void:
 	over_lapping_gate = gate
+	if current_gate:
+		return
 	highlight.show()
 
 
