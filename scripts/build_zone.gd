@@ -16,6 +16,7 @@ var show_preview: bool = false
 @onready var connection_highlight: Sprite2D = $"connection highlight"
 
 @onready var block_menu: BlockMenu = $"block menu"
+@onready var block_edit_menu: BlockEditMenu = $"block edit menu"
 
 func _ready() -> void:
 	highlight.hide()
@@ -57,9 +58,8 @@ func gate_edit() -> void:
 		highlight.position = over_lapping_gate.position
 		
 		if Input.is_action_just_pressed("delete"):
-			over_lapping_gate.delete()
-			highlight.hide()
-			over_lapping_gate = null
+			block_edit_menu.toggle_menu(over_lapping_gate)
+			#over_lapping_gate.delete()
 			return
 		
 		if Input.is_action_just_pressed("pickup"):

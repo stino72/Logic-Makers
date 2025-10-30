@@ -1,5 +1,7 @@
+class_name BlockEditMenu
 extends PopupMenu
 
+var editing_gate: LogicGate
 
 func _ready() -> void:
 	add_submenu_node_item("Change Type", $"block menu", 3)
@@ -8,14 +10,10 @@ func _ready() -> void:
 	add_item("Delete", 6)
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("new gate"):
-		toggle_menu()
-
-
-func toggle_menu() -> void:
+func toggle_menu(gate: LogicGate) -> void:
 	position = position + Vector2i(get_mouse_position())
 	if not visible:
+		editing_gate = gate
 		popup(Rect2i(position, Vector2i(200, 0)))
 	else:
 		hide()
@@ -24,5 +22,10 @@ func toggle_menu() -> void:
 func _on_index_pressed(index: int) -> void:
 	if index == 1:
 		toggle_item_checked(1)
-	elif index == 5:
-		print("Delete")
+	elif index == 5: # delete
+		
+		editing_gate.delete()
+		
+		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+		buildzone.highlight.hide()
+		buildzone.over_lapping_gate = null

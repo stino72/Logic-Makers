@@ -2,7 +2,7 @@ class_name LogicGate
 extends Sprite2D
 
 @export var logic_gate_data: LogicGateData = null
-@export var color: Color
+@export var gate_color: Color = Colors.TRAILMAKERS_COLORS[8]
 
 @export var placing_color: Color = Color(1, 1, 1, 0.5)
 @export var overlapping_color: Color = Color(1, 0, 0, 0.5)
@@ -14,8 +14,6 @@ var is_placed: bool = false
 @onready var base: Sprite2D = $base
 
 func _ready() -> void:
-	color = Colors.TRAILMAKERS_COLORS.pick_random()
-	base.self_modulate = color
 	texture = logic_gate_data.texture
 	modulate = placing_color
 	z_index = 100
@@ -45,6 +43,17 @@ func place() -> void:
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	area_2d.mouse_entered.connect(buildzone._on_logic_gate_mouse_entered.bind(self))
 	area_2d.mouse_exited.connect(buildzone._on_logic_gate_mouse_exited.bind(self))
+
+
+func set_color(color: Color) -> void:
+	if color == Color.BLACK:
+		color = Colors.BLACK_OVERRIDE
+	
+	gate_color = color
+	base.self_modulate = gate_color
+	for i: LineConnection in node_2d.get_children():
+		for j: ConnectionLine in i.connected_lines:
+			j.update_color()
 
 
 func pick_up() -> void:

@@ -1,6 +1,6 @@
 extends PopupMenu
 
-@onready var block_edit_menu: PopupMenu = $".."
+@onready var block_edit_menu: BlockEditMenu = $".."
 
 @onready var color_button_container: GridContainer = $"Color button Container"
 
@@ -18,5 +18,5 @@ func _ready() -> void:
 
 
 func _on_button_pressed(id: int) -> void:
-	print(Colors.TRAILMAKERS_COLORS[id])
+	block_edit_menu.editing_gate.set_color(Colors.TRAILMAKERS_COLORS[id])
 	block_edit_menu.hide()

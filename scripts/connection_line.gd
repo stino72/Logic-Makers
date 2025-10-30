@@ -10,8 +10,7 @@ func create_line(start: LineConnection, end: LineConnection) -> void:
 	start_point = start
 	end_point = end
 	
-	self_modulate = start_point.owner.color
-	arrow_head.self_modulate = start_point.owner.color
+	update_color()
 	
 	start.connected_lines.append(self)
 	end.connected_lines.append(self)
@@ -47,6 +46,11 @@ func upate_line() -> void:
 	
 	arrow_head.global_position = end_pos
 	arrow_head.look_at(end_point.start_point.global_position)
+
+
+func update_color() -> void:
+	self_modulate = start_point.owner.gate_color
+	arrow_head.self_modulate = start_point.owner.gate_color
 
 
 func delete() -> void:
