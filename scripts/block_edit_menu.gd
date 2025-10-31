@@ -7,7 +7,9 @@ func _ready() -> void:
 	add_submenu_node_item("Change Type", $"block menu", 3)
 	add_submenu_node_item("Change Color", $"Color menu", 4)
 	add_separator("", 5)
-	add_item("Delete", 6)
+	add_item("Move", 6)
+	add_separator("", 7)
+	add_item("Delete", 8)
 
 
 func toggle_menu(gate: LogicGate) -> void:
@@ -23,12 +25,19 @@ func toggle_menu(gate: LogicGate) -> void:
 
 
 func _on_index_pressed(index: int) -> void:
-	if index == 1:
-		toggle_item_checked(1)
-	elif index == 5: # delete
-		
-		editing_gate.delete()
-		
-		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		buildzone.highlight.hide()
-		buildzone.over_lapping_gate = null
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	
+	match index:
+		1: # show configure
+			toggle_item_checked(1)
+			
+		5: # move
+			editing_gate.pick_up()
+			buildzone.highlight.hide()
+			buildzone.current_gate = editing_gate
+			
+		7: # delete
+			editing_gate.delete()
+			
+			buildzone.highlight.hide()
+			buildzone.over_lapping_gate = null
