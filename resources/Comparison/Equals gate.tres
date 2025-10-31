@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=3 format=3 uid="uid://rkn8uxe11r8s"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=5 format=3 uid="uid://rkn8uxe11r8s"]
 
-[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/logic gate data.gd" id="1_ujhl1"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_jqvrq"]
 [ext_resource type="Texture2D" uid="uid://bihx3xpt3gh8m" path="res://textures/logic blocks/Comparison/Equals gate.png" id="2_ujhl1"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_cw7aq"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_4ss4y"]
 
 [resource]
-script = ExtResource("1_ujhl1")
+script = ExtResource("1_jqvrq")
 texture = ExtResource("2_ujhl1")
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

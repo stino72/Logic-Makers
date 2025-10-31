@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LogicGateData" load_steps=3 format=3 uid="uid://bj20qj2e4tvjp"]
 
-[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/logic gate data.gd" id="1_ocy63"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_ocy63"]
 [ext_resource type="Texture2D" uid="uid://dhey0ykhlh8hx" path="res://textures/logic blocks/Other/Number Display.png" id="2_ih1yc"]
 
 [resource]

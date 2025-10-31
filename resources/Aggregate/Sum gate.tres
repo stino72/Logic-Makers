@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LogicGateData" load_steps=3 format=3 uid="uid://c3vyslir1txna"]
 
-[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/logic gate data.gd" id="1_y6djc"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_y6djc"]
 [ext_resource type="Texture2D" uid="uid://dtet4pskrtdfk" path="res://textures/logic blocks/Aggregate/Sum gate.png" id="2_dxhj3"]
 
 [resource]

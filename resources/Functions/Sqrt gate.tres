@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LogicGateData" load_steps=3 format=3 uid="uid://cpnqloynwevr2"]
 
-[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/logic gate data.gd" id="1_4dw0e"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_4dw0e"]
 [ext_resource type="Texture2D" uid="uid://m8cn8nrqrvgq" path="res://textures/logic blocks/Functions/Sqrt gate.png" id="2_4dw0e"]
 
 [resource]
