@@ -1,10 +1,26 @@
 [gd_scene load_steps=2 format=3 uid="uid://8rohxm4sqc41"]
 
-[ext_resource type="Script" uid="uid://bmdwv1jqq7pva" path="res://scripts/configurator/input_ui.gd" id="1_ebkb0"]
+[ext_resource type="PackedScene" uid="uid://cik1wxq6fad3x" path="res://scenes/ui/configurator/input_desplay.tscn" id="1_ebkb0"]
 
 [node name="input ui" type="Control"]
+custom_minimum_size = Vector2(176, 144)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 184.0
-offset_bottom = 128.0
-script = ExtResource("1_ebkb0")
+offset_right = 176.0
+offset_bottom = 144.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="input 1" parent="HBoxContainer" instance=ExtResource("1_ebkb0")]
+layout_mode = 2
+
+[node name="input 2" parent="HBoxContainer" instance=ExtResource("1_ebkb0")]
+layout_mode = 2

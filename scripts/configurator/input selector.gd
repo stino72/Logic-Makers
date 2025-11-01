@@ -1,0 +1,108 @@
+extends Control
+
+const NULL_KEY_STRING = "-"
+
+@export var button: Button
+
+@export var icon: CompressedTexture2D
+@export var input_name: String
+@export var default_keybind: Key
+@export var default_mouse_button: MouseButton
+
+var waiting_for_input: bool = false
+
+var allowed_keys: Array[Key] = [
+	Key.KEY_A,
+	Key.KEY_D,
+	Key.KEY_E,
+	Key.KEY_G,
+	Key.KEY_H,
+	Key.KEY_I,
+	Key.KEY_J,
+	Key.KEY_K,
+	Key.KEY_L,
+	Key.KEY_M,
+	Key.KEY_N,
+	Key.KEY_O,
+	Key.KEY_P,
+	Key.KEY_D,
+	Key.KEY_Q,
+	Key.KEY_S,
+	Key.KEY_T,
+	Key.KEY_U,
+	Key.KEY_V,
+	Key.KEY_W,
+	Key.KEY_X,
+	Key.KEY_Y,
+	Key.KEY_Z,
+	Key.KEY_1,
+	Key.KEY_2,
+	Key.KEY_3,
+	Key.KEY_4,
+	Key.KEY_5,
+	Key.KEY_6,
+	Key.KEY_7,
+	Key.KEY_8,
+	Key.KEY_9,
+	Key.KEY_0,
+	Key.KEY_SHIFT,
+	Key.KEY_CTRL,
+	Key.KEY_ALT,
+	Key.KEY_SPACE,
+	Key.KEY_MINUS,
+	Key.KEY_EQUAL,
+	Key.KEY_BRACKETLEFT,
+	Key.KEY_BRACKETRIGHT,
+	Key.KEY_SEMICOLON,
+	Key.KEY_APOSTROPHE,
+	Key.KEY_BACKSLASH,
+	Key.KEY_COMMA,
+	Key.KEY_PERIOD,
+	Key.KEY_SLASH,
+	Key.KEY_UP,
+	Key.KEY_DOWN,
+	Key.KEY_LEFT,
+	Key.KEY_RIGHT,
+	
+	Key.KEY_F1, # override for move mouse up
+	Key.KEY_F2, # override for move mouse down
+	Key.KEY_F3, # override for move mouse left
+	Key.KEY_F4, # override for move mouse right
+]
+
+var allowed_mouse_buttons: Array[MouseButton] = [
+	MouseButton.MOUSE_BUTTON_LEFT,
+	MouseButton.MOUSE_BUTTON_RIGHT,
+]
+
+
+func _ready() -> void:
+	pass # TODO set up code
+
+
+func _input(event: InputEvent) -> void:
+	if not waiting_for_input:
+		return
+	
+	if event is InputEventKey:
+		if not event.is_pressed() or event.is_echo():
+			return
+		
+		if allowed_keys.has(event.keycode):
+			button.text = OS.get_keycode_string(event.keycode)
+			waiting_for_input = false
+		
+	elif event is InputEventMouseButton:
+		if not event.pressed:
+			return
+		
+		if allowed_mouse_buttons.has(event.button_index):
+			print(event)
+
+
+func _on_reset_button_pressed() -> void:
+	button.text = NULL_KEY_STRING
+
+
+func _on_button_pressed() -> void:
+	waiting_for_input = true
