@@ -77,6 +77,8 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 @onready var input_name_label: Label = $"Panel/Panel2/input name"
 @onready var button: Button = $Panel/Panel2/VSplitContainer/Control2/Button
 
+@onready var input_icon: InputIcon = $"Panel/Panel2/VSplitContainer/Control2/input icon"
+
 func _ready() -> void:
 	output_icon.texture = icon
 	input_name_label.text = input_name
@@ -95,7 +97,10 @@ func _input(event: InputEvent) -> void:
 			return
 		
 		if allowed_keys.has(event.keycode):
-			button.text = OS.get_keycode_string(event.keycode)
+			input_icon.set_key(event.keycode)
+			input_icon.show()
+			button.text = ""
+			button.release_focus()
 			waiting_for_input = false
 		
 	elif event is InputEventMouseButton:
@@ -109,7 +114,10 @@ func _input(event: InputEvent) -> void:
 
 func _on_reset_button_pressed() -> void:
 	button.text = NULL_KEY_STRING
+	input_icon.hide()
 
 
 func _on_button_pressed() -> void:
+	button.text = "..."
+	input_icon.hide()
 	waiting_for_input = true

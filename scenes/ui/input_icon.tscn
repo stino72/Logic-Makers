@@ -36,8 +36,10 @@ corner_detail = 5
 [node name="input icon" type="Panel"]
 offset_right = 24.0
 offset_bottom = 24.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2l63r")
 script = ExtResource("1_2l63r")
+default_pos = null
 
 [node name="Panel" type="Panel" parent="."]
 z_index = -1
@@ -52,6 +54,7 @@ offset_right = -1.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kxaic")
 
 [node name="Label" type="RichTextLabel" parent="."]
@@ -64,6 +67,7 @@ offset_top = 1.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_font_sizes/bold_font_size = 14
 bbcode_enabled = true
 text = "[b]"

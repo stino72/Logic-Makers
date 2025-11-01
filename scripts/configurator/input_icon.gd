@@ -1,4 +1,7 @@
+class_name InputIcon
 extends Panel
+
+@export var default_pos = 12
 
 var size_override: Dictionary[Key, int] = {
 	Key.KEY_SHIFT : 46,
@@ -28,7 +31,6 @@ var text_override: Dictionary[Key, String] = {
 
 @onready var label: RichTextLabel = %Label
 
-
 func set_key(new_key: Key) -> void:
 	if not label:
 		return
@@ -44,3 +46,5 @@ func set_key(new_key: Key) -> void:
 		print(size.x)
 	else:
 		size.x = 24
+	
+	position.x = default_pos + 12 - size.x / 2

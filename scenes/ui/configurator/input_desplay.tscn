@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://cik1wxq6fad3x"]
+[gd_scene load_steps=5 format=3 uid="uid://cik1wxq6fad3x"]
 
 [ext_resource type="Script" uid="uid://cfhchdxf1xj63" path="res://scripts/configurator/input selector.gd" id="1_p2t3t"]
 [ext_resource type="Texture2D" uid="uid://bxvdv20kqamgm" path="res://icon.svg" id="2_yjjly"]
+[ext_resource type="PackedScene" uid="uid://m64v1r6ab342" path="res://scenes/ui/input_icon.tscn" id="3_yjjly"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ebkb0"]
 content_margin_left = 0.0
@@ -14,9 +15,10 @@ corner_radius_top_right = 3
 corner_detail = 5
 
 [node name="input 1" type="Control"]
-custom_minimum_size = Vector2(87, 144)
+custom_minimum_size = Vector2(86, 144)
 layout_mode = 3
 anchors_preset = 0
+offset_left = 1.0
 offset_right = 87.0
 offset_bottom = 144.0
 script = ExtResource("1_p2t3t")
@@ -120,6 +122,21 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "x"
 flat = true
+
+[node name="input icon" parent="Panel/Panel2/VSplitContainer/Control2" instance=ExtResource("3_yjjly")]
+visible = false
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = 12.0
+offset_right = 12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+default_pos = 31
 
 [node name="Panel" type="Panel" parent="Panel/Panel2/VSplitContainer"]
 custom_minimum_size = Vector2(0, 4)
