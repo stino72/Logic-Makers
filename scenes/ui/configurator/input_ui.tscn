@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://8rohxm4sqc41"]
+
+[ext_resource type="Script" uid="uid://bmdwv1jqq7pva" path="res://scripts/configurator/input_ui.gd" id="1_ebkb0"]
+
+[node name="input ui" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 184.0
+offset_bottom = 128.0
+script = ExtResource("1_ebkb0")

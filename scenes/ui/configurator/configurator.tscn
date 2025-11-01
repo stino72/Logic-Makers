@@ -28,6 +28,7 @@ layout_mode = 2
 layout_mode = 2
 min_value = -1.0
 max_value = 1.0
+default_value = 1.0
 high_precision_slider = true
 
 [node name="delay ui" parent="VBoxContainer" instance=ExtResource("2_jyhe3")]
