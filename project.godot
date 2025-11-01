@@ -30,6 +30,10 @@ version_control/autoload_on_startup=true
 "build zone"=""
 connections=""
 
+[gui]
+
+theme/custom_font="uid://d02uokqh3dwm0"
+
 [input]
 
 ui_accept={

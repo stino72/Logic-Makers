@@ -21,6 +21,8 @@ alignment = 1
 
 [node name="input 1" parent="HBoxContainer" instance=ExtResource("1_ebkb0")]
 layout_mode = 2
+input_name = "Negative"
 
 [node name="input 2" parent="HBoxContainer" instance=ExtResource("1_ebkb0")]
 layout_mode = 2
+input_name = "Positive"

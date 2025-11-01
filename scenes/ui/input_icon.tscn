@@ -1,0 +1,73 @@
+[gd_scene load_steps=6 format=3 uid="uid://m64v1r6ab342"]
+
+[ext_resource type="Script" uid="uid://508a6wq1nw1" path="res://scripts/configurator/input_icon.gd" id="1_2l63r"]
+[ext_resource type="Shader" uid="uid://7k7joicugx8e" path="res://shaders/icon_background.gdshader" id="1_jupbb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2l63r"]
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03529412, 0.03529412, 0.03529412, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5p65b"]
+shader = ExtResource("1_jupbb")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kxaic"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="input icon" type="Panel"]
+offset_right = 24.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2l63r")
+script = ExtResource("1_2l63r")
+
+[node name="Panel" type="Panel" parent="."]
+z_index = -1
+material = SubResource("ShaderMaterial_5p65b")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kxaic")
+
+[node name="Label" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+text = "[b]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

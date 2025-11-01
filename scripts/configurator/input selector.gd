@@ -2,10 +2,8 @@ extends Control
 
 const NULL_KEY_STRING = "-"
 
-@export var button: Button
-
 @export var icon: CompressedTexture2D
-@export var input_name: String
+@export var input_name: String = "Input name"
 @export var default_keybind: Key
 @export var default_mouse_button: MouseButton
 
@@ -75,9 +73,17 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 	MouseButton.MOUSE_BUTTON_RIGHT,
 ]
 
+@onready var output_icon: TextureRect = $"Panel/Panel2/Panel/output icon"
+@onready var input_name_label: Label = $"Panel/Panel2/input name"
+@onready var button: Button = $Panel/Panel2/VSplitContainer/Control2/Button
 
 func _ready() -> void:
-	pass # TODO set up code
+	output_icon.texture = icon
+	input_name_label.text = input_name
+	if default_keybind:
+		button.text = OS.get_keycode_string(default_keybind)
+	elif default_mouse_button:
+		print("e")
 
 
 func _input(event: InputEvent) -> void:
@@ -98,6 +104,7 @@ func _input(event: InputEvent) -> void:
 		
 		if allowed_mouse_buttons.has(event.button_index):
 			print(event)
+			waiting_for_input = false
 
 
 func _on_reset_button_pressed() -> void:
