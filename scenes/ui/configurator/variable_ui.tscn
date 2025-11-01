@@ -6,19 +6,31 @@
 bg_color = Color(0.6, 0.6, 0.6, 0)
 corner_detail = 5
 
-[node name="variable UI" type="Panel"]
+[node name="variable UI" type="Control" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
+custom_minimum_size = Vector2(176, 76)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 176.0
+offset_bottom = 76.0
+script = ExtResource("1_4iswu")
+name_label = NodePath("background/Panel/name Label")
+line_edit = NodePath("background/LineEdit")
+slider = NodePath("background/Slider")
+
+[node name="background" type="Panel" parent="."]
+custom_minimum_size = Vector2(176, 56)
+layout_mode = 0
 offset_right = 176.0
 offset_bottom = 56.0
-script = ExtResource("1_4iswu")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="background"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 24.0
 grow_horizontal = 2
 
-[node name="name Label" type="Label" parent="Panel"]
+[node name="name Label" type="Label" parent="background/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +41,7 @@ text = "Variable"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LineEdit" type="LineEdit" parent="."]
+[node name="LineEdit" type="LineEdit" parent="background"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -47,7 +59,7 @@ emoji_menu_enabled = false
 virtual_keyboard_enabled = false
 virtual_keyboard_show_on_focus = false
 
-[node name="Slider" type="HSlider" parent="."]
+[node name="Slider" type="HSlider" parent="background"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -60,6 +72,7 @@ grow_vertical = 0
 step = 0.1
 value = 30.0
 
-[connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
-[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
-[connection signal="value_changed" from="Slider" to="." method="_on_slider_value_changed"]
+[connection signal="focus_exited" from="background/LineEdit" to="." method="_on_line_edit_focus_exited"]
+[connection signal="text_changed" from="background/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="background/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="value_changed" from="background/Slider" to="." method="_on_slider_value_changed"]

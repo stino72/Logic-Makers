@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
 [ext_resource type="Texture2D" uid="uid://cxiuuap4qxd65" path="res://textures/highlight.png" id="2_7ax4e"]
 [ext_resource type="PackedScene" uid="uid://dbrokfyw0njuv" path="res://scenes/ui/block_menu.tscn" id="3_bupna"]
-[ext_resource type="Script" uid="uid://duikl6xos3lno" path="res://scenes/menus.gd" id="3_wbdm3"]
+[ext_resource type="Script" uid="uid://duikl6xos3lno" path="res://scripts/menus.gd" id="3_wbdm3"]
 [ext_resource type="PackedScene" uid="uid://c6y8qk1cc37ej" path="res://scenes/ui/block_edit_menu.tscn" id="4_oyl7e"]
 
 [node name="build zone" type="Node2D" groups=["build zone"]]

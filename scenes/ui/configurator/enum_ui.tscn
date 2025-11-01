@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dsjb2ln5fynm3" path="res://scripts/configurator/enum_ui.gd" id="1_scpx3"]
 
 [node name="enum ui" type="Control"]
+custom_minimum_size = Vector2(176, 56)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 176.0

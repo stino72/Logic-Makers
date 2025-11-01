@@ -1,0 +1,19 @@
+extends Control
+
+@onready var pause_line_edit: LineEdit = $"VBoxContainer/Pause slider/background/LineEdit"
+@onready var pause_slider: HSlider = $"VBoxContainer/Pause slider/background/Slider"
+
+@onready var pause: Control = $"VBoxContainer/Pause slider"
+
+func _on_slider_value_changed(value: float) -> void:
+	if not pause_line_edit or not pause_slider:
+		return
+	
+	if value == 0:
+		pause.modulate = Color(1.0, 1.0, 1.0, 0.498)
+		pause_line_edit.editable = false
+		pause_slider.editable = false
+	else:
+		pause.modulate = Color.WHITE
+		pause_line_edit.editable = true
+		pause_slider.editable = true

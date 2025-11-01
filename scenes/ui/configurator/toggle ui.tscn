@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://lioa30wg7op" path="res://scripts/configurator/connection_line.gd" id="1_66pox"]
 
 [node name="toggle ui" type="Control"]
+custom_minimum_size = Vector2(176, 32)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 176.0
