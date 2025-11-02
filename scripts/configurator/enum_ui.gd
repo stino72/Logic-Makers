@@ -1,7 +1,7 @@
 extends Control
 
 var enum_name: String = "enum"
-var options: Array[String] = ["empty"]
+var options: Array[String] = ["empty", "option 2", "option 3"]
 var default: int = 0
 
 @onready var option_button: OptionButton = $OptionButton

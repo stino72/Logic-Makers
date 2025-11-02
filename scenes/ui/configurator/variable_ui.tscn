@@ -1,6 +1,28 @@
-[gd_scene load_steps=3 format=3 uid="uid://bfdukp5p7n62o"]
+[gd_scene load_steps=5 format=3 uid="uid://bfdukp5p7n62o"]
 
 [ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="1_4iswu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iv875"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4iswu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gu60"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -22,6 +44,7 @@ custom_minimum_size = Vector2(176, 56)
 layout_mode = 0
 offset_right = 176.0
 offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iv875")
 
 [node name="Panel" type="Panel" parent="background"]
 layout_mode = 1
@@ -29,6 +52,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 24.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4iswu")
 
 [node name="name Label" type="Label" parent="background/Panel"]
 layout_mode = 1

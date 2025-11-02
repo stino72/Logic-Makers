@@ -1,4 +1,10 @@
-extends Panel
+extends TextureRect
+
+var mouse_overlapping_bar: bool = false
+
+var dragging: bool = false
+
+var drag_pos: Vector2
 
 @onready var container: VBoxContainer = $VBoxContainer
 
@@ -9,6 +15,18 @@ func _ready() -> void:
 		configue_ui.visibility_changed.connect(_on_configue_ui_visibility_changed)
 	
 	update_configurator()
+
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("place") and mouse_overlapping_bar:
+		dragging = true
+		drag_pos = get_local_mouse_position()
+	
+	if Input.is_action_just_released("place"):
+		dragging = false
+	
+	if dragging:
+		position = get_global_mouse_position() - drag_pos
 
 
 func update_configurator() -> void:
@@ -25,3 +43,15 @@ func update_configurator() -> void:
 
 func _on_configue_ui_visibility_changed() -> void:
 	update_configurator()
+
+
+func _on_bar_mouse_entered() -> void:
+	mouse_overlapping_bar = true
+
+
+func _on_bar_mouse_exited() -> void:
+	mouse_overlapping_bar = false
+
+
+func _on_close_button_pressed() -> void:
+	hide()

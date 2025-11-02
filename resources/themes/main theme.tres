@@ -1,0 +1,87 @@
+[gd_resource type="Theme" load_steps=16 format=3 uid="uid://bm6r27m2b7x84"]
+
+[ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
+[ext_resource type="Texture2D" uid="uid://bthskl2e0cadw" path="res://textures/theme/grabber_highlight.png" id="2_picjh"]
+[ext_resource type="Texture2D" uid="uid://codcsufqeg1jd" path="res://textures/theme/arrow.png" id="3_picjh"]
+[ext_resource type="Texture2D" uid="uid://dcpff0tpika5k" path="res://textures/theme/radio checked.png" id="4_n6tut"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6tut"]
+bg_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we5oj"]
+bg_color = Color(0.9843137, 0.7372549, 0.08627451, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_3twaq"]
+color = Color(0.2901961, 0.36078432, 0.47058824, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbefs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oh6i0"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbefs"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4iswu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_we5oj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3twaq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3twaq"]
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_oh6i0"]
+color = Color(1, 1, 1, 0.47843137)
+grow_begin = -4.0
+grow_end = -4.0
+
+[resource]
+HSlider/icons/grabber = ExtResource("1_tbefs")
+HSlider/icons/grabber_highlight = ExtResource("2_picjh")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_n6tut")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_we5oj")
+HSlider/styles/slider = SubResource("StyleBoxLine_3twaq")
+OptionButton/constants/arrow_margin = 12
+OptionButton/icons/arrow = ExtResource("3_picjh")
+OptionButton/styles/focus = SubResource("StyleBoxEmpty_tbefs")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_oh6i0")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_tbefs")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_oh6i0")
+Panel/styles/panel = SubResource("StyleBoxFlat_4iswu")
+PopupMenu/colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+PopupMenu/constants/h_separation = 2
+PopupMenu/constants/v_separation = 8
+PopupMenu/icons/radio_checked = ExtResource("4_n6tut")
+PopupMenu/icons/radio_unchecked = SubResource("CompressedTexture2D_we5oj")
+PopupMenu/styles/hover = SubResource("StyleBoxEmpty_3twaq")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_3twaq")
+PopupMenu/styles/separator = SubResource("StyleBoxLine_oh6i0")

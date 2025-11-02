@@ -26,7 +26,7 @@ func _ready() -> void:
 	if high_precision_slider:
 		slider.step = 0.01
 	
-	var prefix: String = "%4.1f" if not high_precision_slider else "%3.2f"
+	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
 	line_edit.text = prefix % default_value
 
 
@@ -48,13 +48,13 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	var value: float = new_text.to_float()
 	value = clampf(value, min_value, max_value)
 	slider.value = value
-	var prefix: String = "%4.1f" if not high_precision_slider else "%3.2f"
+	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
 	line_edit.text = prefix % value
 	last_valid_text = line_edit.text
 
 
 func _on_slider_value_changed(value: float) -> void:
-	var prefix: String = "%4.1f" if not high_precision_slider else "%3.2f"
+	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
 	line_edit.text = prefix % value
 	last_valid_text = line_edit.text
 

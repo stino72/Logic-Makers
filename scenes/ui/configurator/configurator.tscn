@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene load_steps=9 format=3 uid="uid://b04gyclb7ohpl"]
 
+[ext_resource type="Texture2D" uid="uid://cdtrwmd2trjok" path="res://textures/configurator background.png" id="1_eeplf"]
 [ext_resource type="PackedScene" uid="uid://8rohxm4sqc41" path="res://scenes/ui/configurator/input_ui.tscn" id="1_iyhka"]
 [ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
 [ext_resource type="PackedScene" uid="uid://bfdukp5p7n62o" path="res://scenes/ui/configurator/variable_ui.tscn" id="1_vhyqh"]
@@ -7,9 +8,23 @@
 [ext_resource type="PackedScene" uid="uid://c12x4w7qes2e5" path="res://scenes/ui/configurator/delay_ui.tscn" id="2_jyhe3"]
 [ext_resource type="PackedScene" uid="uid://bew55ip7a8yco" path="res://scenes/ui/configurator/toggle ui.tscn" id="3_5c6h0"]
 
-[node name="configurator" type="Panel"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeplf"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_detail = 5
+
+[node name="configurator" type="TextureRect"]
+z_index = 2000
+offset_top = 24.0
 offset_right = 192.0
-offset_bottom = 616.0
+offset_bottom = 640.0
+texture = ExtResource("1_eeplf")
+expand_mode = 1
 script = ExtResource("1_m4pwe")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
@@ -48,3 +63,38 @@ layout_mode = 2
 
 [node name="toggle ui2" parent="VBoxContainer" instance=ExtResource("3_5c6h0")]
 layout_mode = 2
+
+[node name="bar" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eeplf")
+
+[node name="name label" type="Label" parent="bar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Configure"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close button" type="Button" parent="bar"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "x"
+flat = true
+
+[connection signal="mouse_entered" from="bar" to="." method="_on_bar_mouse_entered"]
+[connection signal="mouse_exited" from="bar" to="." method="_on_bar_mouse_exited"]
+[connection signal="pressed" from="bar/Close button" to="." method="_on_close_button_pressed"]

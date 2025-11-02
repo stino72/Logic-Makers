@@ -34,6 +34,7 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [node name="input icon" type="Panel"]
+z_index = 3000
 offset_right = 24.0
 offset_bottom = 24.0
 mouse_filter = 2

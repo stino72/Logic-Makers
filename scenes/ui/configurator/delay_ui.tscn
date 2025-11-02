@@ -1,11 +1,49 @@
-[gd_scene load_steps=4 format=3 uid="uid://c12x4w7qes2e5"]
+[gd_scene load_steps=9 format=3 uid="uid://c12x4w7qes2e5"]
 
 [ext_resource type="Script" uid="uid://bye0ftkplrmrv" path="res://scripts/configurator/delay_ui.gd" id="1_4aan4"]
 [ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="1_24c3v"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aixkp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.3137255)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4aan4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_detail = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqynh"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 corner_detail = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_4aan4"]
+color = Color(0.2901961, 0.36078432, 0.47058824, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j34wq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4aan4"]
 
 [node name="delay ui" type="Control"]
 custom_minimum_size = Vector2(176, 140)
@@ -41,6 +79,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 32.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aixkp")
 
 [node name="Panel" type="Panel" parent="VBoxContainer/delay slider/background"]
 layout_mode = 1
@@ -48,6 +87,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 88.0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4aan4")
 
 [node name="name Label" type="Label" parent="VBoxContainer/delay slider/background/Panel"]
 layout_mode = 1
@@ -84,10 +124,11 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -2.0
-offset_bottom = 14.0
+offset_top = -4.0
+offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
 step = 0.1
 value = 30.0
 
@@ -108,6 +149,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 32.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aixkp")
 
 [node name="Panel" type="Panel" parent="VBoxContainer/Duration slider/background"]
 layout_mode = 1
@@ -115,6 +157,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 88.0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j34wq")
 
 [node name="name Label" type="Label" parent="VBoxContainer/Duration slider/background/Panel"]
 layout_mode = 1
@@ -151,10 +194,11 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -2.0
-offset_bottom = 14.0
+offset_top = -4.0
+offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
 step = 0.1
 value = 30.0
 
@@ -176,6 +220,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 32.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aixkp")
 
 [node name="Panel" type="Panel" parent="VBoxContainer/Pause slider/background"]
 layout_mode = 1
@@ -183,6 +228,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 88.0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j34wq")
 
 [node name="name Label" type="Label" parent="VBoxContainer/Pause slider/background/Panel"]
 layout_mode = 1
@@ -205,6 +251,7 @@ offset_left = -88.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_iqynh")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_4aan4")
 text = "10000"
 alignment = 1
 max_length = 7
@@ -220,10 +267,11 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -2.0
-offset_bottom = 14.0
+offset_top = -4.0
+offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
 step = 0.1
 value = 30.0
 editable = false

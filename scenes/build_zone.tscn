@@ -46,4 +46,7 @@ script = ExtResource("3_wbdm3")
 [node name="block edit menu" parent="menus" instance=ExtResource("4_oyl7e")]
 
 [node name="configurator" parent="." instance=ExtResource("7_87pf5")]
-position = Vector2i(335, 85)
+offset_left = 335.0
+offset_top = 85.0
+offset_right = 527.0
+offset_bottom = 701.0
