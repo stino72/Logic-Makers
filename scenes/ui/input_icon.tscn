@@ -39,7 +39,6 @@ offset_bottom = 24.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2l63r")
 script = ExtResource("1_2l63r")
-default_pos = null
 
 [node name="Panel" type="Panel" parent="."]
 z_index = -1

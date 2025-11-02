@@ -62,10 +62,10 @@ var allowed_keys: Array[Key] = [
 	Key.KEY_LEFT,
 	Key.KEY_RIGHT,
 	
-	Key.KEY_F1, # override for move mouse up
-	Key.KEY_F2, # override for move mouse down
-	Key.KEY_F3, # override for move mouse left
-	Key.KEY_F4, # override for move mouse right
+	#Key.KEY_F1, # override for move mouse up
+	#Key.KEY_F2, # override for move mouse down
+	#Key.KEY_F3, # override for move mouse left
+	#Key.KEY_F4, # override for move mouse right
 ]
 
 var allowed_mouse_buttons: Array[MouseButton] = [
@@ -83,7 +83,7 @@ func _ready() -> void:
 	output_icon.texture = icon
 	input_name_label.text = input_name
 	if default_keybind:
-		button.text = OS.get_keycode_string(default_keybind)
+		set_icon(default_keybind)
 	elif default_mouse_button:
 		print("e")
 
@@ -97,10 +97,7 @@ func _input(event: InputEvent) -> void:
 			return
 		
 		if allowed_keys.has(event.keycode):
-			input_icon.set_key(event.keycode)
-			input_icon.show()
-			button.text = ""
-			button.release_focus()
+			set_icon(event.keycode)
 			waiting_for_input = false
 		
 	elif event is InputEventMouseButton:
@@ -110,6 +107,13 @@ func _input(event: InputEvent) -> void:
 		if allowed_mouse_buttons.has(event.button_index):
 			print(event)
 			waiting_for_input = false
+
+
+func set_icon(key: Key) -> void:
+	input_icon.set_key.call_deferred(key)
+	input_icon.show()
+	button.text = ""
+	button.release_focus()
 
 
 func _on_reset_button_pressed() -> void:

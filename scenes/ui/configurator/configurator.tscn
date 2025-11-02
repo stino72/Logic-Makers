@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene load_steps=7 format=3 uid="uid://b04gyclb7ohpl"]
 
 [ext_resource type="PackedScene" uid="uid://8rohxm4sqc41" path="res://scenes/ui/configurator/input_ui.tscn" id="1_iyhka"]
+[ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
 [ext_resource type="PackedScene" uid="uid://bfdukp5p7n62o" path="res://scenes/ui/configurator/variable_ui.tscn" id="1_vhyqh"]
 [ext_resource type="PackedScene" uid="uid://dx28bdiv2anp1" path="res://scenes/ui/configurator/enum_ui.tscn" id="2_4j6ib"]
 [ext_resource type="PackedScene" uid="uid://c12x4w7qes2e5" path="res://scenes/ui/configurator/delay_ui.tscn" id="2_jyhe3"]
@@ -9,6 +10,7 @@
 [node name="configurator" type="Panel"]
 offset_right = 192.0
 offset_bottom = 616.0
+script = ExtResource("1_m4pwe")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
