@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://cik1wxq6fad3x"]
+[gd_scene load_steps=7 format=3 uid="uid://cik1wxq6fad3x"]
 
 [ext_resource type="Script" uid="uid://cfhchdxf1xj63" path="res://scripts/configurator/input selector.gd" id="1_p2t3t"]
 [ext_resource type="Texture2D" uid="uid://bxvdv20kqamgm" path="res://icon.svg" id="2_yjjly"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://m64v1r6ab342" path="res://scenes/ui/input_icon.tscn" id="3_yjjly"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvy6m"]
@@ -112,14 +113,24 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -15.0
-offset_right = 20.0
-offset_bottom = 17.0
+offset_left = -23.0
+offset_top = -23.0
+offset_right = 23.0
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "-"
 flat = true
+
+[node name="select" parent="Panel/Panel2/VSplitContainer/Control2/Button" instance=ExtResource("3_qvy6m")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="reset button" type="Button" parent="Panel/Panel2/VSplitContainer/Control2"]
 layout_mode = 1
@@ -129,12 +140,22 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -15.0
-offset_bottom = 17.0
+offset_top = -23.0
+offset_bottom = 23.0
 grow_horizontal = 0
 grow_vertical = 2
 text = "x"
 flat = true
+
+[node name="select" parent="Panel/Panel2/VSplitContainer/Control2/reset button" instance=ExtResource("3_qvy6m")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="input icon" parent="Panel/Panel2/VSplitContainer/Control2" instance=ExtResource("3_yjjly")]
 visible = false
@@ -182,6 +203,16 @@ offset_right = 22.0
 offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="select" parent="Panel/Panel2/VSplitContainer/Control/toggle" instance=ExtResource("3_qvy6m")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="pressed" from="Panel/Panel2/VSplitContainer/Control2/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Panel/Panel2/VSplitContainer/Control2/reset button" to="." method="_on_reset_button_pressed"]

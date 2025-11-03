@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bew55ip7a8yco"]
+[gd_scene load_steps=3 format=3 uid="uid://bew55ip7a8yco"]
 
 [ext_resource type="Script" uid="uid://lioa30wg7op" path="res://scripts/configurator/connection_line.gd" id="1_66pox"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="2_vh1b5"]
 
 [node name="toggle ui" type="Control"]
 custom_minimum_size = Vector2(176, 32)
@@ -34,6 +35,16 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "Toggle Name"
 vertical_alignment = 1
+
+[node name="select" parent="." instance=ExtResource("2_vh1b5")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

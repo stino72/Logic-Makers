@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://jjbjyp7g07hg"]
+
+[ext_resource type="Texture2D" uid="uid://do0lujjui7lfe" path="res://textures/theme/select.png" id="1_lenew"]
+[ext_resource type="Script" uid="uid://eqc4yjvwq72w" path="res://scripts/configurator/select.gd" id="2_chfu2"]
+
+[node name="select" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 32.0
+mouse_filter = 1
+script = ExtResource("2_chfu2")
+
+[node name="icon" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_lenew")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

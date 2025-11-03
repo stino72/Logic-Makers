@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bfdukp5p7n62o"]
+[gd_scene load_steps=7 format=3 uid="uid://bfdukp5p7n62o"]
 
 [ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="1_4iswu"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="2_iv875"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_gbywv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iv875"]
 content_margin_left = 0.0
@@ -74,6 +76,7 @@ anchor_bottom = 1.0
 offset_top = -32.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_iv875")
 theme_override_styles/normal = SubResource("StyleBoxFlat_5gu60")
 text = "10000"
 alignment = 1
@@ -95,6 +98,18 @@ grow_horizontal = 2
 grow_vertical = 0
 step = 0.1
 value = 30.0
+
+[node name="select" parent="background/Slider" instance=ExtResource("3_gbywv")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 1.9999695
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="focus_exited" from="background/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="background/LineEdit" to="." method="_on_line_edit_text_changed"]
