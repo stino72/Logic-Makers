@@ -1,6 +1,12 @@
 class_name LogicGate
 extends Sprite2D
 
+const INPUT_UI = preload("uid://8rohxm4sqc41")
+const VARIABLE_UI = preload("uid://bfdukp5p7n62o")
+const DELAY_UI = preload("uid://c12x4w7qes2e5")
+const ENUM_UI = preload("uid://dx28bdiv2anp1")
+const TOGGLE_UI = preload("uid://bew55ip7a8yco")
+
 @export var logic_gate_data: LogicGateData = null
 @export var gate_color: Color = Colors.TRAILMAKERS_COLORS[8]
 
@@ -9,15 +15,59 @@ extends Sprite2D
 
 var is_placed: bool = false
 
+var show_configurator: bool = false:
+	set(i):
+		show_configurator = i
+		configurator.visible = i
+
 @onready var node_2d: Node2D = $Node2D
 @onready var area_2d: Area2D = $Area2D
 @onready var base: Sprite2D = $base
+
+@onready var configurator: Configurator = $configurator
 
 func _ready() -> void:
 	texture = logic_gate_data.texture
 	modulate = placing_color
 	z_index = 100
 	node_2d.hide()
+	
+	setup_configure()
+	
+	configurator.hide()
+
+
+func setup_configure() -> void:
+	if logic_gate_data.input_count > 0:
+		var input: InputUI = INPUT_UI.instantiate()
+		configurator.container.add_child(input, true)
+		input.input_negative.visible = true if logic_gate_data.input_count == 2 else false
+	
+	for i: VariableSettings in logic_gate_data.variables:
+		var variable: VariableUI = VARIABLE_UI.instantiate()
+		variable.variable_name = i.variable_name
+		variable.default_value = i.default_value
+		variable.min_value = i.min_value
+		variable.max_value = i.max_value
+		configurator.container.add_child(variable, true)
+	
+	if logic_gate_data.has_timing_settings:
+		configurator.container.add_child(DELAY_UI.instantiate(), true)
+	
+	if logic_gate_data.mode_enum:
+		var enum_ui: EnumUI = ENUM_UI.instantiate()
+		enum_ui.enum_name = logic_gate_data.mode_enum.enum_name
+		enum_ui.options = logic_gate_data.mode_enum.options
+		enum_ui.default = logic_gate_data.mode_enum.default
+		configurator.container.add_child(enum_ui, true)
+	
+	for i: ToggleSettings in logic_gate_data.toggles:
+		var toggle: ToggleUI = TOGGLE_UI.instantiate()
+		toggle.toggle_name = i.toggle_name
+		toggle.toggle_default = i.toggle_default
+		configurator.container.add_child(toggle, true)
+	
+	configurator.update_configurator()
 
 
 func _process(_delta: float) -> void:
@@ -57,7 +107,16 @@ func set_color(color: Color) -> void:
 
 
 func set_logic_gate_data(data: LogicGateData) -> void:
-	texture = data.texture
+	logic_gate_data = data
+	texture = logic_gate_data.texture
+	
+	for i: Node in configurator.container.get_children():
+		i.queue_free()
+	
+	await get_tree().process_frame
+	await get_tree().process_frame
+	
+	setup_configure()
 
 
 func pick_up() -> void:
@@ -95,3 +154,7 @@ func is_overlaping_point(off_set: Vector2) -> bool:
 		if i.position.is_equal_approx(position + off_set):
 			return true
 	return false
+
+
+func _on_configurator_closed() -> void:
+	show_configurator = false

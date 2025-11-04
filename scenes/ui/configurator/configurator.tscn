@@ -1,12 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene load_steps=4 format=3 uid="uid://b04gyclb7ohpl"]
 
 [ext_resource type="Texture2D" uid="uid://cdtrwmd2trjok" path="res://textures/configurator background.png" id="1_eeplf"]
-[ext_resource type="PackedScene" uid="uid://8rohxm4sqc41" path="res://scenes/ui/configurator/input_ui.tscn" id="1_iyhka"]
 [ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
-[ext_resource type="PackedScene" uid="uid://bfdukp5p7n62o" path="res://scenes/ui/configurator/variable_ui.tscn" id="1_vhyqh"]
-[ext_resource type="PackedScene" uid="uid://dx28bdiv2anp1" path="res://scenes/ui/configurator/enum_ui.tscn" id="2_4j6ib"]
-[ext_resource type="PackedScene" uid="uid://c12x4w7qes2e5" path="res://scenes/ui/configurator/delay_ui.tscn" id="2_jyhe3"]
-[ext_resource type="PackedScene" uid="uid://bew55ip7a8yco" path="res://scenes/ui/configurator/toggle ui.tscn" id="3_5c6h0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeplf"]
 content_margin_left = 0.0
@@ -38,31 +33,6 @@ offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="input ui" parent="VBoxContainer" instance=ExtResource("1_iyhka")]
-layout_mode = 2
-
-[node name="variable UI" parent="VBoxContainer" instance=ExtResource("1_vhyqh")]
-layout_mode = 2
-
-[node name="variable UI2" parent="VBoxContainer" instance=ExtResource("1_vhyqh")]
-layout_mode = 2
-min_value = -1.0
-max_value = 1.0
-default_value = 1.0
-high_precision_slider = true
-
-[node name="delay ui" parent="VBoxContainer" instance=ExtResource("2_jyhe3")]
-layout_mode = 2
-
-[node name="enum ui" parent="VBoxContainer" instance=ExtResource("2_4j6ib")]
-layout_mode = 2
-
-[node name="toggle ui" parent="VBoxContainer" instance=ExtResource("3_5c6h0")]
-layout_mode = 2
-
-[node name="toggle ui2" parent="VBoxContainer" instance=ExtResource("3_5c6h0")]
-layout_mode = 2
 
 [node name="bar" type="Panel" parent="."]
 layout_mode = 1

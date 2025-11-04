@@ -1,3 +1,4 @@
+class_name ToggleUI
 extends Control
 
 var toggle_name: String = "Toggle"

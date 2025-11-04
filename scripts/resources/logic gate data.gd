@@ -3,6 +3,7 @@ extends Resource
 
 @export var texture: CompressedTexture2D
 
+@export_group("configurator")
 @export_range(0, 2) var input_count: int = 2
 @export var variables: Array[VariableSettings] = []
 @export var has_timing_settings: bool = true

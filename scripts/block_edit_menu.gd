@@ -13,6 +13,8 @@ func _ready() -> void:
 
 
 func toggle_menu(gate: LogicGate) -> void:
+	set_item_checked(1, gate.show_configurator)
+	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	buildzone.menus.close_all()
 	
@@ -29,7 +31,7 @@ func _on_index_pressed(index: int) -> void:
 	
 	match index:
 		1: # show configure
-			toggle_item_checked(1)
+			editing_gate.show_configurator = !editing_gate.show_configurator
 			
 		5: # move
 			editing_gate.pick_up()

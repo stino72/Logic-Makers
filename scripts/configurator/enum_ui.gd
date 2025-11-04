@@ -1,3 +1,4 @@
+class_name EnumUI
 extends Control
 
 var enum_name: String = "enum"

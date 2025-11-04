@@ -1,3 +1,4 @@
+class_name InputUI
 extends Control
 
 @onready var input_negative: Control = $"HBoxContainer/input Negative"

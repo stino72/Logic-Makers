@@ -1,4 +1,7 @@
+class_name Configurator
 extends TextureRect
+
+signal closed
 
 var mouse_overlapping_bar: bool = false
 
@@ -26,7 +29,7 @@ func _process(_delta: float) -> void:
 		dragging = false
 	
 	if dragging:
-		position = get_global_mouse_position() - drag_pos
+		position = get_parent().get_local_mouse_position() - drag_pos
 
 
 func update_configurator() -> void:
@@ -54,4 +57,5 @@ func _on_bar_mouse_exited() -> void:
 
 
 func _on_close_button_pressed() -> void:
+	closed.emit()
 	hide()

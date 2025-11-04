@@ -1,3 +1,4 @@
+class_name VariableUI
 extends Control
 
 @export var name_label: Label
