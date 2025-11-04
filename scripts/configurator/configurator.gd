@@ -41,7 +41,7 @@ func update_configurator() -> void:
 			continue
 		ui_size += configue_ui.size.y + container.get_theme_constant("separation")
 	
-	size.y = ui_size
+	size.y = ui_size + 12
 
 
 func _on_configue_ui_visibility_changed() -> void:

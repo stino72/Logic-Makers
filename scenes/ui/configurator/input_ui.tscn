@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://bmdwv1jqq7pva" path="res://scripts/configurator/input_ui.gd" id="1_ot7xs"]
 
 [node name="input ui" type="Control"]
-custom_minimum_size = Vector2(176, 144)
+custom_minimum_size = Vector2(176, 120)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 176.0
-offset_bottom = 144.0
+offset_bottom = 120.0
 script = ExtResource("1_ot7xs")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]

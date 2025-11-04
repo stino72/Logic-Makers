@@ -75,9 +75,10 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 
 @onready var output_icon: TextureRect = $"Panel/Panel2/Panel/output icon"
 @onready var input_name_label: Label = $"Panel/Panel2/input name"
-@onready var button: Button = $Panel/Panel2/VSplitContainer/Control2/Button
 
-@onready var input_icon: InputIcon = $"Panel/Panel2/VSplitContainer/Control2/input icon"
+@onready var button: Button = $Panel/VSplitContainer/Control2/Button
+@onready var input_icon: InputIcon = $"Panel/VSplitContainer/Control2/input icon"
+
 
 func _ready() -> void:
 	output_icon.texture = icon
