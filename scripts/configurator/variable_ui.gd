@@ -36,7 +36,7 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 		last_valid_text = ""
 		return
 	
-	if (!new_text.is_valid_float() and new_text != "-" and new_text != "-.") or new_text.length() > 5:
+	if (!new_text.is_valid_float() and new_text != "-" and new_text != "-." and new_text != ".") or new_text.length() > 5:
 		var cursor_pos: int = line_edit.get_caret_column()
 		line_edit.text = last_valid_text
 		line_edit.set_caret_column(cursor_pos - 1)
@@ -49,8 +49,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	var value: float = new_text.to_float()
 	value = clampf(value, min_value, max_value)
 	slider.value = value
-	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
-	line_edit.text = prefix % value
+	line_edit.text = str(value)
 	last_valid_text = line_edit.text
 
 
