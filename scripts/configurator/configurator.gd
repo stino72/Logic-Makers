@@ -63,8 +63,6 @@ func update_line() -> void:
 	
 	var pos_center: Vector2 = Vector2(pos_gate.x - diff.y * signf(diff.x) * signf(diff.y), 0)
 	
-	print(diff)
-	
 	line.set_point_position(0, pos_menu)
 	line.set_point_position(1, pos_center)
 	line.set_point_position(2, pos_gate)

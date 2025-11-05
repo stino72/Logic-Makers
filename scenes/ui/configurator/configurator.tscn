@@ -44,14 +44,19 @@ offset_bottom = 1.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeplf")
 
-[node name="name label" type="Label" parent="bar"]
+[node name="name label" type="RichTextLabel" parent="bar"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Configure"
+mouse_filter = 2
+bbcode_enabled = true
+text = "[b]Block Configurator"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -76,6 +81,7 @@ position = Vector2(192, 0)
 z_index = -2001
 points = PackedVector2Array(0, 0, 0, 0, 0, 0)
 width = 5.0
+default_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
 texture = ExtResource("3_5c6h0")
 
 [connection signal="mouse_entered" from="bar" to="." method="_on_bar_mouse_entered"]
