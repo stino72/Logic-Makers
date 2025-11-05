@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://cik1wxq6fad3x"]
 
 [ext_resource type="Script" uid="uid://cfhchdxf1xj63" path="res://scripts/configurator/input selector.gd" id="1_p2t3t"]
-[ext_resource type="Texture2D" uid="uid://bxvdv20kqamgm" path="res://icon.svg" id="2_yjjly"]
+[ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="2_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://m64v1r6ab342" path="res://scenes/ui/input_icon.tscn" id="3_yjjly"]
 
@@ -47,7 +47,7 @@ offset_left = 1.0
 offset_right = 87.0
 offset_bottom = 120.0
 script = ExtResource("1_p2t3t")
-icon = ExtResource("2_yjjly")
+icon = ExtResource("2_qvy6m")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -73,7 +73,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 14
 text = "Negative"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -94,13 +94,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 10.545
-offset_top = 3.5
-offset_right = -10.455
-offset_bottom = 1.5
+offset_left = 11.0
+offset_top = 5.0
+offset_right = -11.000004
+offset_bottom = -0.50001335
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_yjjly")
+texture = ExtResource("2_qvy6m")
 expand_mode = 1
 
 [node name="VSplitContainer" type="VBoxContainer" parent="Panel"]

@@ -1,7 +1,9 @@
-[gd_resource type="Theme" load_steps=17 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=19 format=3 uid="uid://bm6r27m2b7x84"]
 
+[ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
 [ext_resource type="Texture2D" uid="uid://gmgtr40cd3r0" path="res://textures/theme/grabber disabled.png" id="2_n6tut"]
+[ext_resource type="Texture2D" uid="uid://cep0r7r0wey45" path="res://textures/theme/unchecked.png" id="2_oh6i0"]
 [ext_resource type="Texture2D" uid="uid://codcsufqeg1jd" path="res://textures/theme/arrow.png" id="3_picjh"]
 [ext_resource type="Texture2D" uid="uid://dcpff0tpika5k" path="res://textures/theme/radio checked.png" id="4_n6tut"]
 
@@ -57,16 +59,20 @@ corner_detail = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3twaq"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3twaq"]
-bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
-
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_oh6i0"]
 color = Color(1, 1, 1, 0.47843137)
 grow_begin = -4.0
 grow_end = -4.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3twaq"]
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+
 [resource]
 Button/styles/focus = SubResource("StyleBoxEmpty_we5oj")
+CheckBox/icons/checked = ExtResource("1_3twaq")
+CheckBox/icons/radio_checked = ExtResource("4_n6tut")
+CheckBox/icons/radio_unchecked = null
+CheckBox/icons/unchecked = ExtResource("2_oh6i0")
 HSlider/icons/grabber = ExtResource("1_tbefs")
 HSlider/icons/grabber_disabled = ExtResource("2_n6tut")
 HSlider/icons/grabber_highlight = ExtResource("1_tbefs")
@@ -85,8 +91,12 @@ Panel/styles/panel = SubResource("StyleBoxFlat_4iswu")
 PopupMenu/colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 PopupMenu/constants/h_separation = 2
 PopupMenu/constants/v_separation = 8
+PopupMenu/icons/checked = ExtResource("1_3twaq")
 PopupMenu/icons/radio_checked = ExtResource("4_n6tut")
 PopupMenu/icons/radio_unchecked = SubResource("CompressedTexture2D_we5oj")
+PopupMenu/icons/unchecked = ExtResource("2_oh6i0")
 PopupMenu/styles/hover = SubResource("StyleBoxEmpty_3twaq")
+PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_oh6i0")
+PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_oh6i0")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_3twaq")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_oh6i0")
