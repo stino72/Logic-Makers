@@ -135,6 +135,7 @@ grow_vertical = 0
 theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
 step = 0.1
 value = 30.0
+scrollable = false
 script = ExtResource("4_q2ra5")
 
 [node name="select" parent="VBoxContainer/delay slider/background/Slider" instance=ExtResource("4_aixkp")]
@@ -219,6 +220,7 @@ grow_vertical = 0
 theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
 step = 0.1
 value = 30.0
+scrollable = false
 script = ExtResource("4_q2ra5")
 
 [node name="select" parent="VBoxContainer/Duration slider/background/Slider" instance=ExtResource("4_aixkp")]
@@ -307,6 +309,7 @@ theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
 step = 0.1
 value = 30.0
 editable = false
+scrollable = false
 script = ExtResource("4_q2ra5")
 
 [node name="select" parent="VBoxContainer/Pause slider/background/Slider" instance=ExtResource("4_aixkp")]

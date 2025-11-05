@@ -30,10 +30,10 @@ texture = ExtResource("2_7ax4e")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 z_index = -1000
-offset_left = -5000000.0
-offset_top = -5000000.0
-offset_right = 5000000.0
-offset_bottom = 5000000.0
+offset_left = -1536.0
+offset_top = -1536.0
+offset_right = 1536.0
+offset_bottom = 1536.0
 mouse_filter = 2
 color = Color(0.054220617, 0.07459121, 0.10172378, 1)
 

@@ -118,26 +118,30 @@ custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 
 [node name="Button" type="Button" parent="Panel/VSplitContainer/Control2"]
+custom_minimum_size = Vector2(50.000046, 41)
 layout_mode = 1
 anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -22.0
-offset_right = 23.0
+offset_left = -25.0
+offset_right = 25.000046
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 32
 text = "-"
 flat = true
+clip_text = true
 
 [node name="select" parent="Panel/VSplitContainer/Control2/Button" instance=ExtResource("3_qvy6m")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -3.0
-offset_right = 2.0
-offset_bottom = 0.0
+offset_top = 4.0
+offset_right = -4.5776367e-05
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 
