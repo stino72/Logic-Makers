@@ -1,7 +1,7 @@
-[gd_resource type="Theme" load_steps=18 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=17 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
-[ext_resource type="Texture2D" uid="uid://bthskl2e0cadw" path="res://textures/theme/grabber_highlight.png" id="2_picjh"]
+[ext_resource type="Texture2D" uid="uid://gmgtr40cd3r0" path="res://textures/theme/grabber disabled.png" id="2_n6tut"]
 [ext_resource type="Texture2D" uid="uid://codcsufqeg1jd" path="res://textures/theme/arrow.png" id="3_picjh"]
 [ext_resource type="Texture2D" uid="uid://dcpff0tpika5k" path="res://textures/theme/radio checked.png" id="4_n6tut"]
 
@@ -9,9 +9,6 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6tut"]
 bg_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we5oj"]
-bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_3twaq"]
 color = Color(0.2901961, 0.36078432, 0.47058824, 1)
@@ -71,9 +68,10 @@ grow_end = -4.0
 [resource]
 Button/styles/focus = SubResource("StyleBoxEmpty_we5oj")
 HSlider/icons/grabber = ExtResource("1_tbefs")
-HSlider/icons/grabber_highlight = ExtResource("2_picjh")
+HSlider/icons/grabber_disabled = ExtResource("2_n6tut")
+HSlider/icons/grabber_highlight = ExtResource("1_tbefs")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_n6tut")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_we5oj")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_n6tut")
 HSlider/styles/slider = SubResource("StyleBoxLine_3twaq")
 LineEdit/colors/selection_color = Color(0.5803922, 0.7176471, 0.89411765, 1)
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_n6tut")
