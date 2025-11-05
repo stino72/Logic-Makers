@@ -57,6 +57,7 @@ shape = SubResource("RectangleShape2D_iqory")
 z_index = 1
 texture = ExtResource("5_3rgqt")
 
-[node name="configurator" parent="." instance=ExtResource("6_3rgqt")]
+[node name="configurator" parent="." node_paths=PackedStringArray("logic_gate") instance=ExtResource("6_3rgqt")]
+logic_gate = NodePath("..")
 
 [connection signal="closed" from="configurator" to="." method="_on_configurator_closed"]
