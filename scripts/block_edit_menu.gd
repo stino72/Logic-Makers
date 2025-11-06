@@ -4,12 +4,12 @@ extends PopupMenu
 var editing_gate: LogicGate
 
 func _ready() -> void:
-	add_submenu_node_item("Change Type", $"block menu", 3)
-	add_submenu_node_item("Change Color", $"Color menu", 4)
-	add_separator("", 5)
-	add_item("Move", 6)
+	add_submenu_node_item("Change Type", $"block menu", 5)
+	add_submenu_node_item("Change Color", $"Color menu", 6)
 	add_separator("", 7)
-	add_item("Delete", 8)
+	add_item("Move", 8)
+	add_separator("", 9)
+	add_item("Delete", 10)
 
 
 func toggle_menu(gate: LogicGate) -> void:
@@ -33,12 +33,19 @@ func _on_index_pressed(index: int) -> void:
 		1: # show configure
 			editing_gate.show_configurator = !editing_gate.show_configurator
 			
-		5: # move
+		2: # reset configurator value
+			editing_gate.set_logic_gate_data(editing_gate.logic_gate_data)
+			
+		3: # reset configurator posistion
+			editing_gate.configurator.position = Vector2.ZERO
+			editing_gate.configurator.update_line()
+			
+		8: # move
 			editing_gate.pick_up()
 			buildzone.highlight.hide()
 			buildzone.current_gate = editing_gate
 			
-		7: # delete
+		10: # delete
 			editing_gate.delete()
 			
 			buildzone.highlight.hide()

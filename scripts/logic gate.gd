@@ -111,10 +111,8 @@ func set_logic_gate_data(data: LogicGateData) -> void:
 	texture = logic_gate_data.texture
 	
 	for i: Node in configurator.container.get_children():
+		i.hide()
 		i.queue_free()
-	
-	await get_tree().process_frame
-	await get_tree().process_frame
 	
 	setup_configure()
 

@@ -58,10 +58,8 @@ z_index = 1
 texture = ExtResource("5_3rgqt")
 
 [node name="configurator" parent="." node_paths=PackedStringArray("logic_gate") instance=ExtResource("6_3rgqt")]
-offset_left = 160.0
-offset_top = -80.0
-offset_right = 352.0
-offset_bottom = 536.0
+offset_top = 0.0
+offset_bottom = 100.0
 logic_gate = NodePath("..")
 
 [connection signal="closed" from="configurator" to="." method="_on_configurator_closed"]
