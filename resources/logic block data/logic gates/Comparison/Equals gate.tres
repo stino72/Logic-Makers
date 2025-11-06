@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=10 format=3 uid="uid://rkn8uxe11r8s"]
+
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="1_cw7aq"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_jqvrq"]
+[ext_resource type="Texture2D" uid="uid://bihx3xpt3gh8m" path="res://textures/logic blocks/Comparison/Equals gate.png" id="2_ujhl1"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_cw7aq"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_4ss4y"]
+
+[sub_resource type="Resource" id="Resource_4ss4y"]
+script = ExtResource("1_cw7aq")
+enum_name = "Comparison Mode"
+options = Array[String](["Equals"])
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
+[sub_resource type="Resource" id="Resource_cw7aq"]
+script = ExtResource("3_cw7aq")
+toggle_name = "Clamp Input"
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_jqvrq"]
+script = ExtResource("4_4ss4y")
+variable_name = "Threshold"
+default_value = 1.0
+min_value = -100.0
+max_value = 100.0
+high_precision_slider = true
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[sub_resource type="Resource" id="Resource_ilto3"]
+script = ExtResource("4_4ss4y")
+variable_name = "Output"
+default_value = 1.0
+min_value = -1.0
+max_value = 1.0
+high_precision_slider = true
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[resource]
+script = ExtResource("1_jqvrq")
+name = "Comparison Logic Gate"
+texture = ExtResource("2_ujhl1")
+variables = Array[ExtResource("4_4ss4y")]([SubResource("Resource_jqvrq"), SubResource("Resource_ilto3")])
+mode_enum = SubResource("Resource_4ss4y")
+toggles = Array[ExtResource("3_cw7aq")]([SubResource("Resource_cw7aq")])
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

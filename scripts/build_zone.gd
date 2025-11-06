@@ -63,6 +63,22 @@ func gate_edit() -> void:
 		if Input.is_action_just_pressed("delete"):
 			block_edit_menu.toggle_menu(over_lapping_gate)
 			return
+		
+		if Input.is_action_just_pressed("move"):
+			over_lapping_gate.pick_up()
+			highlight.hide()
+			current_gate = over_lapping_gate
+			menus.close_all()
+		
+		if Input.is_action_just_pressed("delete gate"):
+			over_lapping_gate.delete()
+			highlight.hide()
+			over_lapping_gate = null
+			menus.close_all()
+		
+		if Input.is_action_just_pressed("toggle configurator"):
+			over_lapping_gate.show_configurator = !over_lapping_gate.show_configurator
+			menus.close_all()
 	
 	if not current_gate:
 		return

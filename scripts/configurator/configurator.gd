@@ -12,6 +12,8 @@ var dragging: bool = false
 var drag_pos: Vector2
 
 @onready var container: VBoxContainer = $VBoxContainer
+@onready var name_label: Label = $"name label"
+
 @onready var line: Line2D = $Line2D
 
 @onready var line_marker_1: Marker2D = $"line marker 1"
@@ -24,7 +26,6 @@ func _ready() -> void:
 		configue_ui.visibility_changed.connect(_on_configue_ui_visibility_changed)
 		
 	update_line()
-
 
 
 func _process(_delta: float) -> void:
@@ -41,6 +42,8 @@ func _process(_delta: float) -> void:
 
 
 func update_configurator() -> void:
+	name_label.text = logic_gate.logic_gate_data.name
+	
 	var children: Array[Node] = container.get_children()
 	var ui_size: float = 0
 	for i: int in children.size():
@@ -49,7 +52,7 @@ func update_configurator() -> void:
 			continue
 		ui_size += configue_ui.size.y + container.get_theme_constant("separation")
 	
-	size.y = ui_size + 12
+	size.y = ui_size + 24
 
 
 func update_line() -> void:

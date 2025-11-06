@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
 [ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="1_51qvj"]
-[ext_resource type="Resource" uid="uid://whj06o8sp1ef" path="res://resources/Boolean/OR gate.tres" id="2_ckfki"]
+[ext_resource type="Resource" uid="uid://whj06o8sp1ef" path="res://resources/logic block data/logic gates/Boolean/OR gate.tres" id="2_ckfki"]
 [ext_resource type="PackedScene" uid="uid://b656cnrggf56g" path="res://scenes/line connection.tscn" id="5_0cgve"]
 [ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="5_3rgqt"]
 [ext_resource type="PackedScene" uid="uid://b04gyclb7ohpl" path="res://scenes/ui/configurator/configurator.tscn" id="6_3rgqt"]

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=21 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=22 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cep0r7r0wey45" path="res://textures/theme/unchecked.png" id="2_oh6i0"]
 [ext_resource type="Texture2D" uid="uid://codcsufqeg1jd" path="res://textures/theme/arrow.png" id="3_picjh"]
 [ext_resource type="Texture2D" uid="uid://dcpff0tpika5k" path="res://textures/theme/radio checked.png" id="4_n6tut"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="7_oh6i0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_we5oj"]
 
@@ -87,6 +88,7 @@ grow_end = -4.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3twaq"]
 bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_detail = 5
 
 [resource]
 Button/styles/focus = SubResource("StyleBoxEmpty_we5oj")
@@ -115,6 +117,7 @@ Panel/styles/panel = SubResource("StyleBoxFlat_4iswu")
 PopupMenu/colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 PopupMenu/constants/h_separation = 2
 PopupMenu/constants/v_separation = 8
+PopupMenu/fonts/font_separator = ExtResource("7_oh6i0")
 PopupMenu/icons/checked = ExtResource("1_3twaq")
 PopupMenu/icons/radio_checked = ExtResource("4_n6tut")
 PopupMenu/icons/radio_unchecked = SubResource("CompressedTexture2D_we5oj")

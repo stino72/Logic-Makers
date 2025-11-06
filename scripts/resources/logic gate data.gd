@@ -1,6 +1,7 @@
 class_name LogicGateData
 extends Resource
 
+@export var name: String = "block Name"
 @export var texture: CompressedTexture2D
 
 @export_group("configurator")

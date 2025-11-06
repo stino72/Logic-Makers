@@ -7,9 +7,13 @@ func _ready() -> void:
 	add_submenu_node_item("Change Type", $"block menu", 5)
 	add_submenu_node_item("Change Color", $"Color menu", 6)
 	add_separator("", 7)
-	add_item("Move", 8)
+	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
+	add_item("Move", 8, KEY_MASK_CTRL | KEY_X)
 	add_separator("", 9)
-	add_item("Delete", 10)
+	add_item("Delete", 10, KEY_DELETE)
+	
+	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
+	set_item_accelerator(1, KEY_MASK_CTRL | KEY_E)
 
 
 func toggle_menu(gate: LogicGate) -> void:
