@@ -18,6 +18,8 @@ var show_preview: bool = false
 @onready var block_menu: BlockMenu = $"menus/block menu"
 @onready var block_edit_menu: BlockEditMenu = $"menus/block edit menu"
 
+@onready var preview_arrow: Line2D = $"preview arrow"
+
 @onready var menus: Menus = $menus
 
 func _ready() -> void:
@@ -36,6 +38,7 @@ func new_gate(data: LogicGateData) -> void:
 func _process(_delta: float) -> void:
 	if line_start and Input.is_action_just_pressed("delete"):
 		line_start = null
+		preview_arrow.hide()
 		return
 	
 	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start:
@@ -53,8 +56,6 @@ func gate_edit() -> void:
 	connection_highlight.hide()
 	
 	if current_gate == null and over_lapping_gate:
-		
-		#highlight.position = over_lapping_gate.position
 		
 		if Input.is_action_just_pressed("delete"):
 			block_edit_menu.toggle_menu(over_lapping_gate)
@@ -91,6 +92,9 @@ func gate_edit() -> void:
 
 
 func show_highlight() -> void:
+	if line_start:
+		return
+	
 	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5
 	highlight.size = over_lapping_gate.texture.get_size()
 	highlight.show()
@@ -113,11 +117,20 @@ func connection_edit() -> void:
 func place_line(conncetion: LineConnection) -> void:
 	if line_start == null:
 		line_start = conncetion
+		show_preview_arrow(conncetion.start_point.global_position, conncetion.rotation, conncetion.owner.gate_color)
 	elif line_start.owner != conncetion.owner:
 		var line: ConnectionLine = CONNECTION_LINE.instantiate()
 		add_child(line, true)
 		line.create_line(line_start, conncetion)
 		line_start = null
+		preview_arrow.hide()
+
+
+func show_preview_arrow(pos: Vector2, rot: float, c: Color) -> void:
+	preview_arrow.global_position = pos
+	preview_arrow.rotation = rot
+	preview_arrow.modulate = c
+	preview_arrow.show()
 
 
 func _on_logic_gate_mouse_entered(gate: LogicGate) -> void:

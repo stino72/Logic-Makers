@@ -1,12 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://dh1d5j1srfr60"]
+[gd_scene load_steps=3 format=3 uid="uid://dh1d5j1srfr60"]
 
-[ext_resource type="Texture2D" uid="uid://xut80oo3w804" path="res://textures/connection line.png" id="1_asxao"]
 [ext_resource type="Script" uid="uid://b2eiooxb8vwh7" path="res://scripts/connection_line.gd" id="2_nvon2"]
 [ext_resource type="Texture2D" uid="uid://dwxglyhj771p" path="res://textures/arrow head.png" id="3_os5qp"]
 
 [node name="connection line" type="Line2D"]
 width = 15.0
-texture = ExtResource("1_asxao")
 texture_mode = 2
 joint_mode = 2
 script = ExtResource("2_nvon2")

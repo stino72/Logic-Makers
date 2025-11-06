@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=8 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dbrokfyw0njuv" path="res://scenes/ui/block_menu.tscn" id="3_bupna"]
 [ext_resource type="Script" uid="uid://duikl6xos3lno" path="res://scripts/menus.gd" id="3_wbdm3"]
 [ext_resource type="PackedScene" uid="uid://c6y8qk1cc37ej" path="res://scenes/ui/block_edit_menu.tscn" id="4_oyl7e"]
+[ext_resource type="Texture2D" uid="uid://dwxglyhj771p" path="res://textures/arrow head.png" id="7_87pf5"]
 
 [node name="build zone" type="Node2D" groups=["build zone"]]
 script = ExtResource("1_6tvb5")
@@ -51,3 +52,14 @@ script = ExtResource("3_wbdm3")
 [node name="block menu" parent="menus" instance=ExtResource("3_bupna")]
 
 [node name="block edit menu" parent="menus" instance=ExtResource("4_oyl7e")]
+
+[node name="preview arrow" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(0, 0, 0, -100)
+width = 15.0
+
+[node name="ArrowHead" type="Sprite2D" parent="preview arrow"]
+position = Vector2(1.1368684e-12, -111.99998)
+rotation = -1.5707964
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("7_87pf5")
