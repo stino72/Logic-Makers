@@ -12,6 +12,10 @@ var is_mouse_overlapping: bool = false
 func _ready() -> void:
 	label.text = toggle_name
 	check_button.button_pressed = toggle_default
+	
+	Global.preview_changed.connect(_on_preview_changed)
+	if check_button.button_pressed == toggle_default and Global.is_preview:
+		hide()
 
 
 func _process(_delta: float) -> void:
@@ -25,3 +29,10 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	is_mouse_overlapping = false
+
+
+func _on_preview_changed(preview: bool) -> void:
+	if check_button.button_pressed == toggle_default and preview:
+		hide()
+	else:
+		show()

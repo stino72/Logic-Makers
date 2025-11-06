@@ -1,13 +1,16 @@
+class_name InputDisplay
 extends Control
 
 const NULL_KEY_STRING = "-"
 
 @export var icon: CompressedTexture2D
 @export var input_name: String = "Input name"
-@export var default_keybind: Key
+@export var default_keybind: Key = Key.KEY_NONE
 @export var default_mouse_button: MouseButton
 
 var waiting_for_input: bool = false
+
+var current_key: Key
 
 var allowed_keys: Array[Key] = [
 	Key.KEY_A,
@@ -79,6 +82,7 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 @onready var button: Button = $Panel/VSplitContainer/Control2/Button
 @onready var input_icon: InputIcon = $"Panel/VSplitContainer/Control2/input icon"
 
+@onready var toggle: CheckButton = $Panel/VSplitContainer/Control/toggle
 
 func _ready() -> void:
 	output_icon.texture = icon
@@ -111,14 +115,24 @@ func _input(event: InputEvent) -> void:
 
 
 func set_icon(key: Key) -> void:
+	current_key = key
 	input_icon.set_key.call_deferred(key)
 	input_icon.show()
 	button.text = ""
 	button.release_focus()
 
 
+func is_default() -> bool:
+	if toggle.button_pressed == true:
+		return false
+	elif current_key != default_keybind:
+		return false
+	return true
+
+
 func _on_reset_button_pressed() -> void:
 	button.text = NULL_KEY_STRING
+	current_key = Key.KEY_NONE
 	input_icon.hide()
 
 

@@ -20,12 +20,9 @@ var drag_pos: Vector2
 @onready var line_marker_2: Marker2D = $"line marker 2"
 
 func _ready() -> void:
-	var children: Array[Node] = container.get_children()
-	for i: int in children.size():
-		var configue_ui: Control = children[i]
-		configue_ui.visibility_changed.connect(_on_configue_ui_visibility_changed)
-		
 	update_line()
+	
+	Global.preview_changed.connect(_on_preview_changed)
 
 
 func _process(_delta: float) -> void:
@@ -52,7 +49,7 @@ func update_configurator() -> void:
 			continue
 		ui_size += configue_ui.size.y + container.get_theme_constant("separation")
 	
-	size.y = ui_size + 24
+	size.y = ui_size + 32
 
 
 func update_line() -> void:
@@ -71,8 +68,8 @@ func update_line() -> void:
 	line.set_point_position(2, pos_gate)
 
 
-func _on_configue_ui_visibility_changed() -> void:
-	update_configurator()
+func _on_preview_changed(_preview: bool) -> void:
+	update_configurator.call_deferred()
 
 
 func _on_bar_mouse_entered() -> void:

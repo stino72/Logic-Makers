@@ -14,6 +14,8 @@ extends Control
 
 @export var variable_name: String = "Variable"
 
+@export var is_delay: bool = false
+
 var last_valid_text: String = ""
 
 func _ready() -> void:
@@ -29,6 +31,13 @@ func _ready() -> void:
 	
 	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
 	line_edit.text = prefix % default_value
+	
+	if is_delay:
+		return
+	
+	Global.preview_changed.connect(_on_preview_changed)
+	if slider.value == default_value and Global.is_preview:
+		hide()
 
 
 func _on_line_edit_text_changed(new_text: String) -> void:
@@ -61,3 +70,10 @@ func _on_slider_value_changed(value: float) -> void:
 
 func _on_line_edit_focus_exited() -> void:
 	_on_line_edit_text_submitted(line_edit.text)
+
+
+func _on_preview_changed(preview: bool) -> void:
+	if slider.value == default_value and preview:
+		hide()
+	else:
+		show()

@@ -10,6 +10,7 @@
 script = ExtResource("1_ohy26")
 enum_name = "Rounding"
 options = Array[String](["Disabled", "Nearest", "Floor", "Ceil"])
+pinned = false
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
 [resource]

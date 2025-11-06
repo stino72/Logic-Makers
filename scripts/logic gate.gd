@@ -59,6 +59,7 @@ func setup_configure() -> void:
 		enum_ui.enum_name = logic_gate_data.mode_enum.enum_name
 		enum_ui.options = logic_gate_data.mode_enum.options
 		enum_ui.default = logic_gate_data.mode_enum.default
+		enum_ui.pinned = logic_gate_data.mode_enum.pinned
 		configurator.container.add_child(enum_ui, true)
 	
 	for i: ToggleSettings in logic_gate_data.toggles:

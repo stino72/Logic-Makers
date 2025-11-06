@@ -1,5 +1,8 @@
 extends Control
 
+@onready var delay_slider: HSlider = $"VBoxContainer/delay slider/background/Slider"
+@onready var durration_slider: HSlider = $"VBoxContainer/Duration slider/background/Slider"
+
 @onready var pause_line_edit: LineEdit = $"VBoxContainer/Pause slider/background/LineEdit"
 @onready var pause_slider: HSlider = $"VBoxContainer/Pause slider/background/Slider"
 
@@ -9,6 +12,10 @@ extends Control
 
 func _ready() -> void:
 	select.active = false
+	
+	Global.preview_changed.connect(_on_preview_changed)
+	if delay_slider.value == 0 and durration_slider.value == 0 and Global.is_preview:
+		hide()
 
 
 func _on_slider_value_changed(value: float) -> void:
@@ -25,3 +32,10 @@ func _on_slider_value_changed(value: float) -> void:
 		pause_line_edit.editable = true
 		pause_slider.editable = true
 		select.active = true
+
+
+func _on_preview_changed(preview: bool) -> void:
+	if delay_slider.value == 0 and durration_slider.value == 0 and preview:
+		hide()
+	else:
+		show()

@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://cik1wxq6fad3x"]
+[gd_scene load_steps=9 format=3 uid="uid://cik1wxq6fad3x"]
 
 [ext_resource type="Script" uid="uid://cfhchdxf1xj63" path="res://scripts/configurator/input selector.gd" id="1_p2t3t"]
 [ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="2_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://m64v1r6ab342" path="res://scenes/ui/input_icon.tscn" id="3_yjjly"]
+[ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="4_mwmvu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvy6m"]
 content_margin_left = 0.0
@@ -152,12 +153,14 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -18.0
-offset_top = -17.0
-offset_bottom = 17.0
+offset_left = -20.5
+offset_top = -15.465
+offset_right = 3.5000381
+offset_bottom = 18.535
 grow_horizontal = 0
 grow_vertical = 2
-text = "x"
+scale = Vector2(0.9, 0.9)
+icon = ExtResource("4_mwmvu")
 flat = true
 
 [node name="select" parent="Panel/VSplitContainer/Control2/reset button" instance=ExtResource("3_qvy6m")]
@@ -165,11 +168,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 1.0
-offset_right = 0.0
-offset_bottom = -1.0
+offset_left = 2.413
+offset_top = -0.594
+offset_right = -3.2568989
+offset_bottom = -2.5910015
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.111, 1.111)
 
 [node name="input icon" parent="Panel/VSplitContainer/Control2" instance=ExtResource("3_yjjly")]
 visible = false

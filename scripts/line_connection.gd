@@ -15,5 +15,9 @@ func _ready() -> void:
 	area_2d.mouse_entered.connect(buildzone._on_line_connection_mouse_entered.bind(self))
 	area_2d.mouse_exited.connect(buildzone._on_line_connection_mouse_exited.bind(self))
 	
-	if buildzone.show_preview == true:
+	Global.preview_changed.connect(_on_preview_changed)
+	if Global.is_preview:
 		hide()
+
+func _on_preview_changed(preview: bool) -> void:
+	visible = !preview

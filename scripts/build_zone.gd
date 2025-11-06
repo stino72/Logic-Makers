@@ -34,10 +34,6 @@ func new_gate(data: LogicGateData) -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("toggle preview"):
-		show_preview = !show_preview
-		get_tree().call_group(&"connections", &"set_visible", !show_preview)
-	
 	if line_start and Input.is_action_just_pressed("delete"):
 		line_start = null
 		return

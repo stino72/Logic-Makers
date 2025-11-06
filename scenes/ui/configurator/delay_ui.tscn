@@ -75,6 +75,7 @@ slider = NodePath("background/Slider")
 min_value = 0.0
 high_precision_slider = true
 variable_name = "Delay"
+is_delay = true
 
 [node name="background" type="Panel" parent="VBoxContainer/delay slider"]
 layout_mode = 1
@@ -160,6 +161,7 @@ slider = NodePath("background/Slider")
 min_value = 0.0
 high_precision_slider = true
 variable_name = "Duration"
+is_delay = true
 
 [node name="background" type="Panel" parent="VBoxContainer/Duration slider"]
 layout_mode = 1
@@ -246,6 +248,7 @@ slider = NodePath("background/Slider")
 min_value = 0.0
 high_precision_slider = true
 variable_name = "Pause"
+is_delay = true
 
 [node name="background" type="Panel" parent="VBoxContainer/Pause slider"]
 layout_mode = 1
