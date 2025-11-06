@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=19 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=21 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
@@ -8,6 +8,27 @@
 [ext_resource type="Texture2D" uid="uid://dcpff0tpika5k" path="res://textures/theme/radio checked.png" id="4_n6tut"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_we5oj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0q0d"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ccey6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
+corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6tut"]
 bg_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
@@ -69,6 +90,9 @@ bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
 
 [resource]
 Button/styles/focus = SubResource("StyleBoxEmpty_we5oj")
+Button/styles/hover = SubResource("StyleBoxFlat_b0q0d")
+Button/styles/normal = SubResource("StyleBoxFlat_ccey6")
+Button/styles/pressed = SubResource("StyleBoxFlat_b0q0d")
 CheckBox/icons/checked = ExtResource("1_3twaq")
 CheckBox/icons/radio_checked = ExtResource("4_n6tut")
 CheckBox/icons/radio_unchecked = null

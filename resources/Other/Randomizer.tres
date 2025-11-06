@@ -8,6 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_rjltw"]
 script = ExtResource("1_nb6lg")
+enum_name = "Random Mode"
 options = Array[String](["Output on Input", "Change on Input", "Input defines Range", "- Change, + Output"])
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
