@@ -12,7 +12,7 @@ var line_start: LineConnection
 
 var show_preview: bool = false
 
-@onready var highlight: Sprite2D = $Highlight
+@onready var highlight: NinePatchRect = $Highlight
 @onready var connection_highlight: Sprite2D = $"connection highlight"
 
 @onready var block_menu: BlockMenu = $"menus/block menu"
@@ -54,7 +54,7 @@ func gate_edit() -> void:
 	
 	if current_gate == null and over_lapping_gate:
 		
-		highlight.position = over_lapping_gate.position
+		#highlight.position = over_lapping_gate.position
 		
 		if Input.is_action_just_pressed("delete"):
 			block_edit_menu.toggle_menu(over_lapping_gate)
@@ -86,9 +86,14 @@ func gate_edit() -> void:
 	if Input.is_action_just_pressed("place") and not current_gate.is_overlaping():
 		current_gate.place()
 		over_lapping_gate = current_gate
-		highlight.position = over_lapping_gate.position
-		highlight.show()
+		show_highlight()
 		current_gate = null
+
+
+func show_highlight() -> void:
+	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5
+	highlight.size = over_lapping_gate.texture.get_size()
+	highlight.show()
 
 
 func connection_edit() -> void:
@@ -119,7 +124,7 @@ func _on_logic_gate_mouse_entered(gate: LogicGate) -> void:
 	over_lapping_gate = gate
 	if current_gate:
 		return
-	highlight.show()
+	show_highlight()
 
 
 func _on_logic_gate_mouse_exited(gate: LogicGate) -> void:
