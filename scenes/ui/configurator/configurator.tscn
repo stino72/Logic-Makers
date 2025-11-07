@@ -83,7 +83,7 @@ position = Vector2(192, 0)
 
 [node name="Line2D" type="Line2D" parent="."]
 z_index = -2001
-points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 width = 5.0
 default_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
 texture = ExtResource("3_5c6h0")

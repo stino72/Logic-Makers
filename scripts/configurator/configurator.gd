@@ -61,11 +61,19 @@ func update_line() -> void:
 	
 	var diff: Vector2 = pos_gate - pos_menu
 	
-	var pos_center: Vector2 = Vector2(pos_gate.x - diff.y * signf(diff.x) * signf(diff.y), 0)
+	var diff_sign: float = signf(diff.x) * signf(diff.y)
 	
 	line.set_point_position(0, pos_menu)
-	line.set_point_position(1, pos_center)
-	line.set_point_position(2, pos_gate)
+	line.set_point_position(3, pos_gate)
+	
+	if absf(diff.y) < absf(diff.x):
+		var pos_center: Vector2 = Vector2(pos_gate.x - diff.y * diff_sign, 0)
+		
+		line.set_point_position(1, pos_center)
+		line.set_point_position(2, pos_gate)
+	else:
+		line.set_point_position(1, pos_menu + Vector2(diff.x * 0.3, diff.x * 0.3 * diff_sign))
+		line.set_point_position(2, pos_gate - Vector2(diff.x * 0.7, diff.x * 0.7 * diff_sign))
 
 
 func _on_preview_changed(_preview: bool) -> void:
