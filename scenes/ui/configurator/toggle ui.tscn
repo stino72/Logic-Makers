@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://bew55ip7a8yco"]
+[gd_scene load_steps=4 format=3 uid="uid://bew55ip7a8yco"]
 
 [ext_resource type="Script" uid="uid://lioa30wg7op" path="res://scripts/configurator/connection_line.gd" id="1_66pox"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="2_djlv8"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="2_vh1b5"]
 
 [node name="toggle ui" type="Control"]
@@ -16,9 +17,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -128.0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = -114.99998
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 flat = true
 
@@ -30,12 +35,12 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -128.0
-offset_top = -16.0
-offset_bottom = 16.0
+offset_top = -6.0
+offset_bottom = 11.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_djlv8")
 text = "Toggle Name"
-vertical_alignment = 1
 
 [node name="select" parent="." instance=ExtResource("2_vh1b5")]
 layout_mode = 1

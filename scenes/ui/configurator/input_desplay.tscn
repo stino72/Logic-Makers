@@ -219,11 +219,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -24.0
-offset_right = 20.0
+offset_left = -16.99
+offset_top = -24.195
+offset_right = 41.010002
+offset_bottom = 13.805
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.6, 0.6)
 flat = true
 
 [node name="select" parent="Panel/VSplitContainer/Control/toggle" instance=ExtResource("3_qvy6m")]
@@ -231,12 +233,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -10.0
+offset_left = -24.6
 offset_top = 3.0
-offset_right = 10.0
-offset_bottom = -1.0
+offset_right = -18.612793
+offset_bottom = -15.608879
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.667, 1.667)
 
 [connection signal="pressed" from="Panel/VSplitContainer/Control2/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Panel/VSplitContainer/Control2/reset button" to="." method="_on_reset_button_pressed"]
