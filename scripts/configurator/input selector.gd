@@ -10,7 +10,7 @@ const NULL_KEY_STRING = "-"
 
 var waiting_for_input: bool = false
 
-var current_key
+var current_key = Key.KEY_NONE
 
 var allowed_keys: Array[Key] = [
 	Key.KEY_A,
