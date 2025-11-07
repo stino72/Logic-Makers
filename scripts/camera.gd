@@ -11,6 +11,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	
+	if Input.is_action_just_pressed("pickup"):
+		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+	if Input.is_action_just_released("pickup"):
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	
 	var zoom_amount: float
 	if Input.is_action_just_released("zoom in"):
 		zoom_amount = 0.05
