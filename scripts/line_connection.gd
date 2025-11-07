@@ -30,6 +30,16 @@ func _ready() -> void:
 		hide()
 
 
+func update_lines() -> void:
+	for i: ConnectionLine in connected_lines:
+		i.upate_line()
+
+
+func delete_lines() -> void:
+	for i: ConnectionLine in connected_lines:
+		i.delete()
+
+
 func set_connection_icon() -> void:
 	match connection_mode:
 		CONNECTION_MODE.input_and_output:

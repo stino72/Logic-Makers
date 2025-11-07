@@ -38,6 +38,12 @@ const BLOCKS = {
 	"Other Accumulator": preload("uid://dne58hq70pyfk"),
 	"Other Number Display": preload("uid://bj20qj2e4tvjp"),
 	"Other Randomizer": preload("uid://b5ct5m4ipyrbf"),
+	"Sensors Distance Sensor": preload("uid://ctg4v4sm8f2kr"),
+	"Sensors Speed Sensor": preload("uid://cjgjqahvfkwb3"),
+	"Sensors Altitude Sensor": preload("uid://e206rnr8ce3t"),
+	"Sensors Angle Sensor": preload("uid://dyqyx835a7jw2"),
+	"Sensors Compass Sensor": null,
+	"Sensors Gravity Sensor": preload("uid://cmetqfike2jgs"),
 }
 
 @export var editmode: bool = false
@@ -49,6 +55,8 @@ func _ready() -> void:
 	add_submenu_node_item("Functions", $Functions, 4)
 	add_submenu_node_item("Aggregate", $Aggregate, 5)
 	add_submenu_node_item("Other", $Other, 6)
+	add_separator("", 7)
+	add_submenu_node_item("Sensors", $Sensors, 6)
 	
 	for i: PopupMenu in get_children():
 		i.index_pressed.connect(_on_index_pressed.bind(i))

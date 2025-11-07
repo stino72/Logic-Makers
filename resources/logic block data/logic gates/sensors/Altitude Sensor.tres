@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=12 format=3 uid="uid://e206rnr8ce3t"]
+
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="1_25rba"]
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_v6qss"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_v6qss"]
+[ext_resource type="Texture2D" uid="uid://be0guuoteu1cv" path="res://textures/logic blocks/Sensors/Altitude sensor.png" id="3_25rba"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="4_xyst7"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="5_0ikda"]
+
+[sub_resource type="Resource" id="Resource_0nix8"]
+script = ExtResource("1_25rba")
+enum_name = "Output mode"
+options = Array[String](["Trigger", "Measurement", "Normalized"])
+pinned = false
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
+[sub_resource type="Resource" id="Resource_tfmuy"]
+script = ExtResource("4_xyst7")
+toggle_name = "Trigger Below"
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_v6qss"]
+script = ExtResource("4_xyst7")
+toggle_name = "Reletive To Waves"
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_25rba"]
+script = ExtResource("5_0ikda")
+variable_name = "Altitude (m)"
+default_value = 1.0
+min_value = -500.0
+max_value = 2000.0
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[sub_resource type="Resource" id="Resource_mp2x4"]
+script = ExtResource("5_0ikda")
+variable_name = "Output"
+default_value = 1.0
+min_value = -1.0
+max_value = 1.0
+high_precision_slider = true
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[resource]
+script = ExtResource("2_v6qss")
+name = "Altitude Sensor"
+texture = ExtResource("3_25rba")
+connection_mode = 2
+input_count = 0
+variables = Array[ExtResource("5_0ikda")]([SubResource("Resource_25rba"), SubResource("Resource_mp2x4")])
+has_timing_settings = false
+mode_enum = SubResource("Resource_0nix8")
+toggles = Array[ExtResource("4_xyst7")]([SubResource("Resource_tfmuy"), SubResource("Resource_v6qss")])
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

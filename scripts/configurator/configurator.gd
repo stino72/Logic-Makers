@@ -53,11 +53,12 @@ func update_configurator() -> void:
 
 
 func update_line() -> void:
-	var dist_1: float = line_marker_1.global_position.distance_squared_to(logic_gate.global_position)
-	var dist_2: float = line_marker_2.global_position.distance_squared_to(logic_gate.global_position)
+	var logic_gate_pos: Vector2 = logic_gate.global_position + logic_gate.offset
+	var dist_1: float = line_marker_1.global_position.distance_squared_to(logic_gate_pos)
+	var dist_2: float = line_marker_2.global_position.distance_squared_to(logic_gate_pos)
 	
 	var pos_menu: Vector2 = line_marker_1.position if dist_1 < dist_2 else line_marker_2.position
-	var pos_gate: Vector2 = line.to_local(logic_gate.global_position)
+	var pos_gate: Vector2 = line.to_local(logic_gate_pos)
 	
 	var diff: Vector2 = pos_gate - pos_menu
 	

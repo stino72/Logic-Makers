@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=10 format=3 uid="uid://qojlxyu35jxn"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=11 format=3 uid="uid://qojlxyu35jxn"]
 
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_25ldv"]
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_fft45"]
 [ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="1_kmgrd"]
 [ext_resource type="Texture2D" uid="uid://cx64lursea1hc" path="res://textures/logic blocks/Comparison/Less Equals gate.png" id="2_25ldv"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_bpu2l"]

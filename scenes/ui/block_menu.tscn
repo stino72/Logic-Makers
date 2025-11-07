@@ -136,3 +136,18 @@ item_1/text = "Number Display"
 item_1/id = 1
 item_2/text = "Randomizer"
 item_2/id = 2
+
+[node name="Sensors" type="PopupMenu" parent="."]
+item_count = 6
+item_0/text = "Distance Sensor"
+item_0/id = 0
+item_1/text = "Speed Sensor"
+item_1/id = 1
+item_2/text = "Altitude Sensor"
+item_2/id = 2
+item_3/text = "Angle Sensor"
+item_3/id = 3
+item_4/text = "Compass Sensor"
+item_4/id = 4
+item_5/text = "Gravity Sensor"
+item_5/id = 5

@@ -7,6 +7,42 @@ const DELAY_UI = preload("uid://c12x4w7qes2e5")
 const ENUM_UI = preload("uid://dx28bdiv2anp1")
 const TOGGLE_UI = preload("uid://bew55ip7a8yco")
 
+const LINE_CONNECTER_POS_1X2 = [
+	Vector2(0, -96),
+	Vector2(64, -96),
+	Vector2(-64, -96),
+	Vector2(0, 96),
+	Vector2(64, 96),
+	Vector2(-64, 96),
+	Vector2(-160, 0),
+	Vector2.INF,
+	Vector2.INF,
+	Vector2(160, 0),
+	Vector2.INF,
+	Vector2.INF,
+]
+
+const LINE_CONNECTER_POS_2X2 = [
+	Vector2(0, -224),
+	Vector2(64, -224),
+	Vector2(-64, -224),
+	Vector2(0, 96),
+	Vector2(64, 96),
+	Vector2(-64, 96),
+	Vector2(-160, 0),
+	Vector2(-160, -64),
+	Vector2(-160, -128),
+	Vector2(160, 0),
+	Vector2(160, -64),
+	Vector2(160, -128),
+]
+
+enum LOGIC_BLOCK_SIZES {
+	SIZE_1X1,
+	SIZE_1X2,
+	SIZE_2X2,
+}
+
 @export var logic_gate_data: LogicGateData = null
 @export var gate_color: Color = Colors.TRAILMAKERS_COLORS[8]
 
@@ -20,23 +56,26 @@ var show_configurator: bool = false:
 		show_configurator = i
 		configurator.visible = i
 
+var line_connections: Array[LineConnection]
+
 @onready var node_2d: Node2D = $Node2D
 @onready var area_2d: Area2D = $Area2D
+@onready var collision_shape: CollisionShape2D = $Area2D/CollisionShape2D
+
 @onready var base: Sprite2D = $base
 
 @onready var configurator: Configurator = $configurator
 
 func _ready() -> void:
-	texture = logic_gate_data.texture
-	modulate = placing_color
-	z_index = 100
-	node_2d.hide()
-	set_connection_mode(logic_gate_data.connection_mode)
+	collision_shape.shape = collision_shape.shape.duplicate()
 	
-	setup_configure()
+	for i: Node in node_2d.get_children():
+		if i is LineConnection:
+			line_connections.append(i)
+	
+	set_logic_gate_data(logic_gate_data)
 	
 	configurator.hide()
-
 
 
 func set_connection_mode(connection_mode: LineConnection.CONNECTION_MODE) -> void:
@@ -88,8 +127,7 @@ func _process(_delta: float) -> void:
 	modulate = overlapping_color if is_overlaping() else placing_color
 	
 	for i: LineConnection in node_2d.get_children():
-		for j: ConnectionLine in i.connected_lines:
-			j.upate_line()
+		i.update_lines()
 
 
 func place() -> void:
@@ -118,6 +156,10 @@ func set_color(color: Color) -> void:
 func set_logic_gate_data(data: LogicGateData) -> void:
 	logic_gate_data = data
 	texture = logic_gate_data.texture
+	base.texture = logic_gate_data.base
+	
+	set_size(data.size)
+	
 	set_connection_mode(logic_gate_data.connection_mode)
 	
 	for i: Node in configurator.container.get_children():
@@ -125,6 +167,46 @@ func set_logic_gate_data(data: LogicGateData) -> void:
 		i.queue_free()
 	
 	setup_configure()
+
+
+func set_size(size: LOGIC_BLOCK_SIZES) -> void:
+	match size:
+		LOGIC_BLOCK_SIZES.SIZE_1X1:
+			pass
+		LOGIC_BLOCK_SIZES.SIZE_1X2:
+			offset = Vector2.ZERO
+			base.offset = Vector2.ZERO
+			collision_shape.position = Vector2.ZERO
+			collision_shape.shape.size = Vector2(255, 127)
+			set_line_connction_pos(LINE_CONNECTER_POS_1X2)
+		LOGIC_BLOCK_SIZES.SIZE_2X2:
+			offset = Vector2(0, -64)
+			base.offset = Vector2(0, -64)
+			collision_shape.position = Vector2(0, -64)
+			collision_shape.shape.size = Vector2(255, 255)
+			set_line_connction_pos(LINE_CONNECTER_POS_2X2)
+	
+	if not is_placed:
+		return
+	
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	
+	if area_2d.has_overlapping_areas():
+		pick_up()
+		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+		buildzone.current_gate = self
+
+
+func set_line_connction_pos(pos: PackedVector2Array) -> void:
+	for i: int in line_connections.size():
+		if pos[i] == Vector2.INF:
+			line_connections[i].hide()
+			line_connections[i].delete_lines()
+			continue
+		line_connections[i].show()
+		line_connections[i].position = pos[i]
+		line_connections[i].update_lines()
 
 
 func pick_up() -> void:
@@ -140,9 +222,7 @@ func pick_up() -> void:
 
 func delete() -> void:
 	for i: LineConnection in node_2d.get_children():
-		var lines: Array[ConnectionLine] = i.connected_lines.duplicate()
-		for j: ConnectionLine in lines:
-			j.delete()
+		i.delete_lines()
 	queue_free()
 
 

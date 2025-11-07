@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=6 format=3 uid="uid://08b67gqc6kqj"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=7 format=3 uid="uid://08b67gqc6kqj"]
 
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_5hosi"]
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_tcl5w"]
 [ext_resource type="Texture2D" uid="uid://vvj71rop7rtn" path="res://textures/logic blocks/Boolean/XOR gate.png" id="2_5hosi"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_xutjj"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_buyo8"]

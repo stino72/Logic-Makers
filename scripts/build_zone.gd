@@ -95,7 +95,7 @@ func show_highlight() -> void:
 	if line_start:
 		return
 	
-	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5
+	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5 + over_lapping_gate.offset
 	highlight.size = over_lapping_gate.texture.get_size()
 	highlight.show()
 

@@ -1,63 +1,79 @@
-[gd_scene load_steps=8 format=3 uid="uid://1ujpgs4h8pjl"]
+[gd_scene load_steps=7 format=3 uid="uid://1ujpgs4h8pjl"]
 
+[ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="1_0cgve"]
 [ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
-[ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="1_51qvj"]
-[ext_resource type="Resource" uid="uid://whj06o8sp1ef" path="res://resources/logic block data/logic gates/Boolean/OR gate.tres" id="2_ckfki"]
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="4_3rgqt"]
 [ext_resource type="PackedScene" uid="uid://b656cnrggf56g" path="res://scenes/line connection.tscn" id="5_0cgve"]
-[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="5_3rgqt"]
 [ext_resource type="PackedScene" uid="uid://b04gyclb7ohpl" path="res://scenes/ui/configurator/configurator.tscn" id="6_3rgqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iqory"]
 size = Vector2(255, 127)
 
 [node name="LogicGate" type="Sprite2D"]
-texture = ExtResource("1_51qvj")
+texture = ExtResource("1_0cgve")
 script = ExtResource("1_8eqh7")
-logic_gate_data = ExtResource("2_ckfki")
 metadata/_custom_type_script = "uid://cpbxj6r4j3ywe"
 
 [node name="Node2D" type="Node2D" parent="."]
 
-[node name="line connection" parent="Node2D" instance=ExtResource("5_0cgve")]
-position = Vector2(0, -96)
+[node name="line top center" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(0, -224)
 
-[node name="line connection2" parent="Node2D" instance=ExtResource("5_0cgve")]
-position = Vector2(63.999996, -96)
+[node name="line top right" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(63.999996, -224)
 
-[node name="line connection3" parent="Node2D" instance=ExtResource("5_0cgve")]
-position = Vector2(-63.999996, -96)
+[node name="line top left" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(-63.999996, -224)
 
-[node name="line connection6" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="line bottom center" parent="Node2D" instance=ExtResource("5_0cgve")]
 position = Vector2(0, 96)
 rotation = -3.1415925
 
-[node name="line connection7" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="line bottom right" parent="Node2D" instance=ExtResource("5_0cgve")]
 position = Vector2(63.999996, 96)
 rotation = -3.1415925
 
-[node name="line connection8" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="line bottom left" parent="Node2D" instance=ExtResource("5_0cgve")]
 position = Vector2(-63.999996, 96)
 rotation = -3.1415925
 
-[node name="line connection4" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="line left center" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(-160, -64)
+rotation = -1.5707964
+
+[node name="line left bottom" parent="Node2D" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, 0)
 rotation = -1.5707964
 
-[node name="line connection5" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="line left top" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(-160, -128)
+rotation = -1.5707964
+
+[node name="line right center" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(160, -64)
+rotation = 1.5707964
+
+[node name="line right buttom" parent="Node2D" instance=ExtResource("5_0cgve")]
 position = Vector2(160, 0)
+rotation = 1.5707964
+
+[node name="line right top" parent="Node2D" instance=ExtResource("5_0cgve")]
+position = Vector2(160, -128)
 rotation = 1.5707964
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
 z_index = 90
 shape = SubResource("RectangleShape2D_iqory")
 
 [node name="base" type="Sprite2D" parent="."]
 z_index = 1
-texture = ExtResource("5_3rgqt")
+texture = ExtResource("4_3rgqt")
 
 [node name="configurator" parent="." node_paths=PackedStringArray("logic_gate") instance=ExtResource("6_3rgqt")]
+visible = false
 offset_top = 0.0
 offset_bottom = 100.0
 logic_gate = NodePath("..")

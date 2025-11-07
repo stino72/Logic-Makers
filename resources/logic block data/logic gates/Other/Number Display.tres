@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=7 format=3 uid="uid://bj20qj2e4tvjp"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=8 format=3 uid="uid://bj20qj2e4tvjp"]
 
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_3xojk"]
 [ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="1_ohy26"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_3xojk"]
 [ext_resource type="Texture2D" uid="uid://dhey0ykhlh8hx" path="res://textures/logic blocks/Other/Number Display.png" id="3_37hnk"]

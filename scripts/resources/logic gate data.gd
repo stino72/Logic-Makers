@@ -4,6 +4,9 @@ extends Resource
 @export var name: String = "block Name"
 @export var texture: CompressedTexture2D
 
+@export var base: CompressedTexture2D = preload("uid://828oryhq741e")
+@export var size: LogicGate.LOGIC_BLOCK_SIZES = LogicGate.LOGIC_BLOCK_SIZES.SIZE_1X2
+
 @export_group("configurator")
 @export var connection_mode: LineConnection.CONNECTION_MODE
 @export_range(0, 2) var input_count: int = 2
