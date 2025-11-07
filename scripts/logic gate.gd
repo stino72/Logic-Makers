@@ -138,21 +138,7 @@ func delete() -> void:
 
 
 func is_overlaping() -> bool:
-	for i: Node2D in get_tree().get_nodes_in_group("Logic gates"):
-		if i.position.is_equal_approx(position):
-			return true
-		elif (i.position + Vector2(128, 0)).is_equal_approx(position):
-			return true
-		elif (i.position - Vector2(128, 0)).is_equal_approx(position):
-			return true
-	return false
-
-
-func is_overlaping_point(off_set: Vector2) -> bool:
-	for i: Node2D in get_tree().get_nodes_in_group("Logic gates"):
-		if i.position.is_equal_approx(position + off_set):
-			return true
-	return false
+	return area_2d.has_overlapping_areas()
 
 
 func _on_configurator_closed() -> void:

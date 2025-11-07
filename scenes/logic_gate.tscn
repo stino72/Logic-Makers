@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b04gyclb7ohpl" path="res://scenes/ui/configurator/configurator.tscn" id="6_3rgqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iqory"]
-size = Vector2(256, 128)
+size = Vector2(255, 127)
 
 [node name="LogicGate" type="Sprite2D"]
 texture = ExtResource("1_51qvj")
@@ -50,7 +50,7 @@ rotation = 1.5707964
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-visible = false
+z_index = 90
 shape = SubResource("RectangleShape2D_iqory")
 
 [node name="base" type="Sprite2D" parent="."]

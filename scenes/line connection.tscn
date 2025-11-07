@@ -13,9 +13,11 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_ctttn")
 script = ExtResource("2_w2i73")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="line connection area" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="line connection area"]
 position = Vector2(7.152555e-06, 13.33334)
 scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_ctttn")
