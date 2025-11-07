@@ -1,12 +1,22 @@
 class_name LineConnection
 extends Sprite2D
 
+enum CONNECTION_MODE {
+	input_and_output,
+	only_input,
+	only_output,
+}
+
+var connection_mode: CONNECTION_MODE = CONNECTION_MODE.input_and_output
+
 var dir: Vector2
 
 var connected_lines: Array[ConnectionLine]
 
 @onready var start_point: Marker2D = $"start point"
 @onready var line_connection_area: Area2D = $"line connection area"
+
+@onready var arrow_2: Sprite2D = $arrow2
 
 func _ready() -> void:
 	dir = global_position.direction_to(start_point.global_position)
@@ -18,6 +28,13 @@ func _ready() -> void:
 	Global.preview_changed.connect(_on_preview_changed)
 	if Global.is_preview:
 		hide()
+
+
+func set_connection_icon() -> void:
+	arrow_2.visible = true if connection_mode == CONNECTION_MODE.input_and_output else false
+	flip_v = true if connection_mode == CONNECTION_MODE.only_input else false
+	prints(connection_mode == CONNECTION_MODE.only_input, flip_v)
+
 
 func _on_preview_changed(preview: bool) -> void:
 	visible = !preview

@@ -68,11 +68,11 @@ script = ExtResource("3_wbdm3")
 
 [node name="preview arrow" type="Line2D" parent="."]
 visible = false
-points = PackedVector2Array(0, 0, 0, -100)
+points = PackedVector2Array(0, 0, 0, -80)
 width = 15.0
 
 [node name="ArrowHead" type="Sprite2D" parent="preview arrow"]
-position = Vector2(1.1368684e-12, -111.99998)
+position = Vector2(-5.684384e-14, -88)
 rotation = -1.5707964
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("7_87pf5")

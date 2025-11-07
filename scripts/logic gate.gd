@@ -31,10 +31,18 @@ func _ready() -> void:
 	modulate = placing_color
 	z_index = 100
 	node_2d.hide()
+	set_connection_mode(logic_gate_data.connection_mode)
 	
 	setup_configure()
 	
 	configurator.hide()
+
+
+
+func set_connection_mode(connection_mode: LineConnection.CONNECTION_MODE) -> void:
+	for i: LineConnection in node_2d.get_children():
+		i.connection_mode = connection_mode
+		i.set_connection_icon()
 
 
 func setup_configure() -> void:
@@ -110,6 +118,7 @@ func set_color(color: Color) -> void:
 func set_logic_gate_data(data: LogicGateData) -> void:
 	logic_gate_data = data
 	texture = logic_gate_data.texture
+	set_connection_mode(logic_gate_data.connection_mode)
 	
 	for i: Node in configurator.container.get_children():
 		i.hide()

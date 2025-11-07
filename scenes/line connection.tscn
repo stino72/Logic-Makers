@@ -24,3 +24,8 @@ shape = SubResource("RectangleShape2D_ctttn")
 
 [node name="start point" type="Marker2D" parent="."]
 position = Vector2(0, 106.666664)
+
+[node name="arrow2" type="Sprite2D" parent="."]
+position = Vector2(0, 6)
+rotation = 3.1415927
+texture = ExtResource("1_w2i73")

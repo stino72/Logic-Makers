@@ -116,14 +116,32 @@ func connection_edit() -> void:
 
 func place_line(conncetion: LineConnection) -> void:
 	if line_start == null:
+		if not is_valid_start(conncetion):
+			return
+		
 		line_start = conncetion
 		show_preview_arrow(conncetion.start_point.global_position, conncetion.rotation, conncetion.owner.gate_color)
-	elif line_start.owner != conncetion.owner:
+	
+	if line_start.owner != conncetion.owner:
+		if not is_valid_end(conncetion):
+			return
+		
 		var line: ConnectionLine = CONNECTION_LINE.instantiate()
 		add_child(line, true)
 		line.create_line(line_start, conncetion)
 		line_start = null
 		preview_arrow.hide()
+
+
+func is_valid_start(conncetion: LineConnection) -> bool:
+	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or 
+	conncetion.connection_mode == LineConnection.CONNECTION_MODE.only_output)
+
+
+func is_valid_end(conncetion: LineConnection) -> bool:
+	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or 
+	conncetion.connection_mode == LineConnection.CONNECTION_MODE.only_input)
+
 
 
 func show_preview_arrow(pos: Vector2, rot: float, c: Color) -> void:
