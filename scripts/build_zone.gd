@@ -13,7 +13,7 @@ var line_start: LineConnection
 var show_preview: bool = false
 
 @onready var highlight: NinePatchRect = $Highlight
-@onready var connection_highlight: Sprite2D = $"connection highlight"
+@onready var connection_highlight: Panel = $"connection highlight"
 
 @onready var block_menu: BlockMenu = $"menus/block menu"
 @onready var block_edit_menu: BlockEditMenu = $"menus/block edit menu"
@@ -101,7 +101,7 @@ func show_highlight() -> void:
 
 
 func connection_edit() -> void:
-	connection_highlight.global_position = over_lapping_connection.global_position
+	connection_highlight.global_position = over_lapping_connection.global_position - Vector2(19.2, 19.2)
 	connection_highlight.show()
 	
 	if Input.is_action_just_pressed("place"):
