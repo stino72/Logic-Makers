@@ -101,6 +101,11 @@ func show_highlight() -> void:
 
 
 func connection_edit() -> void:
+	if not line_start and not is_valid_start(over_lapping_connection) and over_lapping_connection.connected_lines.is_empty():
+		return
+	if line_start and (not is_valid_end(over_lapping_connection) or line_start.owner == over_lapping_connection.owner):
+		return
+	
 	connection_highlight.global_position = over_lapping_connection.global_position - Vector2(19.2, 19.2)
 	connection_highlight.show()
 	
@@ -143,7 +148,6 @@ func is_valid_end(conncetion: LineConnection) -> bool:
 	conncetion.connection_mode == LineConnection.CONNECTION_MODE.only_input)
 
 
-
 func show_preview_arrow(pos: Vector2, rot: float, c: Color) -> void:
 	preview_arrow.global_position = pos
 	preview_arrow.rotation = rot
@@ -165,6 +169,10 @@ func _on_logic_gate_mouse_exited(gate: LogicGate) -> void:
 
 
 func _on_line_connection_mouse_entered(connection: LineConnection) -> void:
+	if not line_start and not is_valid_start(connection) and connection.connected_lines.is_empty():
+		return
+	if line_start and (not is_valid_end(connection) or line_start.owner == connection.owner):
+		return
 	over_lapping_connection = connection
 	connection_highlight.show()
 

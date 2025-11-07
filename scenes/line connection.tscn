@@ -10,6 +10,7 @@ size = Vector2(160, 186.66669)
 z_index = -500
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_w2i73")
+offset = Vector2(0, -6)
 script = ExtResource("2_w2i73")
 
 [node name="line connection area" type="Area2D" parent="."]
@@ -26,6 +27,6 @@ shape = SubResource("RectangleShape2D_ctttn")
 position = Vector2(0, 106.666664)
 
 [node name="arrow2" type="Sprite2D" parent="."]
-position = Vector2(0, 6)
 rotation = 3.1415927
 texture = ExtResource("1_w2i73")
+offset = Vector2(0, -6)

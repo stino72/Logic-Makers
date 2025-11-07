@@ -31,9 +31,18 @@ func _ready() -> void:
 
 
 func set_connection_icon() -> void:
-	arrow_2.visible = true if connection_mode == CONNECTION_MODE.input_and_output else false
-	flip_v = true if connection_mode == CONNECTION_MODE.only_input else false
-	prints(connection_mode == CONNECTION_MODE.only_input, flip_v)
+	match connection_mode:
+		CONNECTION_MODE.input_and_output:
+			arrow_2.show()
+			offset.y = -6
+		CONNECTION_MODE.only_input:
+			arrow_2.hide()
+			flip_v = true
+			offset.y = -4
+		CONNECTION_MODE.only_output:
+			arrow_2.hide()
+			flip_v = false
+			offset.y = 4
 
 
 func _on_preview_changed(preview: bool) -> void:
