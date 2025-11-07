@@ -49,7 +49,7 @@ func update_configurator() -> void:
 			continue
 		ui_size += configue_ui.size.y + container.get_theme_constant("separation")
 	
-	size.y = ui_size + 32
+	size.y = ui_size + 34
 
 
 func update_line() -> void:

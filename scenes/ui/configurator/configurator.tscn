@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene load_steps=8 format=3 uid="uid://b04gyclb7ohpl"]
 
 [ext_resource type="Texture2D" uid="uid://cdtrwmd2trjok" path="res://textures/configurator background.png" id="1_eeplf"]
 [ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
 [ext_resource type="Texture2D" uid="uid://xut80oo3w804" path="res://textures/connection line.png" id="3_5c6h0"]
 [ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="3_jyhe3"]
 [ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="4_iyhka"]
+[ext_resource type="Texture2D" uid="uid://b06mvjh5qlefo" path="res://textures/line.png" id="6_m4pwe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeplf"]
 content_margin_left = 0.0
@@ -31,9 +32,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
-offset_top = 24.0
+offset_top = 28.0
 offset_right = -8.0
-offset_bottom = -12.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -97,6 +98,14 @@ grow_horizontal = 2
 text = "Block name"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Panel" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 184.0
+offset_bottom = 24.0
+texture = ExtResource("6_m4pwe")
 
 [connection signal="mouse_entered" from="bar" to="." method="_on_bar_mouse_entered"]
 [connection signal="mouse_exited" from="bar" to="." method="_on_bar_mouse_exited"]

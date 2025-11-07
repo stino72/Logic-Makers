@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://cik1wxq6fad3x"]
+[gd_scene load_steps=10 format=3 uid="uid://cik1wxq6fad3x"]
 
 [ext_resource type="Script" uid="uid://cfhchdxf1xj63" path="res://scripts/configurator/input selector.gd" id="1_p2t3t"]
 [ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="2_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_qvy6m"]
 [ext_resource type="PackedScene" uid="uid://m64v1r6ab342" path="res://scenes/ui/input_icon.tscn" id="3_yjjly"]
 [ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="4_mwmvu"]
+[ext_resource type="PackedScene" uid="uid://de8wridpcxpoy" path="res://scenes/ui/mouse_input_icon.tscn" id="6_gojo7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvy6m"]
 content_margin_left = 0.0
@@ -191,6 +192,14 @@ offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
 default_pos = 31
+
+[node name="mouse input icon" parent="Panel/VSplitContainer/Control2" instance=ExtResource("6_gojo7")]
+visible = false
+layout_mode = 0
+offset_left = 34.28
+offset_top = 2.325
+offset_right = 59.28
+offset_bottom = 42.325
 
 [node name="Panel" type="Panel" parent="Panel/VSplitContainer"]
 custom_minimum_size = Vector2(0, 4)

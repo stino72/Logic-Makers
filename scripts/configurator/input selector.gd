@@ -10,7 +10,7 @@ const NULL_KEY_STRING = "-"
 
 var waiting_for_input: bool = false
 
-var current_key: Key
+var current_key
 
 var allowed_keys: Array[Key] = [
 	Key.KEY_A,
@@ -81,6 +81,7 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 
 @onready var button: Button = $Panel/VSplitContainer/Control2/Button
 @onready var input_icon: InputIcon = $"Panel/VSplitContainer/Control2/input icon"
+@onready var mouse_input_icon: MouseInputIcon = $"Panel/VSplitContainer/Control2/mouse input icon"
 
 @onready var toggle: CheckButton = $Panel/VSplitContainer/Control/toggle
 
@@ -110,16 +111,24 @@ func _input(event: InputEvent) -> void:
 			return
 		
 		if allowed_mouse_buttons.has(event.button_index):
-			print(event)
+			set_icon(event.button_index, true)
 			waiting_for_input = false
 
 
-func set_icon(key: Key) -> void:
+func set_icon(key, is_mouse: bool = false) -> void:
 	current_key = key
-	input_icon.set_key.call_deferred(key)
-	input_icon.show()
 	button.text = ""
 	button.release_focus()
+	
+	if not is_mouse:
+		input_icon.set_key.call_deferred(key)
+		input_icon.show()
+	else:
+		mouse_input_icon.set_key.call_deferred(key)
+		mouse_input_icon.show()
+	
+	await get_tree().process_frame
+	button.disabled = false
 
 
 func is_default() -> bool:
@@ -134,9 +143,12 @@ func _on_reset_button_pressed() -> void:
 	button.text = NULL_KEY_STRING
 	current_key = Key.KEY_NONE
 	input_icon.hide()
+	mouse_input_icon.hide()
 
 
 func _on_button_pressed() -> void:
 	button.text = "..."
 	input_icon.hide()
+	mouse_input_icon.hide()
 	waiting_for_input = true
+	button.disabled = true
