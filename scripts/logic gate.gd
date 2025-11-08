@@ -58,7 +58,7 @@ var show_configurator: bool = false:
 
 var line_connections: Array[LineConnection]
 
-@onready var node_2d: Node2D = $Node2D
+@onready var line_group: Node2D = %g
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape: CollisionShape2D = $Area2D/CollisionShape2D
 
@@ -69,7 +69,7 @@ var line_connections: Array[LineConnection]
 func _ready() -> void:
 	collision_shape.shape = collision_shape.shape.duplicate()
 	
-	for i: Node in node_2d.get_children():
+	for i: Node in line_group.get_children():
 		if i is LineConnection:
 			line_connections.append(i)
 	
@@ -79,7 +79,7 @@ func _ready() -> void:
 
 
 func set_connection_mode(connection_mode: LineConnection.CONNECTION_MODE) -> void:
-	for i: LineConnection in node_2d.get_children():
+	for i: LineConnection in line_group.get_children():
 		i.connection_mode = connection_mode
 		i.set_connection_icon()
 
@@ -126,7 +126,7 @@ func _process(_delta: float) -> void:
 	
 	modulate = overlapping_color if is_overlaping() else placing_color
 	
-	for i: LineConnection in node_2d.get_children():
+	for i: LineConnection in line_group.get_children():
 		i.update_lines()
 
 
@@ -135,7 +135,7 @@ func place() -> void:
 	add_to_group("Logic gates")
 	modulate = Color.WHITE
 	z_index = 10
-	node_2d.show()
+	line_group.show()
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	area_2d.mouse_entered.connect(buildzone._on_logic_gate_mouse_entered.bind(self))
@@ -148,7 +148,7 @@ func set_color(color: Color) -> void:
 	
 	gate_color = color
 	base.self_modulate = gate_color
-	for i: LineConnection in node_2d.get_children():
+	for i: LineConnection in line_group.get_children():
 		for j: ConnectionLine in i.connected_lines:
 			j.update_color()
 
@@ -219,7 +219,7 @@ func pick_up() -> void:
 	is_placed = false
 	remove_from_group("Logic gates")
 	z_index = 100
-	node_2d.hide()
+	line_group.hide()
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	area_2d.mouse_entered.disconnect(buildzone._on_logic_gate_mouse_entered)
@@ -227,7 +227,7 @@ func pick_up() -> void:
 
 
 func delete() -> void:
-	for i: LineConnection in node_2d.get_children():
+	for i: LineConnection in line_group.get_children():
 		i.delete_lines()
 	queue_free()
 

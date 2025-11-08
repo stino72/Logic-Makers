@@ -33,6 +33,7 @@ func _ready() -> void:
 func new_gate(data: LogicGateData) -> void:
 	current_gate = LOGIC_GATE.instantiate()
 	current_gate.logic_gate_data = data
+	current_gate.name = "g"
 	logic_gate_group.add_child(current_gate, true)
 	highlight.hide()
 	connection_highlight.hide()
@@ -153,7 +154,7 @@ func is_valid_end(conncetion: LineConnection) -> bool:
 
 func clear() -> void:
 	if current_gate:
-		current_gate.queue_free()
+		current_gate.delete()
 		current_gate = null
 	
 	if over_lapping_gate:

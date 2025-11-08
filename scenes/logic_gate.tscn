@@ -9,55 +9,56 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iqory"]
 size = Vector2(255, 127)
 
-[node name="LogicGate" type="Sprite2D"]
+[node name="Logic gate" type="Sprite2D"]
 texture = ExtResource("1_0cgve")
 script = ExtResource("1_8eqh7")
 metadata/_custom_type_script = "uid://cpbxj6r4j3ywe"
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="g" type="Node2D" parent="."]
+unique_name_in_owner = true
 
-[node name="line top center" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="tc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(0, -224)
 
-[node name="line top right" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="tr" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(63.999996, -224)
 
-[node name="line top left" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="tl" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-63.999996, -224)
 
-[node name="line bottom center" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="bc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(0, 96)
 rotation = -3.1415925
 
-[node name="line bottom right" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="br" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(63.999996, 96)
 rotation = -3.1415925
 
-[node name="line bottom left" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="bl" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-63.999996, 96)
 rotation = -3.1415925
 
-[node name="line left center" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="lc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, -64)
 rotation = -1.5707964
 
-[node name="line left bottom" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="lb" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, 0)
 rotation = -1.5707964
 
-[node name="line left top" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="lt" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, -128)
 rotation = -1.5707964
 
-[node name="line right center" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="rc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(160, -64)
 rotation = 1.5707964
 
-[node name="line right buttom" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="rb" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(160, 0)
 rotation = 1.5707964
 
-[node name="line right top" parent="Node2D" instance=ExtResource("5_0cgve")]
+[node name="rt" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(160, -128)
 rotation = 1.5707964
 
