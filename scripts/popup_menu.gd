@@ -42,7 +42,7 @@ const BLOCKS = {
 	"Sensors Speed Sensor": preload("uid://cjgjqahvfkwb3"),
 	"Sensors Altitude Sensor": preload("uid://e206rnr8ce3t"),
 	"Sensors Angle Sensor": preload("uid://dyqyx835a7jw2"),
-	"Sensors Compass Sensor": null,
+	"Sensors Compass Sensor": preload("uid://bvsccp8reyjtu"),
 	"Sensors Gravity Sensor": preload("uid://cmetqfike2jgs"),
 }
 

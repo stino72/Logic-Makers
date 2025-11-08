@@ -189,6 +189,8 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 	if not is_placed:
 		return
 	
+	configurator.update_line()
+	
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	
