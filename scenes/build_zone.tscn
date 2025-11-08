@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=10 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://duikl6xos3lno" path="res://scripts/menus.gd" id="3_wbdm3"]
 [ext_resource type="PackedScene" uid="uid://c6y8qk1cc37ej" path="res://scenes/ui/block_edit_menu.tscn" id="4_oyl7e"]
 [ext_resource type="Texture2D" uid="uid://dwxglyhj771p" path="res://textures/arrow head.png" id="7_87pf5"]
+[ext_resource type="Script" uid="uid://gkd6qs4m84ou" path="res://scripts/save_manager.gd" id="8_6a4lk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87pf5"]
 content_margin_left = 0.0
@@ -50,7 +51,14 @@ patch_margin_top = 24
 patch_margin_right = 24
 patch_margin_bottom = 24
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="connection highlight" type="Panel" parent="."]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = -25.599998
+offset_bottom = -25.599998
+theme_override_styles/panel = SubResource("StyleBoxFlat_87pf5")
+
+[node name="background" type="ColorRect" parent="."]
 z_index = -1000
 offset_left = -1536.0
 offset_top = -1536.0
@@ -77,9 +85,9 @@ rotation = -1.5707964
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("7_87pf5")
 
-[node name="connection highlight" type="Panel" parent="."]
-offset_left = -64.0
-offset_top = -64.0
-offset_right = -25.599998
-offset_bottom = -25.599998
-theme_override_styles/panel = SubResource("StyleBoxFlat_87pf5")
+[node name="logic gate group" type="Node2D" parent="."]
+
+[node name="connection line group" type="Node2D" parent="."]
+
+[node name="save manager" type="Node" parent="."]
+script = ExtResource("8_6a4lk")

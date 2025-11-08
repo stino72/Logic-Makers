@@ -22,6 +22,9 @@ var show_preview: bool = false
 
 @onready var menus: Menus = $menus
 
+@onready var logic_gate_group: Node2D = $"logic gate group"
+@onready var connection_line_group: Node2D = $"connection line group"
+
 func _ready() -> void:
 	highlight.hide()
 	connection_highlight.hide()
@@ -30,7 +33,7 @@ func _ready() -> void:
 func new_gate(data: LogicGateData) -> void:
 	current_gate = LOGIC_GATE.instantiate()
 	current_gate.logic_gate_data = data
-	add_child(current_gate, true)
+	logic_gate_group.add_child(current_gate, true)
 	highlight.hide()
 	connection_highlight.hide()
 
@@ -132,7 +135,7 @@ func place_line(conncetion: LineConnection) -> void:
 			return
 		
 		var line: ConnectionLine = CONNECTION_LINE.instantiate()
-		add_child(line, true)
+		connection_line_group.add_child(line, true)
 		line.create_line(line_start, conncetion)
 		line_start = null
 		preview_arrow.hide()
@@ -146,6 +149,28 @@ func is_valid_start(conncetion: LineConnection) -> bool:
 func is_valid_end(conncetion: LineConnection) -> bool:
 	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or 
 	conncetion.connection_mode == LineConnection.CONNECTION_MODE.only_input)
+
+
+func clear() -> void:
+	if current_gate:
+		current_gate.queue_free()
+		current_gate = null
+	
+	if over_lapping_gate:
+		over_lapping_gate = null
+		highlight.hide()
+	
+	if over_lapping_connection:
+		over_lapping_connection = null
+		connection_highlight.hide()
+	
+	preview_arrow.hide()
+	
+	menus.close_all()
+	
+	for i: Node in logic_gate_group.get_children():
+		if i is LogicGate:
+			i.delete()
 
 
 func show_preview_arrow(pos: Vector2, rot: float, c: Color) -> void:

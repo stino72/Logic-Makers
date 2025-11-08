@@ -1,4 +1,5 @@
-extends Control
+class_name DelayUI
+extends ConfigProperty
 
 @onready var delay_slider: HSlider = $"VBoxContainer/delay slider/background/Slider"
 @onready var durration_slider: HSlider = $"VBoxContainer/Duration slider/background/Slider"
@@ -6,7 +7,10 @@ extends Control
 @onready var pause_line_edit: LineEdit = $"VBoxContainer/Pause slider/background/LineEdit"
 @onready var pause_slider: HSlider = $"VBoxContainer/Pause slider/background/Slider"
 
-@onready var pause: Control = $"VBoxContainer/Pause slider"
+@onready var delay: VariableUI = $"VBoxContainer/delay slider"
+@onready var duration: VariableUI = $"VBoxContainer/Duration slider"
+@onready var pause: VariableUI = $"VBoxContainer/Pause slider"
+
 @onready var select: Select = $"VBoxContainer/Pause slider/background/Slider/select"
 
 

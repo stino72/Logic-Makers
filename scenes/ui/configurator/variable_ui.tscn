@@ -41,6 +41,7 @@ script = ExtResource("1_4iswu")
 name_label = NodePath("background/Panel/name Label")
 line_edit = NodePath("background/LineEdit")
 slider = NodePath("background/Slider")
+config_type = 1
 
 [node name="background" type="Panel" parent="."]
 custom_minimum_size = Vector2(176, 56)

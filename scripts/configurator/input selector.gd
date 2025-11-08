@@ -11,6 +11,7 @@ const NULL_KEY_STRING = "-"
 var waiting_for_input: bool = false
 
 var current_key = Key.KEY_NONE
+var current_key_is_mouse: bool = false
 
 var allowed_keys: Array[Key] = [
 	Key.KEY_A,
@@ -111,14 +112,19 @@ func _input(event: InputEvent) -> void:
 			return
 		
 		if allowed_mouse_buttons.has(event.button_index):
-			set_icon(event.button_index, true)
+			set_icon(event.button_index)
 			waiting_for_input = false
 
 
-func set_icon(key, is_mouse: bool = false) -> void:
+func set_icon(key) -> void:
+	if key == Key.KEY_NONE:
+		return
+	
 	current_key = key
 	button.text = ""
 	button.release_focus()
+	
+	var is_mouse: bool = key == 1 or key == 2
 	
 	if not is_mouse:
 		input_icon.set_key.call_deferred(key)
@@ -142,6 +148,7 @@ func is_default() -> bool:
 func _on_reset_button_pressed() -> void:
 	button.text = NULL_KEY_STRING
 	current_key = Key.KEY_NONE
+	current_key_is_mouse = false
 	input_icon.hide()
 	mouse_input_icon.hide()
 

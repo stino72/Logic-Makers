@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b2eiooxb8vwh7" path="res://scripts/connection_line.gd" id="2_nvon2"]
 [ext_resource type="Texture2D" uid="uid://dwxglyhj771p" path="res://textures/arrow head.png" id="3_os5qp"]
 
-[node name="connection line" type="Line2D"]
+[node name="connection line" type="Line2D" groups=["Connection line"]]
 width = 15.0
 texture_mode = 2
 joint_mode = 2

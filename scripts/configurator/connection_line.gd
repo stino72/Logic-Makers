@@ -1,5 +1,5 @@
 class_name ToggleUI
-extends Control
+extends ConfigProperty
 
 var toggle_name: String = "Toggle"
 var toggle_default: bool = false

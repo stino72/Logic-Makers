@@ -1,5 +1,5 @@
 class_name VariableUI
-extends Control
+extends ConfigProperty
 
 @export var name_label: Label
 

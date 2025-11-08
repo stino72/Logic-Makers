@@ -1,0 +1,80 @@
+{
+	"logic_gates": [
+		{
+			"name": "LogicGate",
+			"pos_x": -2.0,
+			"pos_y": 0.0,
+			"color": 8,
+			"data": "res://resources/logic block data/logic gates/Boolean/OR gate.tres",
+			"configurator": {
+				"pos_x": 0.0,
+				"pos_y": 0.0,
+				"shown": false,
+				"properties": [
+					{
+						"type": 0,
+						"positive": {
+							"input": 0,
+							"toggle": false
+						},
+						"negative": {
+							"input": 0,
+							"toggle": false
+						}
+					},
+					{
+						"type": 1,
+						"value": "1.0"
+					},
+					{
+						"type": 2,
+						"delay": "0.00",
+						"duration": "0.00",
+						"pause": "0.00"
+					}
+				]
+			}
+		},
+		{
+			"name": "LogicGate2",
+			"pos_x": 2.0,
+			"pos_y": 0.0,
+			"color": 22,
+			"data": "res://resources/logic block data/logic gates/Boolean/AND gate.tres",
+			"configurator": {
+				"pos_x": 154.0,
+				"pos_y": -138.0,
+				"shown": true,
+				"properties": [
+					{
+						"type": 0,
+						"positive": {
+							"input": 4194320,
+							"toggle": true
+						},
+						"negative": {
+							"input": 4194322,
+							"toggle": true
+						}
+					},
+					{
+						"type": 1,
+						"value": "0.1"
+					},
+					{
+						"type": 2,
+						"delay": "381.25",
+						"duration": "0.00",
+						"pause": "0.00"
+					}
+				]
+			}
+		}
+	],
+	"connection_lines": [
+		{
+			"start": "LogicGate/Node2D/line right center",
+			"end": "LogicGate2/Node2D/line left center"
+		}
+	]
+}

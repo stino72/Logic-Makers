@@ -1,5 +1,5 @@
 class_name InputUI
-extends Control
+extends ConfigProperty
 
 @onready var input_negative: InputDisplay = $"HBoxContainer/input Negative"
 @onready var input_positive: InputDisplay = $"HBoxContainer/input Positive"

@@ -1,5 +1,5 @@
 class_name EnumUI
-extends Control
+extends ConfigProperty
 
 var enum_name: String = "enum"
 var options: Array[String] = ["empty", "option 2", "option 3"]
