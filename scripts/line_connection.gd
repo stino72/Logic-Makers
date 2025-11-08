@@ -11,6 +11,8 @@ var connection_mode: CONNECTION_MODE = CONNECTION_MODE.input_and_output
 
 var dir: Vector2
 
+var disabled: bool = false
+
 var connected_lines: Array[ConnectionLine]
 
 @onready var start_point: Marker2D = $"start point"
@@ -56,4 +58,6 @@ func set_connection_icon() -> void:
 
 
 func _on_preview_changed(preview: bool) -> void:
+	if disabled:
+		return
 	visible = !preview

@@ -204,9 +204,13 @@ func set_line_connction_pos(pos: PackedVector2Array) -> void:
 	for i: int in line_connections.size():
 		if pos[i] == Vector2.INF:
 			line_connections[i].hide()
+			line_connections[i].disabled = true
 			line_connections[i].delete_lines()
 			continue
-		line_connections[i].show()
+		
+		if not Global.is_preview:
+			line_connections[i].show()
+		line_connections[i].disabled = false
 		line_connections[i].position = pos[i]
 		line_connections[i].update_lines()
 
