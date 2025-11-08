@@ -65,6 +65,9 @@ func _ready() -> void:
 	#for i: PopupMenu in get_children():
 		#for j: int in i.item_count:
 			#print("	" + "%c" % 34 + i.name + " " + i.get_item_text(j) + "%c" % 34 + ": null,")
+		
+	#for i: String in BLOCKS:
+		#print("	" + "%c" % 34 + ResourceUID.path_to_uid(BLOCKS[i].resource_path) + "%c" % 34 + ",")
 
 
 func toggle_menu() -> void:

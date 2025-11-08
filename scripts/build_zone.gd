@@ -33,7 +33,7 @@ func _ready() -> void:
 func new_gate(data: LogicGateData) -> void:
 	current_gate = LOGIC_GATE.instantiate()
 	current_gate.logic_gate_data = data
-	current_gate.name = "g"
+	current_gate.name = "1"
 	logic_gate_group.add_child(current_gate, true)
 	highlight.hide()
 	connection_highlight.hide()

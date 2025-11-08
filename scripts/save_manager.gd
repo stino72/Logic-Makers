@@ -4,6 +4,93 @@ extends Node
 const LOGIC_GATE = preload("uid://1ujpgs4h8pjl")
 const CONNECTION_LINE = preload("uid://dh1d5j1srfr60")
 
+const UIDS = [
+	"uid://whj06o8sp1ef",
+	"uid://bcc3a8d7jnpl4",
+	"uid://08b67gqc6kqj",
+	"uid://cli7wn3vruidi",
+	"uid://c1thnhyag7l3e",
+	"uid://dcnwlimb64srs",
+	"uid://di06ac5653tky",
+	"uid://b43fge4p28600",
+	"uid://cx3broq52cr3n",
+	"uid://ybto1ynv6dyf",
+	"uid://54pemat5oh0b",
+	"uid://b11pecdcmbaeg",
+	"uid://ddavv2gbrkdvx",
+	"uid://cigtwijdu72j6",
+	"uid://ccalfd6mpcrny",
+	"uid://uqs3gocnaf73",
+	"uid://cpnqloynwevr2",
+	"uid://cb5kx8rxst0w1",
+	"uid://bfxo7kxyjffca",
+	"uid://tg1orjddsokk",
+	"uid://dajpe8hbq3imb",
+	"uid://ceev6bauifn10",
+	"uid://bmebpw5u5ou5x",
+	"uid://c3vyslir1txna",
+	"uid://dubf03ukmo4ts",
+	"uid://brchtujdmm238",
+	"uid://ct0ai1r2yol2e",
+	"uid://dp6nk3nklxjlp",
+	"uid://xf7xll3bq781",
+	"uid://rkn8uxe11r8s",
+	"uid://ccbya8jm7m1l4",
+	"uid://qojlxyu35jxn",
+	"uid://d3kp318i4jl3l",
+	"uid://dne58hq70pyfk",
+	"uid://bj20qj2e4tvjp",
+	"uid://b5ct5m4ipyrbf",
+	"uid://ctg4v4sm8f2kr",
+	"uid://cjgjqahvfkwb3",
+	"uid://e206rnr8ce3t",
+	"uid://dyqyx835a7jw2",
+	"uid://bvsccp8reyjtu",
+	"uid://cmetqfike2jgs",
+	"uid://whj06o8sp1ef",
+	"uid://bcc3a8d7jnpl4",
+	"uid://08b67gqc6kqj",
+	"uid://cli7wn3vruidi",
+	"uid://c1thnhyag7l3e",
+	"uid://dcnwlimb64srs",
+	"uid://di06ac5653tky",
+	"uid://b43fge4p28600",
+	"uid://cx3broq52cr3n",
+	"uid://ybto1ynv6dyf",
+	"uid://54pemat5oh0b",
+	"uid://b11pecdcmbaeg",
+	"uid://ddavv2gbrkdvx",
+	"uid://cigtwijdu72j6",
+	"uid://ccalfd6mpcrny",
+	"uid://uqs3gocnaf73",
+	"uid://cpnqloynwevr2",
+	"uid://cb5kx8rxst0w1",
+	"uid://bfxo7kxyjffca",
+	"uid://tg1orjddsokk",
+	"uid://dajpe8hbq3imb",
+	"uid://ceev6bauifn10",
+	"uid://bmebpw5u5ou5x",
+	"uid://c3vyslir1txna",
+	"uid://dubf03ukmo4ts",
+	"uid://brchtujdmm238",
+	"uid://ct0ai1r2yol2e",
+	"uid://dp6nk3nklxjlp",
+	"uid://xf7xll3bq781",
+	"uid://rkn8uxe11r8s",
+	"uid://ccbya8jm7m1l4",
+	"uid://qojlxyu35jxn",
+	"uid://d3kp318i4jl3l",
+	"uid://dne58hq70pyfk",
+	"uid://bj20qj2e4tvjp",
+	"uid://b5ct5m4ipyrbf",
+	"uid://ctg4v4sm8f2kr",
+	"uid://cjgjqahvfkwb3",
+	"uid://e206rnr8ce3t",
+	"uid://dyqyx835a7jw2",
+	"uid://bvsccp8reyjtu",
+	"uid://cmetqfike2jgs",
+]
+
 @onready var build_zone: BuildZone = $".."
 
 func _process(_delta: float) -> void:
@@ -18,7 +105,8 @@ func _process(_delta: float) -> void:
 func save() -> void:
 	var save_file: FileAccess = FileAccess.open("res://local save files/test_logic_save_file.json", FileAccess.WRITE)
 	
-	var data: Dictionary[String, Array] = {
+	var data: Dictionary[String, Variant] = {
+		"v" = 1,
 		"l" = [],
 		"c" = [],
 	}
@@ -47,7 +135,7 @@ func save_logic_gate(gate: LogicGate) -> Dictionary[String, Variant]:
 		"x" = gate.position.x / 128,
 		"y" = gate.position.y / 128,
 		"c" = Colors.TRAILMAKERS_COLORS.find(gate.gate_color),
-		"d" = ResourceUID.path_to_uid(gate.logic_gate_data.resource_path).replace("uid://", ""),
+		"d" = UIDS.find(ResourceUID.path_to_uid(gate.logic_gate_data.resource_path)),
 		"o" = save_configurator(gate.configurator),
 	}
 
@@ -56,7 +144,7 @@ func save_configurator(configurator: Configurator) -> Dictionary[String, Variant
 	var data: Dictionary[String, Variant] = {
 		"x" = snappedf(configurator.position.x, 0.01),
 		"y" = snappedf(configurator.position.y, 0.01),
-		"s" = configurator.visible,
+		"s" = int(configurator.visible),
 		"p" = []
 	}
 	
@@ -77,26 +165,26 @@ func save_property(property: ConfigProperty) -> Dictionary[String, Variant]:
 		var property_data: Dictionary[String, Variant] = {
 			"p" = {
 				"i" = property.input_positive.current_key,
-				"t" = property.input_positive.toggle.button_pressed,
+				"t" = int(property.input_positive.toggle.button_pressed),
 			},
 			"n" = {
 				"i" = property.input_negative.current_key,
-				"t" = property.input_negative.toggle.button_pressed,
+				"t" = int(property.input_negative.toggle.button_pressed),
 			},
 		}
 		data.merge(property_data)
 		
 	elif property is VariableUI:
 		var property_data: Dictionary[String, Variant] = {
-			"v" = property.line_edit.text,
+			"v" = property.line_edit.text.to_float(),
 		}
 		data.merge(property_data)
 		
 	elif property is DelayUI:
 		var property_data: Dictionary[String, Variant] = {
-			"d" = property.delay.line_edit.text,
-			"u" = property.duration.line_edit.text,
-			"p" = property.pause.line_edit.text,
+			"d" = property.delay.line_edit.text.to_float(),
+			"u" = property.duration.line_edit.text.to_float(),
+			"p" = property.pause.line_edit.text.to_float(),
 		}
 		data.merge(property_data)
 		
@@ -108,7 +196,7 @@ func save_property(property: ConfigProperty) -> Dictionary[String, Variant]:
 		
 	elif property is ToggleUI:
 		var property_data: Dictionary[String, Variant] = {
-			"t" = property.check_button.button_pressed,
+			"t" = int(property.check_button.button_pressed),
 		}
 		data.merge(property_data)
 		
@@ -152,7 +240,7 @@ func load_file(path: String) -> void:
 func load_logic_gate(data: Dictionary) -> void:
 	var new_gate: LogicGate = LOGIC_GATE.instantiate()
 	new_gate.position = Vector2(data["x"] * 128, data["y"] * 128)
-	new_gate.logic_gate_data = load("uid://" + data["d"])
+	new_gate.logic_gate_data = load(UIDS[data["d"]])
 	
 	build_zone.logic_gate_group.add_child(new_gate, true)
 	new_gate.name = data["n"]
@@ -168,7 +256,7 @@ func load_logic_gate(data: Dictionary) -> void:
 func load_configuator_data(gate: LogicGate, data: Dictionary) -> void:
 	var configurator: Configurator = gate.configurator
 	configurator.position = Vector2(data["x"], data["y"])
-	configurator.visible = data["s"]
+	configurator.visible = bool(data["s"])
 	configurator.update_line()
 	
 	var properties: Array = data["p"]
@@ -191,25 +279,25 @@ func load_property(property: ConfigProperty, data: Dictionary) -> void:
 	if property is InputUI:
 		var positive_data: Dictionary = data["p"]
 		property.input_positive.set_icon(positive_data["i"])
-		property.input_positive.toggle.button_pressed = positive_data["t"]
+		property.input_positive.toggle.button_pressed = bool(positive_data["t"])
 		
 		var negative_data: Dictionary = data["n"]
 		property.input_negative.set_icon(negative_data["i"])
-		property.input_negative.toggle.button_pressed = negative_data["t"]
+		property.input_negative.toggle.button_pressed = bool(negative_data["t"])
 		
 	elif property is VariableUI:
-		property._on_line_edit_text_submitted(data["v"])
+		property._on_line_edit_text_submitted(str(data["v"]))
 		
 	elif property is DelayUI:
-		property.delay._on_line_edit_text_submitted(data["d"])
-		property.duration._on_line_edit_text_submitted(data["u"])
-		property.pause._on_line_edit_text_submitted(data["p"])
+		property.delay._on_line_edit_text_submitted(str(data["d"]))
+		property.duration._on_line_edit_text_submitted(str(data["u"]))
+		property.pause._on_line_edit_text_submitted(str(data["p"]))
 		
 	elif property is EnumUI:
 		property.option_button.selected = data["s"]
 		
 	elif property is ToggleUI:
-		property.check_button.button_pressed = data["t"]
+		property.check_button.button_pressed = bool(data["t"])
 
 
 func load_connection_line(data: Dictionary) -> void:
