@@ -58,7 +58,11 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 	var value: float = new_text.to_float()
 	value = clampf(value, min_value, max_value)
 	slider.value = value
-	line_edit.text = str(value)
+	var string: String = str(value)
+	if high_precision_slider and string.find(".") == string.length() - 2:
+		string += "0"
+	
+	line_edit.text = string
 	last_valid_text = line_edit.text
 
 

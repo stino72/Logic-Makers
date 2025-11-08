@@ -96,6 +96,7 @@ func setup_configure() -> void:
 		variable.default_value = i.default_value
 		variable.min_value = i.min_value
 		variable.max_value = i.max_value
+		variable.high_precision_slider = i.high_precision_slider
 		configurator.container.add_child(variable, true)
 	
 	if logic_gate_data.has_timing_settings:
