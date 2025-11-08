@@ -139,7 +139,7 @@ func load_file(path: String) -> void:
 	
 	var parse_result = json.parse(file)
 	if not parse_result == OK:
-		print("JSON Parse Error: ", json.get_error_message(), " in ", path, " at line ", json.get_error_line())
+		printerr("JSON Parse Error: ", json.get_error_message())
 		return
 	
 	for i: Dictionary in json.data["l"]:
