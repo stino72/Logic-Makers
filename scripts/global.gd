@@ -8,5 +8,9 @@ var is_editing_text: bool = false
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle preview"):
-		is_preview = !is_preview
-		preview_changed.emit(is_preview)
+		set_preview(!is_preview)
+
+
+func set_preview(state: bool) -> void:
+	is_preview = state
+	preview_changed.emit(is_preview)

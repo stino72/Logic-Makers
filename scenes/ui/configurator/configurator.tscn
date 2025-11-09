@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene load_steps=12 format=3 uid="uid://b04gyclb7ohpl"]
 
 [ext_resource type="Texture2D" uid="uid://cdtrwmd2trjok" path="res://textures/configurator background.png" id="1_eeplf"]
 [ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="4_iyhka"]
 [ext_resource type="Texture2D" uid="uid://biu1yh2ap27ve" path="res://textures/theme/pin.png" id="5_eeplf"]
 [ext_resource type="Texture2D" uid="uid://b06mvjh5qlefo" path="res://textures/line.png" id="6_m4pwe"]
+[ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="8_c4bmi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeplf"]
 content_margin_left = 0.0
@@ -151,6 +152,55 @@ offset_top = 22.0
 offset_right = 184.0
 offset_bottom = 24.0
 texture = ExtResource("6_m4pwe")
+
+[node name="tl" type="Marker2D" parent="." groups=["size markers"]]
+position = Vector2(0, -24)
+
+[node name="debug icon" type="Sprite2D" parent="tl"]
+visible = false
+z_index = 4096
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_c4bmi")
+
+[node name="tr" type="Marker2D" parent="." groups=["size markers"]]
+position = Vector2(192, -24)
+
+[node name="debug icon" type="Sprite2D" parent="tr"]
+visible = false
+z_index = 4096
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_c4bmi")
+
+[node name="buttom snap" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="bl" type="Marker2D" parent="buttom snap" groups=["size markers"]]
+position = Vector2(-76, 40)
+
+[node name="debug icon" type="Sprite2D" parent="buttom snap/bl"]
+visible = false
+z_index = 4096
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_c4bmi")
+
+[node name="br" type="Marker2D" parent="buttom snap" groups=["size markers"]]
+position = Vector2(116, 40)
+
+[node name="debug icon" type="Sprite2D" parent="buttom snap/br"]
+visible = false
+z_index = 4096
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_c4bmi")
 
 [connection signal="mouse_entered" from="bar" to="." method="_on_bar_mouse_entered"]
 [connection signal="mouse_exited" from="bar" to="." method="_on_bar_mouse_exited"]

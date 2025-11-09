@@ -37,6 +37,21 @@ const LINE_CONNECTER_POS_2X2 = [
 	Vector2(160, -128),
 ]
 
+const SIZE_MARKERS_POS_1X2 = [
+	Vector2(-128, 64),
+	Vector2(128, 64),
+	Vector2(-128, -64),
+	Vector2(128, -64),
+]
+
+const SIZE_MARKERS_POS_2X2 = [
+	Vector2(-128, 64),
+	Vector2(128, 64),
+	Vector2(-128, -192),
+	Vector2(128, -192),
+]
+
+
 enum LOGIC_BLOCK_SIZES {
 	SIZE_1X1,
 	SIZE_1X2,
@@ -62,6 +77,7 @@ var has_configurator: bool = true
 var color_able: bool = true
 
 @onready var line_group: Node2D = %g
+@onready var size_markers_group: Node2D = $"size markers group"
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape: CollisionShape2D = $Area2D/CollisionShape2D
 
@@ -207,12 +223,14 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 			collision_shape.position = Vector2.ZERO
 			collision_shape.shape.size = Vector2(255, 127)
 			set_line_connction_pos(LINE_CONNECTER_POS_1X2)
+			set_size_markers_pos(SIZE_MARKERS_POS_1X2)
 		LOGIC_BLOCK_SIZES.SIZE_2X2:
 			offset = Vector2(0, -64)
 			base.offset = Vector2(0, -64)
 			collision_shape.position = Vector2(0, -64)
 			collision_shape.shape.size = Vector2(255, 255)
 			set_line_connction_pos(LINE_CONNECTER_POS_2X2)
+			set_size_markers_pos(SIZE_MARKERS_POS_2X2)
 	
 	if not is_placed:
 		return
@@ -241,6 +259,13 @@ func set_line_connction_pos(pos: PackedVector2Array) -> void:
 		line_connections[i].disabled = false
 		line_connections[i].position = pos[i]
 		line_connections[i].update_lines()
+
+
+func set_size_markers_pos(pos: PackedVector2Array) -> void:
+	var markers: Array[Node] = size_markers_group.get_children()
+	for i: int in size_markers_group.get_child_count():
+		if markers[i] is Marker2D:
+			markers[i].position = pos[i]
 
 
 func pick_up() -> void:
