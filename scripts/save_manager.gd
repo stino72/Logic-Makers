@@ -103,7 +103,7 @@ func _process(_delta: float) -> void:
 			return
 		save()
 	elif Input.is_action_just_pressed("load"):
-		load_file("res://local save files/test_logic_save_file.json")
+		load_file("res://local save files/Accumulator with reset.json")
 
 #region Save
 func save() -> void:
@@ -254,9 +254,10 @@ func load_logic_gate(data: Dictionary) -> void:
 	new_gate.name = data["n"]
 	new_gate.place()
 	
-	var color: int = data["c"]
-	color = 53 if color == -1 else color
-	new_gate.set_color(Colors.TRAILMAKERS_COLORS[color])
+	if new_gate.logic_gate_data.color_able:
+		var color: int = data["c"]
+		color = 53 if color == -1 else color
+		new_gate.set_color(Colors.TRAILMAKERS_COLORS[color])
 	
 	load_configuator_data(new_gate, data["o"])
 	
