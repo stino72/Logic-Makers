@@ -58,6 +58,9 @@ var show_configurator: bool = false:
 
 var line_connections: Array[LineConnection]
 
+var has_configurator: bool = true
+var color_able: bool = true
+
 @onready var line_group: Node2D = %g
 @onready var area_2d: Area2D = $Area2D
 @onready var collision_shape: CollisionShape2D = $Area2D/CollisionShape2D
@@ -65,6 +68,10 @@ var line_connections: Array[LineConnection]
 @onready var base: Sprite2D = $base
 
 @onready var configurator: Configurator = $configurator
+
+@onready var note_panel: Panel = $"note panel"
+@onready var note_name: RichTextLabel = $"note panel/Panel2/note name"
+@onready var note_text: TextEdit = $"note panel/note text"
 
 func _ready() -> void:
 	collision_shape.shape = collision_shape.shape.duplicate()
@@ -76,6 +83,38 @@ func _ready() -> void:
 	set_logic_gate_data(logic_gate_data)
 	
 	configurator.hide()
+
+
+func set_logic_gate_data(data: LogicGateData) -> void:
+	logic_gate_data = data
+	texture = data.texture
+	base.texture = data.base
+	
+	has_configurator = data.configurator
+	
+	if not has_configurator:
+		show_configurator = false
+	
+	color_able = data.color_able
+	
+	if not color_able:
+		set_color(data.color_override) 
+	else:
+		if not Colors.TRAILMAKERS_COLORS.has(gate_color) and gate_color != Colors.BLACK_OVERRIDE:
+			set_color(Color.WHITE)
+	
+	note_panel.visible = data.Note
+	note_name.text = "[b]" + data.header
+	
+	set_size(data.size)
+	
+	set_connection_mode(data.connection_mode)
+	
+	for i: Node in configurator.container.get_children():
+		i.hide()
+		i.queue_free()
+	
+	setup_configure()
 
 
 func set_connection_mode(connection_mode: LineConnection.CONNECTION_MODE) -> void:
@@ -156,22 +195,6 @@ func set_color(color: Color) -> void:
 	for i: LineConnection in line_group.get_children():
 		for j: ConnectionLine in i.connected_lines:
 			j.update_color()
-
-
-func set_logic_gate_data(data: LogicGateData) -> void:
-	logic_gate_data = data
-	texture = logic_gate_data.texture
-	base.texture = logic_gate_data.base
-	
-	set_size(data.size)
-	
-	set_connection_mode(logic_gate_data.connection_mode)
-	
-	for i: Node in configurator.container.get_children():
-		i.hide()
-		i.queue_free()
-	
-	setup_configure()
 
 
 func set_size(size: LOGIC_BLOCK_SIZES) -> void:

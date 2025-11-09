@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=26 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=27 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
@@ -82,6 +82,8 @@ corner_detail = 5
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_we5oj"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lrfj3"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3twaq"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_oh6i0"]
@@ -135,6 +137,7 @@ PopupMenu/icons/radio_checked = ExtResource("4_n6tut")
 PopupMenu/icons/radio_unchecked = SubResource("CompressedTexture2D_we5oj")
 PopupMenu/icons/submenu = ExtResource("8_ccey6")
 PopupMenu/icons/unchecked = ExtResource("2_oh6i0")
+PopupMenu/icons/unchecked_disabled = SubResource("CompressedTexture2D_lrfj3")
 PopupMenu/styles/hover = SubResource("StyleBoxEmpty_3twaq")
 PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_oh6i0")
 PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_oh6i0")

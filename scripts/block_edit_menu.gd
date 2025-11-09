@@ -26,8 +26,17 @@ func toggle_menu(gate: LogicGate) -> void:
 	if not visible:
 		editing_gate = gate
 		popup(Rect2i(position, Vector2i(200, 0)))
+		set_disabled(gate)
 	else:
 		hide()
+
+
+func set_disabled(gate: LogicGate) -> void:
+	set_item_disabled(1, not gate.has_configurator)
+	set_item_disabled(2, not gate.has_configurator)
+	set_item_disabled(3, not gate.has_configurator)
+	
+	set_item_disabled(6, not gate.color_able)
 
 
 func _on_index_pressed(index: int) -> void:

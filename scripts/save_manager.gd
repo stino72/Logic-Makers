@@ -89,6 +89,10 @@ const UIDS = [
 	"uid://dyqyx835a7jw2",
 	"uid://bvsccp8reyjtu",
 	"uid://cmetqfike2jgs",
+	"uid://dqain7d7711fw",
+	"uid://dr55lla3iaf5m",
+	"uid://bydo412jgdddr",
+	"uid://n16b767hgwxs",
 ]
 
 @onready var build_zone: BuildZone = $".."
@@ -137,6 +141,7 @@ func save_logic_gate(gate: LogicGate) -> Dictionary[String, Variant]:
 		"c" = Colors.TRAILMAKERS_COLORS.find(gate.gate_color),
 		"d" = UIDS.find(ResourceUID.path_to_uid(gate.logic_gate_data.resource_path)),
 		"o" = save_configurator(gate.configurator),
+		"t" = gate.note_text.text
 	}
 
 
@@ -254,6 +259,8 @@ func load_logic_gate(data: Dictionary) -> void:
 	new_gate.set_color(Colors.TRAILMAKERS_COLORS[color])
 	
 	load_configuator_data(new_gate, data["o"])
+	
+	new_gate.note_text.text = data["t"]
 
 
 func load_configuator_data(gate: LogicGate, data: Dictionary) -> void:

@@ -97,7 +97,7 @@ func gate_edit() -> void:
 			over_lapping_gate = null
 			menus.close_all()
 		
-		if Input.is_action_just_pressed("toggle configurator"):
+		if Input.is_action_just_pressed("toggle configurator") and over_lapping_gate.has_configurator:
 			over_lapping_gate.show_configurator = !over_lapping_gate.show_configurator
 			menus.close_all()
 	

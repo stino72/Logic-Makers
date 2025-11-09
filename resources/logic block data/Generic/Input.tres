@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=5 format=3 uid="uid://dqain7d7711fw"]
+
+[ext_resource type="Texture2D" uid="uid://dln2p0soxdhxq" path="res://textures/logic blocks/empty.png" id="1_f1k5j"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_o4vyk"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_wst1n"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_15ynd"]
+
+[resource]
+script = ExtResource("2_o4vyk")
+name = "Input"
+texture = ExtResource("1_f1k5j")
+base = ExtResource("1_f1k5j")
+color_able = false
+color_override = Color(0.08235294, 0.23137255, 0.3882353, 1)
+connection_mode = 2
+configurator = false
+input_count = 0
+has_timing_settings = false
+Note = true
+header = "Input"
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

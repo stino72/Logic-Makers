@@ -153,3 +153,16 @@ item_4/text = "Compass Sensor"
 item_4/id = 4
 item_5/text = "Gravity Sensor"
 item_5/id = 5
+
+[node name="Generic" type="PopupMenu" parent="."]
+content_scale_mode = 1
+theme_override_constants/item_start_padding = 12
+item_count = 4
+item_0/text = "Input"
+item_0/id = 1
+item_1/text = "Ouput"
+item_1/id = 2
+item_2/text = "Note"
+item_2/id = 0
+item_3/text = "Comment"
+item_3/id = 3
