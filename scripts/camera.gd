@@ -5,6 +5,8 @@ extends Camera2D
 @export var min_zoom = 0.375
 @export var max_zoom = 1
 
+@onready var input_blocker: Control = $"../input blocker"
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed("pickup"):
 		position = get_screen_center_position() + event.relative * -1 * pan_speed
@@ -14,8 +16,10 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("pickup"):
 		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+		input_blocker.mouse_default_cursor_shape = Control.CURSOR_DRAG
 	if Input.is_action_just_released("pickup"):
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		input_blocker.mouse_default_cursor_shape = Control.CURSOR_ARROW
 	
 	var zoom_amount: float
 	if Input.is_action_just_released("zoom in"):
