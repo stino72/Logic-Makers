@@ -10,6 +10,8 @@ extends Resource
 @export_group("configurator")
 @export var connection_mode: LineConnection.CONNECTION_MODE
 @export_range(0, 2) var input_count: int = 2
+@export var default_input_positive: int = 0
+@export var default_input_negative: int = 0
 @export var variables: Array[VariableSettings] = []
 @export var has_timing_settings: bool = true
 @export var mode_enum: EnumSettings

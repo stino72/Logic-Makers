@@ -28,6 +28,23 @@ var show_preview: bool = false
 func _ready() -> void:
 	highlight.hide()
 	connection_highlight.hide()
+	Global.preview_changed.connect(_on_preview_changed)
+
+
+func _on_preview_changed(perview: bool) -> void:
+	if perview:
+		highlight.hide()
+		connection_highlight.hide()
+		
+		menus.close_all()
+		
+		if current_gate:
+			current_gate.delete()
+			current_gate = null
+		
+		if line_start:
+			line_start = null
+			preview_arrow.hide()
 
 
 func new_gate(data: LogicGateData) -> void:
@@ -40,6 +57,9 @@ func new_gate(data: LogicGateData) -> void:
 
 
 func _process(_delta: float) -> void:
+	if Global.is_preview:
+		return
+	
 	if line_start and Input.is_action_just_pressed("delete"):
 		line_start = null
 		preview_arrow.hide()

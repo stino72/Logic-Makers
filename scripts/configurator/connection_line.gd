@@ -32,7 +32,8 @@ func _on_mouse_exited() -> void:
 
 
 func _on_preview_changed(preview: bool) -> void:
-	if check_button.button_pressed == toggle_default and preview:
+	var config: Configurator = get_parent().get_parent()
+	if check_button.button_pressed == toggle_default and preview and not config.pinned:
 		hide()
 	else:
 		show()

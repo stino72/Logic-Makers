@@ -11,6 +11,8 @@ var dragging: bool = false
 
 var drag_pos: Vector2
 
+var pinned: bool = false
+
 @onready var container: VBoxContainer = $VBoxContainer
 @onready var name_label: Label = $"name label"
 
@@ -18,6 +20,9 @@ var drag_pos: Vector2
 
 @onready var line_marker_1: Marker2D = $"line marker 1"
 @onready var line_marker_2: Marker2D = $"line marker 2"
+
+@onready var close_button: Button = $"bar/Close button"
+@onready var pin_button: Button = $"bar/pin button"
 
 func _ready() -> void:
 	update_line()
@@ -77,8 +82,10 @@ func update_line() -> void:
 		line.set_point_position(2, pos_gate - Vector2(diff.x * 0.7, diff.x * 0.7 * diff_sign))
 
 
-func _on_preview_changed(_preview: bool) -> void:
+func _on_preview_changed(preview: bool) -> void:
 	update_configurator.call_deferred()
+	close_button.visible = not preview
+	pin_button.visible = not preview
 
 
 func _on_bar_mouse_entered() -> void:
@@ -92,3 +99,7 @@ func _on_bar_mouse_exited() -> void:
 func _on_close_button_pressed() -> void:
 	closed.emit()
 	hide()
+
+
+func _on_pin_button_toggled(toggled_on: bool) -> void:
+	pinned = toggled_on

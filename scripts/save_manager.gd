@@ -213,6 +213,9 @@ func save_connection_line(line: ConnectionLine) -> Dictionary[String, Variant]:
 
 #region Load
 func load_file(path: String) -> void:
+	if Global.is_preview:
+		return
+	
 	if not FileAccess.file_exists(path):
 		print("file: ", path, " doesn't exist")
 		return

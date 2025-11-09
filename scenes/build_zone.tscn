@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=11 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c6y8qk1cc37ej" path="res://scenes/ui/block_edit_menu.tscn" id="4_oyl7e"]
 [ext_resource type="Texture2D" uid="uid://dwxglyhj771p" path="res://textures/arrow head.png" id="7_87pf5"]
 [ext_resource type="Script" uid="uid://gkd6qs4m84ou" path="res://scripts/save_manager.gd" id="8_6a4lk"]
+[ext_resource type="Script" uid="uid://qf02ooeqd8ep" path="res://scripts/input_blocker.gd" id="9_0jgi4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87pf5"]
 content_margin_left = 0.0
@@ -91,3 +92,13 @@ texture = ExtResource("7_87pf5")
 
 [node name="save manager" type="Node" parent="."]
 script = ExtResource("8_6a4lk")
+
+[node name="input blocker" type="Control" parent="."]
+z_index = 3000
+layout_mode = 3
+anchors_preset = 0
+offset_left = -5000.0
+offset_top = -5000.0
+offset_right = 5000.0
+offset_bottom = 5000.0
+script = ExtResource("9_0jgi4")

@@ -5,12 +5,12 @@ const NULL_KEY_STRING = "-"
 
 @export var icon: CompressedTexture2D
 @export var input_name: String = "Input name"
-@export var default_keybind: Key = Key.KEY_NONE
+@export var default_keybind: int = Key.KEY_NONE
 @export var default_mouse_button: MouseButton
 
 var waiting_for_input: bool = false
 
-var current_key = Key.KEY_NONE
+var current_key: int = Key.KEY_NONE
 var current_key_is_mouse: bool = false
 
 var allowed_keys: Array[Key] = [

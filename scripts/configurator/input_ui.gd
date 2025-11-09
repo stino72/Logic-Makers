@@ -11,7 +11,8 @@ func _ready() -> void:
 
 
 func _on_preview_changed(perview: bool) -> void:
-	if input_positive.is_default() and input_negative.is_default() and perview:
+	var config: Configurator = get_parent().get_parent()
+	if input_positive.is_default() and input_negative.is_default() and perview and not config.pinned:
 		hide()
 	else:
 		show()

@@ -39,7 +39,8 @@ func _on_slider_value_changed(value: float) -> void:
 
 
 func _on_preview_changed(preview: bool) -> void:
-	if delay_slider.value == 0 and durration_slider.value == 0 and preview:
+	var config: Configurator = get_parent().get_parent()
+	if delay_slider.value == 0 and durration_slider.value == 0 and preview and not config.pinned:
 		hide()
 	else:
 		show()

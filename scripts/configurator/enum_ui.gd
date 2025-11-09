@@ -23,7 +23,8 @@ func _ready() -> void:
 
 
 func _on_preview_changed(preview: bool) -> void:
-	if option_button.selected == default and not pinned and preview:
+	var config: Configurator = get_parent().get_parent()
+	if option_button.selected == default and not pinned and preview and not config.pinned:
 		hide()
 	else:
 		show()

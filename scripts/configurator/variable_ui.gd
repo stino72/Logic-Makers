@@ -77,7 +77,8 @@ func _on_line_edit_focus_exited() -> void:
 
 
 func _on_preview_changed(preview: bool) -> void:
-	if slider.value == default_value and preview:
+	var config: Configurator = get_parent().get_parent()
+	if slider.value == default_value and preview and not config.pinned:
 		hide()
 	else:
 		show()
