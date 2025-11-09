@@ -1,13 +1,26 @@
-[gd_scene load_steps=7 format=3 uid="uid://1ujpgs4h8pjl"]
+[gd_scene load_steps=9 format=3 uid="uid://1ujpgs4h8pjl"]
 
 [ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="1_0cgve"]
 [ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
 [ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="4_3rgqt"]
 [ext_resource type="PackedScene" uid="uid://b656cnrggf56g" path="res://scenes/line connection.tscn" id="5_0cgve"]
 [ext_resource type="PackedScene" uid="uid://b04gyclb7ohpl" path="res://scenes/ui/configurator/configurator.tscn" id="6_3rgqt"]
+[ext_resource type="Script" uid="uid://8r70w1v5ndn2" path="res://scripts/note.gd" id="6_p316v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iqory"]
 size = Vector2(255, 127)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cgve"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.08235294, 0.23137255, 0.3882353, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
 
 [node name="Logic gate" type="Sprite2D"]
 texture = ExtResource("1_0cgve")
@@ -65,7 +78,6 @@ rotation = 1.5707964
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-visible = false
 z_index = 90
 shape = SubResource("RectangleShape2D_iqory")
 
@@ -79,4 +91,55 @@ offset_top = 0.0
 offset_bottom = 100.0
 logic_gate = NodePath("..")
 
+[node name="note panel" type="Panel" parent="."]
+visible = false
+offset_left = -128.0
+offset_top = -48.0
+offset_right = 128.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0cgve")
+
+[node name="Panel2" type="Panel" parent="note panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -16.0
+offset_bottom = 8.0
+grow_horizontal = 2
+
+[node name="note name" type="RichTextLabel" parent="note panel/Panel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[b]Note"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="note panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+placeholder_text = "Enter Test"
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+script = ExtResource("6_p316v")
+
+[connection signal="mouse_exited" from="Area2D" to="note panel/TextEdit" method="_on_area_2d_mouse_exited"]
 [connection signal="closed" from="configurator" to="." method="_on_configurator_closed"]
+[connection signal="focus_entered" from="note panel/TextEdit" to="note panel/TextEdit" method="_on_focus_entered"]
+[connection signal="focus_exited" from="note panel/TextEdit" to="note panel/TextEdit" method="_on_focus_exited"]

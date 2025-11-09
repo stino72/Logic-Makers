@@ -65,7 +65,7 @@ func _process(_delta: float) -> void:
 		preview_arrow.hide()
 		return
 	
-	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start:
+	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start and not Global.is_editing_text:
 		highlight.hide()
 		block_menu.toggle_menu()
 		return
