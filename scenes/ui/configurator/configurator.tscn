@@ -48,6 +48,7 @@ z_index = 2000
 offset_top = 24.0
 offset_right = 192.0
 offset_bottom = 600.0
+mouse_filter = 0
 texture = ExtResource("1_eeplf")
 expand_mode = 1
 script = ExtResource("1_m4pwe")
