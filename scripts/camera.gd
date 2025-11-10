@@ -9,7 +9,7 @@ extends Camera2D
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed("pickup"):
-		position = get_screen_center_position() + event.relative * -1 * pan_speed
+		position = get_screen_center_position() + event.relative * -1 * pan_speed * pow(zoom.x, -1)
 
 
 func _process(_delta: float) -> void:
