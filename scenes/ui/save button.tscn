@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dhd2mflcjtqws"]
+[gd_scene load_steps=23 format=3 uid="uid://dhd2mflcjtqws"]
 
 [ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="1_8axh1"]
 [ext_resource type="Script" uid="uid://cks80aqse2cme" path="res://scripts/menu_button.gd" id="1_hmnln"]
@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="4_ovidj"]
 [ext_resource type="Script" uid="uid://cpk77ft0de0j7" path="res://scripts/save_button.gd" id="8_ar872"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="8_m0p6f"]
+[ext_resource type="Texture2D" uid="uid://dxpbu5xa5jke6" path="res://textures/line long.png" id="9_gakur"]
 [ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="9_ua0yd"]
+[ext_resource type="Shader" uid="uid://x2ex4h2rn1g" path="res://shaders/I am lazy.gdshader" id="9_ueexa"]
+[ext_resource type="Texture2D" uid="uid://do0lujjui7lfe" path="res://textures/theme/select.png" id="11_ouwjl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0p6f"]
 content_margin_left = 6.0
@@ -35,6 +38,55 @@ shader_parameter/color = Color(0.07785835, 0.15131766, 0.23948607, 1)
 shader = ExtResource("3_df32i")
 shader_parameter/modulate = true
 shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ouwjl"]
+shader = ExtResource("9_ueexa")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar872"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05882353, 0.105882354, 0.18039216, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gakur"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05882353, 0.105882354, 0.18039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ueexa"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05882353, 0.105882354, 0.18039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouwjl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.030654699, 0.07466998, 0.13161263, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="save button" type="Button"]
 custom_minimum_size = Vector2(48, 48)
@@ -66,7 +118,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_right = 232.0
-offset_bottom = 136.0
+offset_bottom = 160.0
 grow_vertical = 0
 mouse_filter = 0
 texture = ExtResource("1_v80eg")
@@ -82,7 +134,7 @@ offset_right = 128.0
 offset_bottom = 32.0
 theme_override_fonts/normal_font = ExtResource("2_1piqi")
 bbcode_enabled = true
-text = "[color=0d1c2e]Save"
+text = "[color=0d1c2e]Save to File"
 vertical_alignment = 1
 
 [node name="close button" type="Button" parent="menu"]
@@ -106,7 +158,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
-offset_top = 32.0
+offset_top = 40.0
 offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 2
@@ -120,18 +172,56 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 6
 
 [node name="Label" type="Label" parent="menu/save button/VBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1piqi")
 text = "File Name:"
 
 [node name="LineEdit" type="LineEdit" parent="menu/save button/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 text = "Logic"
 
-[node name="Button" type="Button" parent="menu/save button/VBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="menu/save button/VBoxContainer"]
+material = SubResource("ShaderMaterial_ouwjl")
 layout_mode = 2
+texture = ExtResource("9_gakur")
+
+[node name="Button" type="Button" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_disabled_color = Color(0.99, 0.75801, 0.2574, 0.15686275)
+theme_override_fonts/font = ExtResource("2_1piqi")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar872")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gakur")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ueexa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ouwjl")
 text = "Save"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="menu/save button/VBoxContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.8
+offset_top = 4.8
+offset_right = 132.79999
+offset_bottom = 10.132999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("11_ouwjl")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
 
 [node name="info label" type="Label" parent="menu/save button/VBoxContainer"]
 layout_mode = 2

@@ -1,6 +1,12 @@
 class_name SaveManager
 extends Node
 
+enum SAVE_ERROR {
+	save_completed,
+	placing_gate,
+	save_failed,
+}
+
 const LOGIC_GATE = preload("uid://1ujpgs4h8pjl")
 const CONNECTION_LINE = preload("uid://dh1d5j1srfr60")
 
@@ -102,9 +108,9 @@ func _process(_delta: float) -> void:
 		load_file("res://local save files/ballistics computer.json")
 
 #region Save
-func save(file_path: String) -> void:
+func save(file_path: String) -> SAVE_ERROR:
 	if build_zone.current_gate:
-		return
+		return SAVE_ERROR.placing_gate
 	
 	var save_file: FileAccess = FileAccess.open(file_path, FileAccess.WRITE)
 	
@@ -128,8 +134,10 @@ func save(file_path: String) -> void:
 	
 	if save_file.store_line(JSON.stringify(data, "", false)) == true:
 		print("Save completed")
+		return SAVE_ERROR.save_completed
 	else:
 		print("Save Error")
+		return SAVE_ERROR.save_failed
 
 
 func save_logic_gate(gate: LogicGate) -> Dictionary[String, Variant]:

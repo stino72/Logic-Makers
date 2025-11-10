@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=27 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=28 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
@@ -44,6 +44,10 @@ grow_end = 0.0
 thickness = 6
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n6tut"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuybe"]
+content_margin_left = 4.0
+bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbefs"]
 
@@ -121,6 +125,7 @@ HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_n6tut")
 HSlider/styles/slider = SubResource("StyleBoxLine_3twaq")
 LineEdit/colors/selection_color = Color(0.5803922, 0.7176471, 0.89411765, 1)
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_n6tut")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_tuybe")
 OptionButton/constants/arrow_margin = 12
 OptionButton/icons/arrow = ExtResource("3_picjh")
 OptionButton/styles/focus = SubResource("StyleBoxEmpty_tbefs")
