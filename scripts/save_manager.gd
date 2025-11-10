@@ -103,7 +103,7 @@ func _process(_delta: float) -> void:
 			return
 		save()
 	elif Input.is_action_just_pressed("load"):
-		load_file("res://local save files/test_logic_save_file.json")
+		load_file("res://local save files/ballistics computer.json")
 
 #region Save
 func save() -> void:
@@ -201,7 +201,7 @@ func save_property(property: ConfigProperty) -> Dictionary[String, Variant]:
 		
 	elif property is ToggleUI:
 		var property_data: Dictionary[String, Variant] = {
-			"t" = int(property.check_button.button_pressed),
+			"s" = int(property.check_button.button_pressed),
 		}
 		data.merge(property_data)
 		
@@ -267,7 +267,7 @@ func load_logic_gate(data: Dictionary) -> void:
 func load_configuator_data(gate: LogicGate, data: Dictionary) -> void:
 	var configurator: Configurator = gate.configurator
 	configurator.position = Vector2(data["x"], data["y"])
-	configurator.visible = bool(data["s"])
+	gate.show_configurator = bool(data["s"])
 	configurator.update_line()
 	
 	var properties: Array = data["p"]
@@ -308,7 +308,7 @@ func load_property(property: ConfigProperty, data: Dictionary) -> void:
 		property.option_button.selected = data["s"]
 		
 	elif property is ToggleUI:
-		property.check_button.button_pressed = bool(data["t"])
+		property.check_button.button_pressed = bool(data["s"])
 
 
 func load_connection_line(data: Dictionary) -> void:

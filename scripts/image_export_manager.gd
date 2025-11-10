@@ -2,7 +2,7 @@ extends Node
 
 const DEBUG_ICON = preload("uid://boucn6xfouoo6")
 
-@export var scale: float = 1
+@export var scale: float = 2
 @export var padding: float = 25
 
 @onready var camera: Camera2D = $"../Camera2D"
