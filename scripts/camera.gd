@@ -30,5 +30,5 @@ func _process(_delta: float) -> void:
 	zoom += Vector2(zoom_amount, zoom_amount)
 	zoom = zoom.clampf(min_zoom, max_zoom)
 	
-	if Input.is_action_just_pressed("center camera"):
+	if Input.is_action_just_pressed("center camera") and not Global.is_editing_text:
 		position = Vector2.ZERO

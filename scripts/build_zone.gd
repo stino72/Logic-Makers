@@ -116,7 +116,7 @@ func gate_edit() -> void:
 
 
 func show_highlight() -> void:
-	if line_start:
+	if line_start or Global.is_preview:
 		return
 	
 	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5 + over_lapping_gate.offset
