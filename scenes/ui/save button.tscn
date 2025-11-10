@@ -1,0 +1,167 @@
+[gd_scene load_steps=15 format=3 uid="uid://dhd2mflcjtqws"]
+
+[ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="1_8axh1"]
+[ext_resource type="Script" uid="uid://cks80aqse2cme" path="res://scripts/menu_button.gd" id="1_hmnln"]
+[ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="1_v80eg"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="2_1piqi"]
+[ext_resource type="Shader" uid="uid://ccxe2c3sbpi2" path="res://shaders/modulate.gdshader" id="3_df32i"]
+[ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="3_pk6yh"]
+[ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="4_ovidj"]
+[ext_resource type="Script" uid="uid://cpk77ft0de0j7" path="res://scripts/save_button.gd" id="8_ar872"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="8_m0p6f"]
+[ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="9_ua0yd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0p6f"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua0yd"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ua0yd"]
+shader = ExtResource("3_df32i")
+shader_parameter/modulate = false
+shader_parameter/color = Color(0.07785835, 0.15131766, 0.23948607, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1piqi"]
+shader = ExtResource("3_df32i")
+shader_parameter/modulate = true
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[node name="save button" type="Button"]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 48.0
+offset_bottom = 48.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m0p6f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ua0yd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m0p6f")
+toggle_mode = true
+script = ExtResource("1_hmnln")
+
+[node name="icon" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_ua0yd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_8axh1")
+
+[node name="menu" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 232.0
+offset_bottom = 136.0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("1_v80eg")
+patch_margin_left = 5
+patch_margin_top = 40
+patch_margin_right = 84
+patch_margin_bottom = 3
+
+[node name="Label" type="RichTextLabel" parent="menu"]
+layout_mode = 1
+offset_left = 8.0
+offset_right = 128.0
+offset_bottom = 32.0
+theme_override_fonts/normal_font = ExtResource("2_1piqi")
+bbcode_enabled = true
+text = "[color=0d1c2e]Save"
+vertical_alignment = 1
+
+[node name="close button" type="Button" parent="menu"]
+material = SubResource("ShaderMaterial_1piqi")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 3.88
+offset_right = -8.0
+offset_bottom = 27.880013
+grow_horizontal = 0
+icon = ExtResource("4_ovidj")
+flat = true
+script = ExtResource("3_pk6yh")
+
+[node name="save button" type="Control" parent="menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_ar872")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="menu/save button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+text = "File Name:"
+
+[node name="LineEdit" type="LineEdit" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+text = "Logic"
+
+[node name="Button" type="Button" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+text = "Save"
+
+[node name="info label" type="Label" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+text = "some thing some thing usefull"
+
+[node name="select" parent="." instance=ExtResource("8_m0p6f")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="icon" parent="select" index="0"]
+texture = ExtResource("9_ua0yd")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]
+[connection signal="mouse_entered" from="menu/close button" to="menu/close button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="menu/close button" to="menu/close button" method="_on_mouse_exited"]
+[connection signal="pressed" from="menu/close button" to="." method="_on_close_button_pressed"]
+[connection signal="focus_entered" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_focus_entered"]
+[connection signal="focus_exited" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_focus_exited"]
+[connection signal="text_changed" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="menu/save button/VBoxContainer/Button" to="menu/save button" method="_on_button_pressed"]
+
+[editable path="select"]

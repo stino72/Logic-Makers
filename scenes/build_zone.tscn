@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=13 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://gkd6qs4m84ou" path="res://scripts/save_manager.gd" id="8_6a4lk"]
 [ext_resource type="Script" uid="uid://qf02ooeqd8ep" path="res://scripts/input_blocker.gd" id="9_0jgi4"]
 [ext_resource type="Script" uid="uid://c6lgi817bim8y" path="res://scripts/image_export_manager.gd" id="10_06qr5"]
+[ext_resource type="PackedScene" uid="uid://d2l4821trop8f" path="res://scenes/ui/ui.tscn" id="11_8gy7m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87pf5"]
 content_margin_left = 0.0
@@ -107,3 +108,5 @@ script = ExtResource("8_6a4lk")
 
 [node name="image export manager" type="Node" parent="."]
 script = ExtResource("10_06qr5")
+
+[node name="ui" parent="." instance=ExtResource("11_8gy7m")]

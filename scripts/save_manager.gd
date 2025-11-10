@@ -98,16 +98,15 @@ const UIDS = [
 @onready var build_zone: BuildZone = $".."
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("save"):
-		if build_zone.current_gate:
-			return
-		save()
-	elif Input.is_action_just_pressed("load"):
+	if Input.is_action_just_pressed("load"):
 		load_file("res://local save files/ballistics computer.json")
 
 #region Save
-func save() -> void:
-	var save_file: FileAccess = FileAccess.open("res://local save files/test_logic_save_file.json", FileAccess.WRITE)
+func save(file_path: String) -> void:
+	if build_zone.current_gate:
+		return
+	
+	var save_file: FileAccess = FileAccess.open(file_path, FileAccess.WRITE)
 	
 	var data: Dictionary[String, Variant] = {
 		"v" = 1,

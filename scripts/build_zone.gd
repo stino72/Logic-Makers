@@ -25,6 +25,8 @@ var show_preview: bool = false
 @onready var logic_gate_group: Node2D = $"logic gate group"
 @onready var connection_line_group: Node2D = $"connection line group"
 
+@onready var save_manager: SaveManager = $"save manager"
+
 func _ready() -> void:
 	highlight.hide()
 	connection_highlight.hide()
