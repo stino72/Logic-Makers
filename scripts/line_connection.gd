@@ -20,6 +20,8 @@ var connected_lines: Array[ConnectionLine]
 
 @onready var arrow_2: Sprite2D = $arrow2
 
+@onready var marker: SizeMarker = $marker
+
 func _ready() -> void:
 	dir = global_position.direction_to(start_point.global_position)
 	
@@ -32,14 +34,22 @@ func _ready() -> void:
 		hide()
 
 
+func set_marker() -> void:
+	marker.active = true if connected_lines.size() > 0 else false
+
+
 func update_lines() -> void:
 	for i: ConnectionLine in connected_lines:
 		i.upate_line()
+	
+	set_marker()
 
 
 func delete_lines() -> void:
 	for i: ConnectionLine in connected_lines:
 		i.delete()
+	
+	set_marker()
 
 
 func set_connection_icon() -> void:

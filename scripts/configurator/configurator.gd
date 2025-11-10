@@ -24,6 +24,11 @@ var pinned: bool = false
 @onready var close_button: Button = $"bar/Close button"
 @onready var pin_button: Button = $"bar/pin button"
 
+@onready var marker_tl: SizeMarker = $tl
+@onready var marker_tr: SizeMarker = $tr
+@onready var marker_bl: SizeMarker = $"buttom snap/bl"
+@onready var marker_br: SizeMarker = $"buttom snap/br"
+
 func _ready() -> void:
 	update_line()
 	
@@ -103,3 +108,13 @@ func _on_close_button_pressed() -> void:
 
 func _on_pin_button_toggled(toggled_on: bool) -> void:
 	pinned = toggled_on
+
+
+func _on_visibility_changed() -> void:
+	if not marker_tl:
+		await ready
+	
+	marker_tl.active = visible
+	marker_tr.active = visible
+	marker_bl.active = visible
+	marker_br.active = visible

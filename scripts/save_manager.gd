@@ -103,7 +103,7 @@ func _process(_delta: float) -> void:
 			return
 		save()
 	elif Input.is_action_just_pressed("load"):
-		load_file("res://local save files/Accumulator with reset.json")
+		load_file("res://local save files/test_logic_save_file.json")
 
 #region Save
 func save() -> void:

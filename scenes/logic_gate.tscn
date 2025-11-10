@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://1ujpgs4h8pjl"]
+[gd_scene load_steps=12 format=3 uid="uid://1ujpgs4h8pjl"]
 
 [ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="1_0cgve"]
 [ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
 [ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="4_3rgqt"]
 [ext_resource type="PackedScene" uid="uid://b656cnrggf56g" path="res://scenes/line connection.tscn" id="5_0cgve"]
+[ext_resource type="Script" uid="uid://brd3x04lc7e6" path="res://scripts/marker.gd" id="5_7xii0"]
 [ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="5_p316v"]
 [ext_resource type="PackedScene" uid="uid://b04gyclb7ohpl" path="res://scenes/ui/configurator/configurator.tscn" id="6_3rgqt"]
 [ext_resource type="Script" uid="uid://8r70w1v5ndn2" path="res://scripts/note.gd" id="6_p316v"]
@@ -98,6 +99,7 @@ texture = ExtResource("4_3rgqt")
 
 [node name="bl" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(-128, 64)
+script = ExtResource("5_7xii0")
 
 [node name="debug icon" type="Sprite2D" parent="size markers group/bl"]
 visible = false
@@ -107,6 +109,7 @@ texture = ExtResource("5_p316v")
 
 [node name="br" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(128, 64)
+script = ExtResource("5_7xii0")
 
 [node name="debug icon" type="Sprite2D" parent="size markers group/br"]
 visible = false
@@ -116,6 +119,7 @@ texture = ExtResource("5_p316v")
 
 [node name="tl" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(-128, -64)
+script = ExtResource("5_7xii0")
 
 [node name="debug icon" type="Sprite2D" parent="size markers group/tl"]
 visible = false
@@ -125,6 +129,7 @@ texture = ExtResource("5_p316v")
 
 [node name="tr" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(128, -64)
+script = ExtResource("5_7xii0")
 
 [node name="debug icon" type="Sprite2D" parent="size markers group/tr"]
 visible = false

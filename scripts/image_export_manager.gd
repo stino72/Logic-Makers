@@ -1,6 +1,8 @@
 extends Node
 
-@export var scale: float = 2
+const DEBUG_ICON = preload("uid://boucn6xfouoo6")
+
+@export var scale: float = 1
 @export var padding: float = 25
 
 @onready var camera: Camera2D = $"../Camera2D"
@@ -18,10 +20,13 @@ func export_image() -> void:
 	
 	var rect: Rect2
 	for i: Node in get_tree().get_nodes_in_group("size markers"):
-		if i is Marker2D:
-			if not i.owner.visible:
+		if i is SizeMarker:
+			if not i.active:
 				continue
 			rect = rect.expand(i.global_position)
+			#var icon: Node2D = DEBUG_ICON.instantiate()
+			#icon.global_position = i.global_position
+			#get_parent().add_child(icon)
 	
 	rect.position -= Vector2(padding, padding)
 	rect.size += Vector2(padding, padding) * 2

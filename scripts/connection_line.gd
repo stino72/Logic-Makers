@@ -15,6 +15,9 @@ func create_line(start: LineConnection, end: LineConnection) -> void:
 	start.connected_lines.append(self)
 	end.connected_lines.append(self)
 	
+	start.set_marker()
+	end.set_marker()
+	
 	upate_line()
 
 
@@ -56,4 +59,7 @@ func update_color() -> void:
 func delete() -> void:
 	start_point.connected_lines.remove_at(start_point.connected_lines.find(self)) 
 	end_point.connected_lines.remove_at(end_point.connected_lines.find(self))
+	
+	start_point.set_marker()
+	end_point.set_marker()
 	queue_free()

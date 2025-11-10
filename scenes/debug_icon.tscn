@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://boucn6xfouoo6"]
+
+[ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="1_du1ge"]
+
+[node name="debug icon" type="Sprite2D"]
+z_index = 4096
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_du1ge")

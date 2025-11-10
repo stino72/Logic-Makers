@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene load_steps=13 format=3 uid="uid://b04gyclb7ohpl"]
 
 [ext_resource type="Texture2D" uid="uid://cdtrwmd2trjok" path="res://textures/configurator background.png" id="1_eeplf"]
 [ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="4_iyhka"]
 [ext_resource type="Texture2D" uid="uid://biu1yh2ap27ve" path="res://textures/theme/pin.png" id="5_eeplf"]
 [ext_resource type="Texture2D" uid="uid://b06mvjh5qlefo" path="res://textures/line.png" id="6_m4pwe"]
+[ext_resource type="Script" uid="uid://brd3x04lc7e6" path="res://scripts/marker.gd" id="8_bks6k"]
 [ext_resource type="Texture2D" uid="uid://cq16wcs6pp14a" path="res://textures/theme/positive.png" id="8_c4bmi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeplf"]
@@ -156,6 +157,7 @@ texture = ExtResource("6_m4pwe")
 
 [node name="tl" type="Marker2D" parent="." groups=["size markers"]]
 position = Vector2(0, -24)
+script = ExtResource("8_bks6k")
 
 [node name="debug icon" type="Sprite2D" parent="tl"]
 visible = false
@@ -165,6 +167,7 @@ texture = ExtResource("8_c4bmi")
 
 [node name="tr" type="Marker2D" parent="." groups=["size markers"]]
 position = Vector2(192, -24)
+script = ExtResource("8_bks6k")
 
 [node name="debug icon" type="Sprite2D" parent="tr"]
 visible = false
@@ -187,6 +190,7 @@ grow_vertical = 0
 
 [node name="bl" type="Marker2D" parent="buttom snap" groups=["size markers"]]
 position = Vector2(-76, 40)
+script = ExtResource("8_bks6k")
 
 [node name="debug icon" type="Sprite2D" parent="buttom snap/bl"]
 visible = false
@@ -196,6 +200,7 @@ texture = ExtResource("8_c4bmi")
 
 [node name="br" type="Marker2D" parent="buttom snap" groups=["size markers"]]
 position = Vector2(116, 40)
+script = ExtResource("8_bks6k")
 
 [node name="debug icon" type="Sprite2D" parent="buttom snap/br"]
 visible = false
@@ -203,6 +208,7 @@ z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("8_c4bmi")
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="mouse_entered" from="bar" to="." method="_on_bar_mouse_entered"]
 [connection signal="mouse_exited" from="bar" to="." method="_on_bar_mouse_exited"]
 [connection signal="mouse_entered" from="bar/Close button" to="bar/Close button" method="_on_mouse_entered"]
