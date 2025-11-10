@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://d2l4821trop8f"]
+[gd_scene load_steps=3 format=3 uid="uid://d2l4821trop8f"]
 
 [ext_resource type="PackedScene" uid="uid://dhd2mflcjtqws" path="res://scenes/ui/save button.tscn" id="1_u7n8c"]
+[ext_resource type="PackedScene" uid="uid://bxgd4ytkdisc7" path="res://scenes/ui/load button.tscn" id="2_f5cxw"]
 
 [node name="ui" type="CanvasLayer"]
 
@@ -28,4 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="save button" parent="Control/Panel/HBoxContainer" instance=ExtResource("1_u7n8c")]
+layout_mode = 2
+
+[node name="load button" parent="Control/Panel/HBoxContainer" instance=ExtResource("2_f5cxw")]
 layout_mode = 2

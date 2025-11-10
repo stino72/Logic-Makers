@@ -103,10 +103,6 @@ const UIDS = [
 
 @onready var build_zone: BuildZone = $".."
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("load"):
-		load_file("res://local save files/ballistics computer.json")
-
 #region Save
 func save(file_path: String) -> SAVE_ERROR:
 	if build_zone.current_gate:
@@ -224,23 +220,33 @@ func save_connection_line(line: ConnectionLine) -> Dictionary[String, Variant]:
 
 
 #region Load
-func load_file(path: String) -> void:
-	if Global.is_preview:
-		return
-	
+func load_from_disk(path: String) -> void:
 	if not FileAccess.file_exists(path):
 		print("file: ", path, " doesn't exist")
+		return
+	
+	var save_file = FileAccess.open(path, FileAccess.READ)
+	var file: String = save_file.get_as_text()
+	
+	load_file(file)
+
+
+func load_file(save_file: String) -> void:
+	if Global.is_preview:
 		return
 	
 	build_zone.clear()
 	
 	await get_tree().physics_frame
+	await get_tree().physics_frame
 	
-	var save_file = FileAccess.open(path, FileAccess.READ)
-	var file: String = save_file.get_as_text()
+	if build_zone.logic_gate_group.get_child_count() != 0:
+		printerr("Build zone is not cleared, there are gates left")
+	if build_zone.connection_line_group.get_child_count() != 0:
+		printerr("Build zone is not cleared, there are connections left")
+	
 	var json: JSON = JSON.new()
-	
-	var parse_result = json.parse(file)
+	var parse_result = json.parse(save_file)
 	if not parse_result == OK:
 		printerr("JSON Parse Error: ", json.get_error_message())
 		return

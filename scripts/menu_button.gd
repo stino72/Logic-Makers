@@ -23,6 +23,5 @@ func _on_toggled(toggled_on: bool) -> void:
 func _on_mouse_entered() -> void:
 	panel.show()
 
-
 func _on_mouse_exited() -> void:
 	panel.hide()
