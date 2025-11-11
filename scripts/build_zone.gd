@@ -91,7 +91,7 @@ func gate_edit() -> void:
 			block_edit_menu.toggle_menu(over_lapping_gate)
 			return
 		
-		if Input.is_action_just_pressed("move"):
+		if Input.is_action_just_pressed("move") and not Global.is_editing_text:
 			over_lapping_gate.pick_up()
 			highlight.hide()
 			current_gate = over_lapping_gate
