@@ -1,3 +1,4 @@
+class_name ImageExportManager
 extends Node
 
 const DEBUG_ICON = preload("uid://boucn6xfouoo6")
@@ -7,12 +8,8 @@ const DEBUG_ICON = preload("uid://boucn6xfouoo6")
 
 @onready var camera: Camera2D = $"../Camera2D"
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("export image"):
-		export_image()
 
-
-func export_image() -> void:
+func export_image(path: String) -> void:
 	var is_preview: bool = Global.is_preview
 	Global.set_preview(true)
 	
@@ -43,7 +40,7 @@ func export_image() -> void:
 	camera.zoom = Vector2.ONE
 	
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://local save files/Screenshot.png")
+	root.get_texture().get_image().save_png(path)
 	
 	Global.set_preview(is_preview)
 	

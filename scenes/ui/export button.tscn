@@ -1,0 +1,480 @@
+[gd_scene load_steps=30 format=3 uid="uid://bbkouikdnpfwv"]
+
+[ext_resource type="Script" uid="uid://js6vr17l3a5b" path="res://scripts/export_button.gd" id="1_cy14s"]
+[ext_resource type="Shader" uid="uid://ccxe2c3sbpi2" path="res://shaders/modulate.gdshader" id="2_1b53u"]
+[ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="3_3sgyg"]
+[ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="4_n2nl6"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="5_143ns"]
+[ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="6_30ouc"]
+[ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="7_uk2b1"]
+[ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="8_3sgyg"]
+[ext_resource type="Shader" uid="uid://x2ex4h2rn1g" path="res://shaders/I am lazy.gdshader" id="8_k27ab"]
+[ext_resource type="Script" uid="uid://csqalmv37rgxu" path="res://scripts/configurator/slider.gd" id="9_n2nl6"]
+[ext_resource type="Texture2D" uid="uid://dxpbu5xa5jke6" path="res://textures/line long.png" id="9_w2yjl"]
+[ext_resource type="Texture2D" uid="uid://do0lujjui7lfe" path="res://textures/theme/select.png" id="10_pmp5h"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="11_8d8um"]
+[ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="12_yxmwt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0p6f"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua0yd"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ua0yd"]
+shader = ExtResource("2_1b53u")
+shader_parameter/modulate = false
+shader_parameter/color = Color(0.07785835, 0.15131766, 0.23948607, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1piqi"]
+shader = ExtResource("2_1b53u")
+shader_parameter/modulate = true
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3sgyg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.043500006, 0.08609998, 0.15, 0.60784316)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2nl6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uk2b1"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_detail = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_k27ab"]
+color = Color(0.2901961, 0.36078432, 0.47058824, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_143ns"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar872"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.044014327, 0.085012786, 0.14992833, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gakur"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ueexa"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouwjl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.030654699, 0.07466998, 0.13161263, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ouwjl"]
+shader = ExtResource("8_k27ab")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eiem"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.011200001, 0.03276001, 0.07, 0.5921569)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
+
+[node name="export button" type="Button"]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 48.0
+offset_bottom = 48.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m0p6f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ua0yd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_m0p6f")
+toggle_mode = true
+script = ExtResource("1_cy14s")
+
+[node name="icon" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_ua0yd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_3sgyg")
+
+[node name="menu" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 232.0
+offset_bottom = 304.0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("4_n2nl6")
+patch_margin_left = 5
+patch_margin_top = 40
+patch_margin_right = 84
+patch_margin_bottom = 3
+
+[node name="Label" type="RichTextLabel" parent="menu"]
+layout_mode = 1
+offset_left = 8.0
+offset_right = 128.0
+offset_bottom = 32.0
+theme_override_fonts/normal_font = ExtResource("5_143ns")
+bbcode_enabled = true
+text = "[color=0d1c2e]Export Image
+"
+vertical_alignment = 1
+
+[node name="close button" type="Button" parent="menu"]
+material = SubResource("ShaderMaterial_1piqi")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 3.88
+offset_right = -8.0
+offset_bottom = 27.880013
+grow_horizontal = 0
+icon = ExtResource("6_30ouc")
+flat = true
+script = ExtResource("7_uk2b1")
+
+[node name="save button" type="Control" parent="menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 40.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="menu/save button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_143ns")
+text = "File Name:"
+
+[node name="name edit" type="LineEdit" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+text = "Logic diagram.png"
+
+[node name="scale slider" type="Control" parent="menu/save button/VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
+custom_minimum_size = Vector2(176, 46)
+layout_mode = 2
+script = ExtResource("8_3sgyg")
+name_label = NodePath("background/Panel/name Label")
+line_edit = NodePath("background/LineEdit")
+slider = NodePath("background/Slider")
+min_value = 1.0
+max_value = 2.0
+default_value = 2.0
+high_precision_slider = true
+variable_name = "Image Scale"
+is_delay = true
+
+[node name="background" type="Panel" parent="menu/save button/VBoxContainer/scale slider"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3sgyg")
+
+[node name="Panel" type="Panel" parent="menu/save button/VBoxContainer/scale slider/background"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 108.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n2nl6")
+
+[node name="name Label" type="Label" parent="menu/save button/VBoxContainer/scale slider/background/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_143ns")
+text = "Image Scale"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="menu/save button/VBoxContainer/scale slider/background"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_143ns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uk2b1")
+text = "10000"
+alignment = 1
+max_length = 7
+context_menu_enabled = false
+emoji_menu_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_show_on_focus = false
+
+[node name="Slider" type="HSlider" parent="menu/save button/VBoxContainer/scale slider/background"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = -4.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/slider = SubResource("StyleBoxLine_k27ab")
+step = 0.1
+value = 30.0
+scrollable = false
+script = ExtResource("9_n2nl6")
+
+[node name="select" parent="menu/save button/VBoxContainer/scale slider/background/Slider" instance=ExtResource("11_8d8um")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="location label" type="Label" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_143ns")
+text = "File Location:"
+
+[node name="location edit" type="LineEdit" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_uneditable_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_styles/read_only = SubResource("StyleBoxFlat_143ns")
+text = "aaa"
+
+[node name="location button" type="Button" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_disabled_color = Color(0.99, 0.75801, 0.2574, 0.15686275)
+theme_override_fonts/font = ExtResource("5_143ns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar872")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gakur")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ueexa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ouwjl")
+text = "Select File Location
+"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="menu/save button/VBoxContainer/location button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.8
+offset_top = 4.8
+offset_right = 132.79999
+offset_bottom = 10.132999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("10_pmp5h")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="TextureRect" type="TextureRect" parent="menu/save button/VBoxContainer"]
+material = SubResource("ShaderMaterial_ouwjl")
+layout_mode = 2
+texture = ExtResource("9_w2yjl")
+
+[node name="save button" type="Button" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_disabled_color = Color(0.99, 0.75801, 0.2574, 0.15686275)
+theme_override_fonts/font = ExtResource("5_143ns")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar872")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gakur")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ueexa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ouwjl")
+text = "Save"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="menu/save button/VBoxContainer/save button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.8
+offset_top = 4.8
+offset_right = 132.79999
+offset_bottom = 10.132999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("10_pmp5h")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="info label" type="Label" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+text = "some thing some thing usefull"
+
+[node name="select" parent="." instance=ExtResource("11_8d8um")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="icon" parent="select" index="0"]
+texture = ExtResource("12_yxmwt")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8eiem")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = "Export Image"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="toggled" from="." to="." method="_on_toggled"]
+[connection signal="mouse_entered" from="menu/close button" to="menu/close button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="menu/close button" to="menu/close button" method="_on_mouse_exited"]
+[connection signal="focus_exited" from="menu/save button/VBoxContainer/scale slider/background/LineEdit" to="menu/save button/VBoxContainer/scale slider" method="_on_line_edit_focus_exited"]
+[connection signal="text_changed" from="menu/save button/VBoxContainer/scale slider/background/LineEdit" to="menu/save button/VBoxContainer/scale slider" method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="menu/save button/VBoxContainer/scale slider/background/LineEdit" to="menu/save button/VBoxContainer/scale slider" method="_on_line_edit_text_submitted"]
+[connection signal="drag_ended" from="menu/save button/VBoxContainer/scale slider/background/Slider" to="menu/save button/VBoxContainer/scale slider/background/Slider" method="_on_drag_ended"]
+[connection signal="drag_started" from="menu/save button/VBoxContainer/scale slider/background/Slider" to="menu/save button/VBoxContainer/scale slider/background/Slider" method="_on_drag_started"]
+[connection signal="value_changed" from="menu/save button/VBoxContainer/scale slider/background/Slider" to="menu/save button/VBoxContainer/scale slider" method="_on_slider_value_changed"]
+[connection signal="text_changed" from="menu/save button/VBoxContainer/location edit" to="." method="_on_location_edit_text_changed"]
+[connection signal="pressed" from="menu/save button/VBoxContainer/location button" to="." method="_on_location_button_pressed"]
+[connection signal="pressed" from="menu/save button/VBoxContainer/save button" to="." method="_on_save_button_pressed"]
+
+[editable path="select"]

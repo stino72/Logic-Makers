@@ -26,6 +26,7 @@ var show_preview: bool = false
 @onready var connection_line_group: Node2D = $"connection line group"
 
 @onready var save_manager: SaveManager = $"save manager"
+@onready var image_export_manager: ImageExportManager = $"image export manager"
 
 func _ready() -> void:
 	highlight.hide()
