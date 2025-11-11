@@ -35,15 +35,21 @@ func _on_progress(current_bytes: int, total_bytes: int) -> void:
 	prints(percentage, total_bytes)
 
 
-func _on_file_loaded_web(_file_name: String, _type: String, base64_data: String) -> void:
+func _on_file_loaded_web(file_name: String, _type: String, base64_data: String) -> void:
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	buildzone.save_manager.load_file(Marshalls.base64_to_utf8(base64_data))
+	Global.loaded_file_name = file_name
 
 
 func loaded_file_app(status: bool, selected_paths: PackedStringArray, _selected_filter_index: int) -> void:
 	if status:
+		var path: String = selected_paths[0]
+		
 		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		buildzone.save_manager.load_from_disk(selected_paths[0])
+		buildzone.save_manager.load_from_disk(path)
+		
+		Global.loaded_file_name = path.get_file()
+		Global.loaded_file_path = path.get_base_dir()
 
 
 func _on_close_button_pressed() -> void:

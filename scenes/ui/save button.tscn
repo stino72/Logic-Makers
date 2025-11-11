@@ -1,13 +1,12 @@
-[gd_scene load_steps=24 format=3 uid="uid://dhd2mflcjtqws"]
+[gd_scene load_steps=23 format=3 uid="uid://dhd2mflcjtqws"]
 
 [ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="1_8axh1"]
-[ext_resource type="Script" uid="uid://cks80aqse2cme" path="res://scripts/menu_button.gd" id="1_hmnln"]
+[ext_resource type="Script" uid="uid://cks80aqse2cme" path="res://scripts/save_button.gd" id="1_hmnln"]
 [ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="1_v80eg"]
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="2_1piqi"]
 [ext_resource type="Shader" uid="uid://ccxe2c3sbpi2" path="res://shaders/modulate.gdshader" id="3_df32i"]
 [ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="3_pk6yh"]
 [ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="4_ovidj"]
-[ext_resource type="Script" uid="uid://cpk77ft0de0j7" path="res://scripts/save_button.gd" id="8_ar872"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="8_m0p6f"]
 [ext_resource type="Texture2D" uid="uid://dxpbu5xa5jke6" path="res://textures/line long.png" id="9_gakur"]
 [ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="9_ua0yd"]
@@ -176,7 +175,6 @@ offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("8_ar872")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="menu/save button"]
 layout_mode = 1
@@ -202,7 +200,7 @@ material = SubResource("ShaderMaterial_ouwjl")
 layout_mode = 2
 texture = ExtResource("9_gakur")
 
-[node name="Button" type="Button" parent="menu/save button/VBoxContainer"]
+[node name="save button" type="Button" parent="menu/save button/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
@@ -218,7 +216,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_ueexa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ouwjl")
 text = "Save"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="menu/save button/VBoxContainer/Button"]
+[node name="NinePatchRect" type="NinePatchRect" parent="menu/save button/VBoxContainer/save button"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -288,14 +286,15 @@ vertical_alignment = 1
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
 [connection signal="toggled" from="." to="." method="_on_toggled"]
 [connection signal="mouse_entered" from="menu/close button" to="menu/close button" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="menu/close button" to="menu/close button" method="_on_mouse_exited"]
 [connection signal="pressed" from="menu/close button" to="." method="_on_close_button_pressed"]
-[connection signal="focus_entered" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_focus_entered"]
-[connection signal="focus_exited" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_focus_exited"]
-[connection signal="text_changed" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_text_changed"]
-[connection signal="text_submitted" from="menu/save button/VBoxContainer/LineEdit" to="menu/save button" method="_on_line_edit_text_submitted"]
-[connection signal="pressed" from="menu/save button/VBoxContainer/Button" to="menu/save button" method="_on_button_pressed"]
+[connection signal="focus_entered" from="menu/save button/VBoxContainer/LineEdit" to="." method="_on_line_edit_focus_entered"]
+[connection signal="focus_exited" from="menu/save button/VBoxContainer/LineEdit" to="." method="_on_line_edit_focus_exited"]
+[connection signal="text_changed" from="menu/save button/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="menu/save button/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="menu/save button/VBoxContainer/save button" to="." method="_on_save_button_pressed"]
 
 [editable path="select"]

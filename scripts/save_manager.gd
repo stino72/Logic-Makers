@@ -5,6 +5,7 @@ enum SAVE_ERROR {
 	save_completed,
 	placing_gate,
 	save_failed,
+	nothing_to_save,
 }
 
 const LOGIC_GATE = preload("uid://1ujpgs4h8pjl")
@@ -104,12 +105,38 @@ const UIDS = [
 @onready var build_zone: BuildZone = $".."
 
 #region Save
-func save(file_path: String) -> SAVE_ERROR:
+func save_to_disk(file_path: String) -> SAVE_ERROR:
 	if build_zone.current_gate:
 		return SAVE_ERROR.placing_gate
+	if not has_objects_to_save():
+		print("nothing to save")
+		return SAVE_ERROR.nothing_to_save
 	
 	var save_file: FileAccess = FileAccess.open(file_path, FileAccess.WRITE)
 	
+	if save_file.store_line(generate_save_file()) == true:
+		print("Save completed")
+		return SAVE_ERROR.save_completed
+	else:
+		print("Save Error")
+		return SAVE_ERROR.save_failed
+
+
+func save_to_web(file_name: String) -> SAVE_ERROR:
+	if not has_objects_to_save():
+		print("nothing to save")
+		return SAVE_ERROR.nothing_to_save
+	
+	var data: PackedByteArray = generate_save_file().to_utf8_buffer()
+	JavaScriptBridge.download_buffer(data, file_name, "application/json")
+	return SAVE_ERROR.save_completed
+
+
+func has_objects_to_save() -> bool:
+	return true if build_zone.logic_gate_group.get_child_count() > 0 else false
+
+
+func generate_save_file() -> String:
 	var data: Dictionary[String, Variant] = {
 		"v" = 1,
 		"l" = [],
@@ -128,12 +155,7 @@ func save(file_path: String) -> SAVE_ERROR:
 			print("saving connection lines (", line_nodes.find(i) + 1, "/",line_nodes.size(), ")")
 			data["c"].append(save_connection_line(i))
 	
-	if save_file.store_line(JSON.stringify(data, "", false)) == true:
-		print("Save completed")
-		return SAVE_ERROR.save_completed
-	else:
-		print("Save Error")
-		return SAVE_ERROR.save_failed
+	return JSON.stringify(data, "", false)
 
 
 func save_logic_gate(gate: LogicGate) -> Dictionary[String, Variant]:
