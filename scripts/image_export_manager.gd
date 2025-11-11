@@ -3,15 +3,17 @@ extends Node
 
 const DEBUG_ICON = preload("uid://boucn6xfouoo6")
 
-@export var scale: float = 2
 @export var padding: float = 25
 
 @onready var camera: Camera2D = $"../Camera2D"
+@onready var ui: CanvasLayer = $"../ui"
 
 
-func export_image(path: String) -> void:
+func export_image(path: String, scale: float) -> void:
 	var is_preview: bool = Global.is_preview
 	Global.set_preview(true)
+	
+	ui.hide()
 	
 	await get_tree().process_frame
 	
@@ -43,6 +45,8 @@ func export_image(path: String) -> void:
 	root.get_texture().get_image().save_png(path)
 	
 	Global.set_preview(is_preview)
+	
+	ui.show()
 	
 	root.size = screen_size
 	root.content_scale_factor = 1
