@@ -72,7 +72,8 @@ func _ready() -> void:
 			#print("	" + "%c" % 34 + i.name + " " + i.get_item_text(j) + "%c" % 34 + ": null,")
 		
 	#for i: String in BLOCKS:
-		#print("	" + "%c" % 34 + ResourceUID.path_to_uid(BLOCKS[i].resource_path) + "%c" % 34 + ",")
+		#var node_path: String = BLOCKS[i].resource_path
+		#print("	" + "%c" % 34 + node_path.replace("res://resources/logic block data/", "") + "%c" % 34 + ",")
 
 
 func toggle_menu() -> void:
