@@ -4,7 +4,7 @@ extends RefCounted
 signal load_started(file_name: String)
 signal loaded(file_name: String, file_type: String, base64_data: String)
 signal progress(current_bytes: int, total_bytes: int)
-signal error()
+signal error(error_message: String)
 signal upload_cancelled()
 
 var _file_uploading: JavaScriptObject
@@ -46,7 +46,7 @@ func _is_not_web() -> bool:
 	return OS.get_name() != "Web"
 
 func _notify_error() -> void:
-	push_error("File Access Web worked only for HTML5 platform export!")
+	printerr("File Access Web worked only for HTML5 platform export!")
 
 func _on_file_load_start(args: Array) -> void:
 	var file_name: String = args[0]
@@ -65,7 +65,7 @@ func _on_file_progress(args: Array) -> void:
 	progress.emit(current_bytes, total_bytes)
 
 func _on_file_error(args: Array) -> void:
-	error.emit()
+	error.emit(args[0])
 
 func _on_file_cancelled(args: Array) -> void:
 	upload_cancelled.emit()
@@ -80,7 +80,9 @@ function godotFileAccessWebStart() {
 
 	var input = document.createElement("input");
 	input.setAttribute("type", "file");
-
+	
+	const MAX_SIZE = 128 * 1024;
+	
 	var interface = {
 		setLoadedCallback: (loaded) => loadedCallback = loaded,
 		setProgressCallback: (progress) => progressCallback = progress,
@@ -94,6 +96,11 @@ function godotFileAccessWebStart() {
 	
 	input.onchange = (event) => {
 		var file = event.target.files[0];
+		
+		if (file.size > MAX_SIZE) {
+			if (errorCallback) errorCallback("file_too_large");
+			return;
+		}
 		
 		var reader = new FileReader();
 		reader.readAsDataURL(file);

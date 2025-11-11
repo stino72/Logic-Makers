@@ -26,13 +26,13 @@ func _on_file_load_started(file_name: String) -> void:
 	print(file_name)
 
 
-func _on_error() -> void:
-	push_error("Error!")
+func _on_error(error_message: String) -> void:
+	printerr(error_message)
 
 
 func _on_progress(current_bytes: int, total_bytes: int) -> void:
 	var percentage: float = float(current_bytes) / float(total_bytes) * 100
-	print(percentage)
+	prints(percentage, total_bytes)
 
 
 func _on_file_loaded_web(_file_name: String, _type: String, base64_data: String) -> void:
