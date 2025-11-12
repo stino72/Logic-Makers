@@ -1,8 +1,4 @@
-extends Button
-
-@onready var button_icon: TextureRect = $icon
-
-@onready var panel: Panel = $Panel
+extends QuickBarButton
 
 var file_access_web: FileAccessWeb = FileAccessWeb.new()
 
@@ -50,13 +46,3 @@ func loaded_file_app(status: bool, selected_paths: PackedStringArray, _selected_
 		
 		Global.loaded_file_name = path.get_file()
 		Global.loaded_file_path = path.get_base_dir()
-
-
-func _on_close_button_pressed() -> void:
-	button_pressed = false
-
-func _on_mouse_entered() -> void:
-	panel.show()
-
-func _on_mouse_exited() -> void:
-	panel.hide()

@@ -1,4 +1,4 @@
-extends Button
+extends QuickBarButton
 
 const EMPTY_FILE_NAME_MESSAGE = "File path can not be empty"
 const INVALID_CHAR_MESSAGE = "File path has invalid characters"
@@ -7,9 +7,6 @@ const VALID_FILE_NAME = "File path is valid"
 
 var selected_path: String = ""
 
-@onready var panel: Panel = $Panel
-@onready var menu: NinePatchRect = $menu
-@onready var button_icon: TextureRect = $icon
 @onready var location_edit: LineEdit = $"menu/app layout/VBoxContainer/location edit"
 
 #@onready var name_edit: LineEdit = $"menu/save button/VBoxContainer/name edit"
@@ -24,23 +21,8 @@ func _ready() -> void:
 	is_file_name_valid(selected_path.get_file())
 
 
-func _on_close_button_pressed() -> void:
-	button_pressed = false
-
-
-func _on_toggled(toggled_on: bool) -> void:
-	menu.visible = toggled_on
-	var mat: ShaderMaterial = button_icon.material
-	mat.set_shader_parameter("modulate", toggled_on)
+func _on_toggled(_toggled_on: bool) -> void:
 	is_file_name_valid(selected_path.get_file())
-
-
-func _on_mouse_entered() -> void:
-	panel.show()
-
-
-func _on_mouse_exited() -> void:
-	panel.hide()
 
 
 func _on_location_button_pressed() -> void:
