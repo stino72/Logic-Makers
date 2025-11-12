@@ -1,11 +1,12 @@
 extends QuickBarButton
 
-const EMPTY_FILE_NAME_MESSAGE = "File path can not be empty"
-const INVALID_CHAR_MESSAGE = "File path has invalid characters"
+const EMPTY_FILE_NAME_MESSAGE = "File name can not be empty"
+const INVALID_CHAR_MESSAGE = "File name has invalid characters"
 const NOTHING_TO_SAVE_MESSAGE = "Nothing to Export"
-const VALID_FILE_NAME = "File path is valid"
+const VALID_FILE_NAME = "File name is valid"
 
 var selected_path: String = ""
+var selected_name: String = ""
 
 @onready var location_edit: LineEdit = $"menu/app layout/VBoxContainer/location edit"
 
@@ -14,15 +15,38 @@ var selected_path: String = ""
 @onready var info_label: Label = $"menu/app layout/VBoxContainer/info label"
 @onready var export_button: Button = $"menu/app layout/VBoxContainer/export button"
 
+@onready var location_label: Label = $"menu/app layout/VBoxContainer/location label"
+@onready var location_button: Button = $"menu/app layout/VBoxContainer/location button"
 
 func _ready() -> void:
-	#selected_path = OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
-	location_edit.text = "Select Path"
-	is_file_name_valid(selected_path.get_file())
+	if OS.get_name() == "Web":
+		location_label.text = "File Name:"
+		location_edit.text = "Logic Diagram.png"
+		location_edit.editable = true
+		selected_name = location_edit.text
+		location_button.hide()
+		menu.size.y = 216
+	else:
+		location_edit.text = "Select Path"
+
+
+func _process(_delta: float) -> void:
+	location_edit.caret_column = Global.clamp_caret(location_edit.caret_column, location_edit.text)
 
 
 func _on_toggled(_toggled_on: bool) -> void:
-	is_file_name_valid(selected_path.get_file())
+	is_file_name_valid(selected_name)
+
+
+func _on_save_button_pressed() -> void:
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	if not is_file_name_valid(selected_name):
+		return
+	
+	if OS.get_name() == "Web":
+		buildzone.image_export_manager.export_image_web(selected_name, slider.value)
+	else:
+		buildzone.image_export_manager.export_image_app(selected_path + "/" + selected_name, slider.value)
 
 
 func _on_location_button_pressed() -> void:
@@ -31,9 +55,9 @@ func _on_location_button_pressed() -> void:
 	
 	var path: String
 	if not selected_path:
-		path = "res://local save files/Logic diagram.png"
+		path = "res://local save files/Logic diagram.png" # OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
 	else:
-		path = selected_path
+		path = selected_path + "/" + selected_name
 	
 	DisplayServer.file_dialog_show("Export Image", path.get_base_dir(), path.get_file(), 
 	false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE, ["*.png"], set_file_location)
@@ -41,20 +65,11 @@ func _on_location_button_pressed() -> void:
 
 func set_file_location(status: bool, selected_paths: PackedStringArray, _selected_filter_index: int) -> void:
 	if status:
-		selected_path = selected_paths[0]
-		location_edit.text = selected_path
-		is_file_name_valid(selected_path.get_file())
-
-
-func _on_save_button_pressed() -> void:
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	if not is_file_name_valid(selected_path.get_file()):
-		return
-	
-	if OS.get_name() == "Web":
-		return
-	else:
-		buildzone.image_export_manager.export_image(selected_path, slider.value)
+		print(selected_paths[0])
+		selected_path = selected_paths[0].get_base_dir()
+		selected_name = selected_paths[0].get_file()
+		location_edit.text = selected_path + "/" + selected_name
+		is_file_name_valid(selected_name)
 
 
 func is_file_name_valid(file_name: String) -> bool:
@@ -79,8 +94,28 @@ func is_file_name_valid(file_name: String) -> bool:
 	return true
 
 
-func _on_location_edit_text_changed(_new_text: String) -> void:
-	if selected_path:
-		location_edit.text = selected_path
+func _on_location_edit_text_changed(new_text: String) -> void:
+	if OS.get_name() == "Web":
+		var caret_pos: int = location_edit.caret_column
+		new_text = Global.add_extension(new_text, "png")
+		location_edit.text = new_text
+		location_edit.caret_column = Global.clamp_caret(caret_pos, new_text)
+		selected_name = new_text
+		is_file_name_valid(new_text)
 	else:
-		location_edit.text = "Select Path"
+		if selected_path:
+			location_edit.text = selected_path + "/" + selected_name
+		else:
+			location_edit.text = "Select Path"
+
+
+func _on_location_edit_focus_entered() -> void:
+	Global.is_editing_text = true
+
+
+func _on_location_edit_focus_exited() -> void:
+	Global.is_editing_text = false
+
+
+func _on_location_edit_text_submitted(_new_text: String) -> void:
+	Global.is_editing_text = false

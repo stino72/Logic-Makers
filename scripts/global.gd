@@ -17,3 +17,25 @@ func _process(_delta: float) -> void:
 func set_preview(state: bool) -> void:
 	is_preview = state
 	preview_changed.emit(is_preview)
+
+
+func add_extension(file_name: String, extension: String) -> String:
+	var e: String = file_name.get_extension()
+	
+	if e == extension:
+		return file_name
+	elif e:
+		return file_name.replace(e, extension)
+	
+	if not file_name.ends_with("."):
+		file_name += "."
+	
+	file_name += extension
+	
+	return file_name
+
+
+func clamp_caret(caret_colum: int, file_name: String) -> int:
+	var l: int = file_name.get_extension().length() + 1
+	
+	return clampi(caret_colum, 0, file_name.length() - l)

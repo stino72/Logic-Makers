@@ -5,11 +5,26 @@ const DEBUG_ICON = preload("uid://boucn6xfouoo6")
 
 @export var padding: float = 25
 
+var image: Image
+
 @onready var camera: Camera2D = $"../Camera2D"
 @onready var ui: CanvasLayer = $"../ui"
 
 
-func export_image(path: String, scale: float) -> void:
+func export_image_web(file_name: String, scale: float) -> void:
+	await get_image(scale)
+	
+	var data: PackedByteArray = image.save_png_to_buffer()
+	JavaScriptBridge.download_buffer(data, file_name, "image/png")
+
+
+func export_image_app(path: String, scale: float) -> void:
+	await get_image(scale)
+	image.save_png(path)
+	image = null
+
+
+func get_image(scale: float) -> void:
 	var is_preview: bool = Global.is_preview
 	Global.set_preview(true)
 	
@@ -23,6 +38,7 @@ func export_image(path: String, scale: float) -> void:
 			if not i.active:
 				continue
 			rect = rect.expand(i.global_position)
+			
 			#var icon: Node2D = DEBUG_ICON.instantiate()
 			#icon.global_position = i.global_position
 			#get_parent().add_child(icon)
@@ -42,7 +58,7 @@ func export_image(path: String, scale: float) -> void:
 	camera.zoom = Vector2.ONE
 	
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png(path)
+	image = root.get_texture().get_image()
 	
 	Global.set_preview(is_preview)
 	

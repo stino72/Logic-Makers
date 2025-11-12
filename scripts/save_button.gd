@@ -13,6 +13,10 @@ func _ready() -> void:
 	toggle_mode = true if OS.get_name() == "Web" else false
 
 
+func _process(_delta: float) -> void:
+	line_edit.caret_column = Global.clamp_caret(line_edit.caret_column, line_edit.text)
+
+
 func _on_toggled(_toggled_on: bool) -> void:
 	if OS.get_name() != "Web":
 		return
@@ -34,6 +38,10 @@ func _on_save_button_pressed() -> void:
 
 
 func _on_line_edit_text_changed(new_text: String) -> void:
+	var caret_pos: int = line_edit.caret_column
+	new_text = Global.add_extension(new_text, "json")
+	line_edit.text = new_text
+	line_edit.caret_column = Global.clamp_caret(caret_pos, new_text)
 	is_file_name_valid(new_text)
 
 

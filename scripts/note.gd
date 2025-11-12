@@ -1,7 +1,10 @@
 extends TextEdit
 
 
-func _process(_delta: float) -> void:
+func _input(_event: InputEvent) -> void:
+	if not has_focus():
+		return
+	
 	if Input.is_action_just_pressed("select all"):
 		select_all()
 	if Input.is_action_just_pressed("copy"):
