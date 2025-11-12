@@ -29,11 +29,14 @@ offset_left = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="save button" parent="Control/Panel/HBoxContainer" instance=ExtResource("1_u7n8c")]
+[node name="save button" parent="Control/Panel/HBoxContainer" node_paths=PackedStringArray("other_buttons") instance=ExtResource("1_u7n8c")]
 layout_mode = 2
+other_buttons = [NodePath("../load button"), NodePath("../export button")]
 
-[node name="load button" parent="Control/Panel/HBoxContainer" instance=ExtResource("2_f5cxw")]
+[node name="load button" parent="Control/Panel/HBoxContainer" node_paths=PackedStringArray("other_buttons") instance=ExtResource("2_f5cxw")]
 layout_mode = 2
+other_buttons = [NodePath("../save button"), NodePath("../export button")]
 
-[node name="export button" parent="Control/Panel/HBoxContainer" instance=ExtResource("3_aac20")]
+[node name="export button" parent="Control/Panel/HBoxContainer" node_paths=PackedStringArray("other_buttons") instance=ExtResource("3_aac20")]
 layout_mode = 2
+other_buttons = [NodePath("../save button"), NodePath("../load button")]
