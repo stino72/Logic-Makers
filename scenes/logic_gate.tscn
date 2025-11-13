@@ -185,12 +185,12 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_3rgqt")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_3rgqt")
 placeholder_text = "Enter Text"
-context_menu_enabled = false
 emoji_menu_enabled = false
-shortcut_keys_enabled = false
 wrap_mode = 1
 scroll_fit_content_height = true
+caret_multiple = false
 script = ExtResource("6_p316v")
 
 [connection signal="mouse_exited" from="Area2D" to="note panel/note text" method="_on_area_2d_mouse_exited"]
