@@ -232,10 +232,26 @@ func load_file(save_file: String) -> void:
 		printerr("JSON Parse Error: ", json.get_error_message())
 		return
 	
-	for i: Dictionary in json.data["l"]:
+	if json.data is not Dictionary:
+		printerr("Json file invalid")
+		return
+	
+	var data: Dictionary = json.data as Dictionary
+	
+	if data.keys() != ["v", "l", "c"]:
+		printerr("Json file invalid")
+		return
+	
+	match int(data["v"]):
+		1:
+			load_data_version_1(data)
+
+
+func load_data_version_1(data: Dictionary) -> void:
+	for i: Dictionary in data["l"]:
 		load_logic_gate(i)
 	
-	for i: Dictionary in json.data["c"]:
+	for i: Dictionary in data["c"]:
 		load_connection_line(i)
 
 
