@@ -46,7 +46,8 @@ func update_lines() -> void:
 
 
 func delete_lines() -> void:
-	for i: ConnectionLine in connected_lines:
+	var lines: Array[ConnectionLine] = connected_lines.duplicate()
+	for i: ConnectionLine in lines:
 		i.delete()
 	
 	set_marker()
