@@ -35,6 +35,8 @@ func _on_save_button_pressed() -> void:
 		if error == SaveManager.SAVE_ERROR.save_completed:
 			button_pressed = false
 			Global.loaded_file_name = line_edit.text
+		
+		set_notification(error)
 
 
 func _on_line_edit_text_changed(new_text: String) -> void:
@@ -73,7 +75,8 @@ func _on_pressed() -> void:
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	if not buildzone.save_manager.has_objects_to_save():
-		print("nothing to save")
+		Global.notif.show_notifcation("Save", "[b]Save Failed: [/b] Nothing to save")
+		Global.notif.show_option_1("Ok")
 		return
 	
 	DisplayServer.file_dialog_show("Load file", 
@@ -92,6 +95,22 @@ func saved_file(status: bool, selected_paths: PackedStringArray, _selected_filte
 		if error == SaveManager.SAVE_ERROR.save_completed:
 			Global.loaded_file_name = path.get_file()
 			Global.loaded_file_path = path.get_base_dir()
+		
+		set_notification(error)
+
+
+func set_notification(error: SaveManager.SAVE_ERROR) -> void:
+	match error:
+		SaveManager.SAVE_ERROR.save_completed:
+			Global.notif.show_notifcation("Save", "Save completed")
+		SaveManager.SAVE_ERROR.placing_gate:
+			Global.notif.show_notifcation("Save", "[b]Save Failed:[/b] Can't save while placing a gate")
+		SaveManager.SAVE_ERROR.save_failed:
+			Global.notif.show_notifcation("Save", "[b]Save Failed:[/b] Store file error")
+		SaveManager.SAVE_ERROR.nothing_to_save:
+			Global.notif.show_notifcation("Save", "[b]Save Failed:[/b] Nothing to save")
+	
+	Global.notif.show_option_1("Ok")
 
 
 func _on_line_edit_text_submitted(_new_text: String) -> void:

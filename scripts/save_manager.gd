@@ -8,6 +8,16 @@ enum SAVE_ERROR {
 	nothing_to_save,
 }
 
+enum LOAD_ERROR {
+	load_completed,
+	file_doesnt_exist,
+	is_preview,
+	gates_left,
+	connections_left,
+	parse_error,
+	invalid_file,
+}
+
 const LOGIC_GATE = preload("uid://1ujpgs4h8pjl")
 const CONNECTION_LINE = preload("uid://dh1d5j1srfr60")
 
@@ -200,21 +210,20 @@ func save_connection_line(line: ConnectionLine) -> Dictionary[String, Variant]:
 
 
 #region Load
-func load_from_disk(path: String) -> void:
+func load_from_disk(path: String) -> LOAD_ERROR:
 	if not FileAccess.file_exists(path):
 		print("file: ", path, " doesn't exist")
-		return
+		return LOAD_ERROR.file_doesnt_exist
 	
 	var save_file = FileAccess.open(path, FileAccess.READ)
 	var file: String = save_file.get_as_text()
 	
-	load_file(file)
+	return await load_file(file)
 
 
-func load_file(save_file: String) -> void:
+func load_file(save_file: String) -> LOAD_ERROR:
 	if Global.is_preview:
-		print("e")
-		return
+		return LOAD_ERROR.is_preview
 	
 	build_zone.clear()
 	
@@ -223,28 +232,32 @@ func load_file(save_file: String) -> void:
 	
 	if build_zone.logic_gate_group.get_child_count() != 0:
 		printerr("Build zone is not cleared, there are gates left")
+		return LOAD_ERROR.gates_left
 	if build_zone.connection_line_group.get_child_count() != 0:
 		printerr("Build zone is not cleared, there are connections left")
+		return LOAD_ERROR.connections_left
 	
 	var json: JSON = JSON.new()
 	var parse_result = json.parse(save_file)
 	if not parse_result == OK:
 		printerr("JSON Parse Error: ", json.get_error_message())
-		return
+		return LOAD_ERROR.parse_error
 	
 	if json.data is not Dictionary:
 		printerr("Json file invalid")
-		return
+		return LOAD_ERROR.parse_error
 	
 	var data: Dictionary = json.data as Dictionary
 	
 	if data.keys() != ["v", "l", "c"]:
 		printerr("Json file invalid")
-		return
+		return LOAD_ERROR.invalid_file
 	
 	match int(data["v"]):
 		1:
 			load_data_version_1(data)
+	
+	return LOAD_ERROR.load_completed
 
 
 func load_data_version_1(data: Dictionary) -> void:
