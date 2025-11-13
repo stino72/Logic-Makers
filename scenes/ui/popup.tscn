@@ -1,0 +1,215 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqoroavi3mykb"]
+
+[ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="1_3ig0g"]
+[ext_resource type="Script" uid="uid://d1yvslmfgh1px" path="res://scripts/popup.gd" id="1_bkncm"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="2_xa8wr"]
+[ext_resource type="Texture2D" uid="uid://do0lujjui7lfe" path="res://textures/theme/select.png" id="3_t3245"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bkncm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_murnt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvtjo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jv0wi"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.030654699, 0.07466998, 0.13161263, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Notifcation" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_bkncm")
+
+[node name="Notifcation container" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="menu" type="NinePatchRect" parent="Notifcation container"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -116.0
+offset_right = 160.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("1_3ig0g")
+patch_margin_left = 5
+patch_margin_top = 40
+patch_margin_right = 84
+patch_margin_bottom = 3
+
+[node name="title" type="RichTextLabel" parent="Notifcation container/menu"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 248.0
+offset_bottom = 32.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("2_xa8wr")
+bbcode_enabled = true
+text = "[color=0d1c2e]Popup Message"
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Notifcation container/menu"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="option 1" type="Button" parent="Notifcation container/menu/HBoxContainer"]
+custom_minimum_size = Vector2(112, 32)
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_disabled_color = Color(0.99, 0.75801, 0.2574, 0.15686275)
+theme_override_fonts/font = ExtResource("2_xa8wr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bkncm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_murnt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qvtjo")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jv0wi")
+text = "Option 1"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Notifcation container/menu/HBoxContainer/option 1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.8
+offset_top = 4.8
+offset_right = 62.647003
+offset_bottom = 10.132999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+mouse_filter = 1
+texture = ExtResource("3_t3245")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="option 2" type="Button" parent="Notifcation container/menu/HBoxContainer"]
+custom_minimum_size = Vector2(112, 32)
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+theme_override_colors/font_disabled_color = Color(0.99, 0.75801, 0.2574, 0.15686275)
+theme_override_fonts/font = ExtResource("2_xa8wr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bkncm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_murnt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qvtjo")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jv0wi")
+text = "Option 2"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Notifcation container/menu/HBoxContainer/option 2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.8
+offset_top = 4.8
+offset_right = 62.647003
+offset_bottom = 10.132999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+mouse_filter = 1
+texture = ExtResource("3_t3245")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="loading bar" type="ProgressBar" parent="Notifcation container/menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -48.0
+offset_right = -32.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 25.0
+show_percentage = false
+
+[node name="message" type="RichTextLabel" parent="Notifcation container/menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = -16.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+bbcode_enabled = true
+text = "text much wow"

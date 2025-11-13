@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=28 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=30 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
 [ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
@@ -99,6 +99,27 @@ grow_end = -4.0
 bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b6tbs"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soer1"]
+bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+border_width_left = 4
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrfj3"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -148,6 +169,8 @@ PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_oh6i0")
 PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_oh6i0")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_3twaq")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_oh6i0")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_b6tbs")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_soer1")
 TextEdit/colors/selection_color = Color(0.5803922, 0.7176471, 0.89411765, 1)
 TextEdit/styles/focus = SubResource("StyleBoxFlat_lrfj3")
 TextEdit/styles/normal = SubResource("StyleBoxFlat_lrfj3")

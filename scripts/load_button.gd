@@ -10,6 +10,16 @@ func _ready() -> void:
 
 
 func _on_pressed() -> void:
+	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+	if buildzone.logic_gate_group.get_child_count() != 0:
+		Global.notif.show_notifcation("Deleting", "If you load a file all your current work will be deleted. Are you sure?")
+		Global.notif.show_option_1("Yes", true, load_file)
+		Global.notif.show_option_2("No")
+	else:
+		load_file()
+
+
+func load_file() -> void:
 	if OS.get_name() == "Web":
 		file_access_web.open(".json")
 	else:
@@ -20,18 +30,22 @@ func _on_pressed() -> void:
 
 func _on_file_load_started(file_name: String) -> void:
 	print(file_name)
+	Global.notif.show_notifcation("Loading File", "Loading File: " + file_name + ", please wait")
+	Global.notif.show_loading_bar()
 
 
 func _on_error(error_message: String) -> void:
-	printerr(error_message)
+	Global.notif.show_notifcation("Load Error", "[b]Error: [/b]" + error_message)
+	Global.notif.show_option_1("Ok")
 
 
 func _on_progress(current_bytes: int, total_bytes: int) -> void:
 	var percentage: float = float(current_bytes) / float(total_bytes) * 100
-	prints(percentage, total_bytes)
+	Global.notif.update_loading_bar(percentage)
 
 
 func _on_file_loaded_web(file_name: String, _type: String, base64_data: String) -> void:
+	Global.notif.hide_notifcation()
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	buildzone.save_manager.load_file(Marshalls.base64_to_utf8(base64_data))
 	Global.loaded_file_name = file_name
