@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://d2l4821trop8f"]
+[gd_scene load_steps=6 format=3 uid="uid://d2l4821trop8f"]
 
 [ext_resource type="Script" uid="uid://bymbh8j4188id" path="res://scripts/ui.gd" id="1_g5kmx"]
 [ext_resource type="PackedScene" uid="uid://dhd2mflcjtqws" path="res://scenes/ui/save button.tscn" id="1_u7n8c"]
 [ext_resource type="PackedScene" uid="uid://bxgd4ytkdisc7" path="res://scenes/ui/load button.tscn" id="2_f5cxw"]
 [ext_resource type="PackedScene" uid="uid://bbkouikdnpfwv" path="res://scenes/ui/export button.tscn" id="3_aac20"]
+[ext_resource type="PackedScene" uid="uid://i513tpjcc8vq" path="res://scenes/ui/clear_button.tscn" id="5_0dwhk"]
 
 [node name="ui" type="CanvasLayer"]
 script = ExtResource("1_g5kmx")
@@ -31,14 +32,14 @@ offset_left = 64.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="save button" parent="Control/Panel/HBoxContainer" node_paths=PackedStringArray("other_buttons") instance=ExtResource("1_u7n8c")]
+[node name="save button" parent="Control/Panel/HBoxContainer" instance=ExtResource("1_u7n8c")]
 layout_mode = 2
-other_buttons = [NodePath("../load button"), NodePath("../export button")]
 
-[node name="load button" parent="Control/Panel/HBoxContainer" node_paths=PackedStringArray("other_buttons") instance=ExtResource("2_f5cxw")]
+[node name="load button" parent="Control/Panel/HBoxContainer" instance=ExtResource("2_f5cxw")]
 layout_mode = 2
-other_buttons = [NodePath("../save button"), NodePath("../export button")]
 
-[node name="export button" parent="Control/Panel/HBoxContainer" node_paths=PackedStringArray("other_buttons") instance=ExtResource("3_aac20")]
+[node name="export button" parent="Control/Panel/HBoxContainer" instance=ExtResource("3_aac20")]
 layout_mode = 2
-other_buttons = [NodePath("../save button"), NodePath("../load button")]
+
+[node name="clear button" parent="Control/Panel/HBoxContainer" instance=ExtResource("5_0dwhk")]
+layout_mode = 2

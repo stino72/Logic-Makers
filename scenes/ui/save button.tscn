@@ -13,7 +13,7 @@
 [ext_resource type="Shader" uid="uid://x2ex4h2rn1g" path="res://shaders/I am lazy.gdshader" id="9_ueexa"]
 [ext_resource type="Texture2D" uid="uid://do0lujjui7lfe" path="res://textures/theme/select.png" id="11_ouwjl"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m0p6f"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gakur"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
@@ -28,10 +28,11 @@ bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 corner_detail = 5
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ua0yd"]
-shader = ExtResource("3_df32i")
-shader_parameter/modulate = false
-shader_parameter/color = Color(0.07785835, 0.15131766, 0.23948607, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ueexa"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1piqi"]
 shader = ExtResource("3_df32i")
@@ -99,33 +100,21 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
 
-[node name="save button" type="Button" node_paths=PackedStringArray("panel", "button_icon", "menu", "close_button")]
+[node name="save button" type="Button" node_paths=PackedStringArray("panel", "menu", "close_button")]
 custom_minimum_size = Vector2(48, 48)
 offset_right = 48.0
 offset_bottom = 48.0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_m0p6f")
+theme_override_colors/icon_pressed_color = Color(0.078431375, 0.15294118, 0.23921569, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.078431375, 0.15294118, 0.23921569, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gakur")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ua0yd")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_m0p6f")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ueexa")
 toggle_mode = true
+icon = ExtResource("1_8axh1")
 script = ExtResource("1_hmnln")
 panel = NodePath("Panel")
-button_icon = NodePath("icon")
 menu = NodePath("menu")
 close_button = NodePath("menu/close button")
-
-[node name="icon" type="TextureRect" parent="."]
-material = SubResource("ShaderMaterial_ua0yd")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 6.0
-offset_right = -6.0
-offset_bottom = -6.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_8axh1")
 
 [node name="menu" type="NinePatchRect" parent="."]
 visible = false

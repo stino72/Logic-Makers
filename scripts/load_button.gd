@@ -69,7 +69,7 @@ func loaded_file_app(status: bool, selected_paths: PackedStringArray, _selected_
 func set_notification(error: SaveManager.LOAD_ERROR) -> void:
 	match error:
 		SaveManager.LOAD_ERROR.load_completed:
-			Global.notif.show_notifcation("Load", "Load completed")
+			Global.notif.show_notifcation("Load", "Loading completed")
 		SaveManager.LOAD_ERROR.file_doesnt_exist:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] File does not exist")
 		SaveManager.LOAD_ERROR.is_preview:

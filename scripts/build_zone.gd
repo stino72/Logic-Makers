@@ -63,10 +63,6 @@ func _process(_delta: float) -> void:
 	if Global.is_preview:
 		return
 	
-	if Input.is_action_just_pressed("clear"):
-		clear()
-		return
-	
 	if line_start and Input.is_action_just_pressed("delete"):
 		line_start = null
 		preview_arrow.hide()
@@ -186,11 +182,13 @@ func clear() -> void:
 	
 	if over_lapping_gate:
 		over_lapping_gate = null
-		highlight.hide()
+		
+	highlight.hide()
 	
 	if over_lapping_connection:
 		over_lapping_connection = null
-		connection_highlight.hide()
+		
+	connection_highlight.hide()
 	
 	preview_arrow.hide()
 	
