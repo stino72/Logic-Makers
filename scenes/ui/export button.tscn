@@ -385,7 +385,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ar872")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gakur")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ueexa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ouwjl")
-text = "Save"
+text = "Export"
 
 [node name="NinePatchRect" type="NinePatchRect" parent="menu/app layout/VBoxContainer/export button"]
 layout_mode = 1

@@ -10,6 +10,7 @@ var image: Image
 @onready var camera: Camera2D = $"../Camera2D"
 @onready var ui: CanvasLayer = $"../ui"
 
+@onready var build_zone: BuildZone = $".."
 
 func export_image_web(file_name: String, scale: float) -> void:
 	await get_image(scale)
@@ -25,6 +26,9 @@ func export_image_app(path: String, scale: float) -> void:
 
 
 func get_image(scale: float) -> void:
+	if build_zone.logic_gate_group.get_child_count() == 0:
+		return
+	
 	var is_preview: bool = Global.is_preview
 	Global.set_preview(true)
 	
@@ -32,7 +36,7 @@ func get_image(scale: float) -> void:
 	
 	await get_tree().process_frame
 	
-	var rect: Rect2
+	var rect: Rect2 = Rect2(build_zone.logic_gate_group.get_child(0).global_position, Vector2.ZERO)
 	for i: Node in get_tree().get_nodes_in_group("size markers"):
 		if i is SizeMarker:
 			if not i.active:
