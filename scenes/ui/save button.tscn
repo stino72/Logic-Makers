@@ -148,6 +148,7 @@ layout_mode = 1
 offset_left = 8.0
 offset_right = 128.0
 offset_bottom = 32.0
+mouse_filter = 1
 theme_override_fonts/normal_font = ExtResource("2_1piqi")
 bbcode_enabled = true
 text = "[color=0d1c2e]Save to File"
@@ -164,6 +165,7 @@ offset_top = 3.88
 offset_right = -8.0
 offset_bottom = 27.880013
 grow_horizontal = 0
+mouse_filter = 1
 icon = ExtResource("4_ovidj")
 flat = true
 script = ExtResource("3_pk6yh")
@@ -179,6 +181,7 @@ offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="menu/save button"]
 layout_mode = 1
@@ -191,11 +194,13 @@ theme_override_constants/separation = 6
 
 [node name="Label" type="Label" parent="menu/save button/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("2_1piqi")
 text = "File Name:"
 
 [node name="LineEdit" type="LineEdit" parent="menu/save button/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 text = "Logic"
 
@@ -207,6 +212,7 @@ texture = ExtResource("9_gakur")
 [node name="save button" type="Button" parent="menu/save button/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
@@ -232,6 +238,7 @@ offset_bottom = 10.132999
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6, 0.6)
+mouse_filter = 1
 texture = ExtResource("11_ouwjl")
 patch_margin_left = 8
 patch_margin_top = 8
@@ -240,6 +247,7 @@ patch_margin_bottom = 8
 
 [node name="info label" type="Label" parent="menu/save button/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 1
 text = "some thing some thing usefull"
 
 [node name="select" parent="." instance=ExtResource("8_m0p6f")]

@@ -187,6 +187,7 @@ layout_mode = 1
 offset_left = 8.0
 offset_right = 128.0
 offset_bottom = 32.0
+mouse_filter = 1
 theme_override_fonts/normal_font = ExtResource("5_143ns")
 bbcode_enabled = true
 text = "[color=0d1c2e]Export Image
@@ -204,6 +205,7 @@ offset_top = 3.88
 offset_right = -8.0
 offset_bottom = 27.880013
 grow_horizontal = 0
+mouse_filter = 1
 icon = ExtResource("6_30ouc")
 flat = true
 script = ExtResource("7_uk2b1")
@@ -219,6 +221,7 @@ offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="menu/app layout"]
 layout_mode = 1
@@ -231,11 +234,13 @@ theme_override_constants/separation = 6
 
 [node name="location label" type="Label" parent="menu/app layout/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("5_143ns")
 text = "File Location:"
 
 [node name="location edit" type="LineEdit" parent="menu/app layout/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_uneditable_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_styles/read_only = SubResource("StyleBoxFlat_143ns")
@@ -243,6 +248,7 @@ theme_override_styles/read_only = SubResource("StyleBoxFlat_143ns")
 [node name="location button" type="Button" parent="menu/app layout/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
@@ -269,6 +275,7 @@ offset_bottom = 10.132999
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6, 0.6)
+mouse_filter = 1
 texture = ExtResource("10_pmp5h")
 patch_margin_left = 8
 patch_margin_top = 8
@@ -278,6 +285,7 @@ patch_margin_bottom = 8
 [node name="scale slider" type="Control" parent="menu/app layout/VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
 custom_minimum_size = Vector2(176, 46)
 layout_mode = 2
+mouse_filter = 1
 script = ExtResource("8_3sgyg")
 name_label = NodePath("background/Panel/name Label")
 line_edit = NodePath("background/LineEdit")
@@ -295,6 +303,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 32.0
 grow_horizontal = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_3sgyg")
 
 [node name="Panel" type="Panel" parent="menu/app layout/VBoxContainer/scale slider/background"]
@@ -303,6 +312,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 108.0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_n2nl6")
 
 [node name="name Label" type="Label" parent="menu/app layout/VBoxContainer/scale slider/background/Panel"]
@@ -312,6 +322,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("5_143ns")
 text = "Image Scale"
 horizontal_alignment = 1
@@ -326,6 +337,7 @@ anchor_bottom = 1.0
 offset_left = -108.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 1
 theme_override_fonts/font = ExtResource("5_143ns")
 theme_override_styles/normal = SubResource("StyleBoxFlat_uk2b1")
 text = "10000"
@@ -348,6 +360,7 @@ offset_right = -4.0
 offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 1
 theme_override_styles/slider = SubResource("StyleBoxLine_k27ab")
 step = 0.1
 value = 30.0
@@ -374,6 +387,7 @@ texture = ExtResource("9_w2yjl")
 [node name="export button" type="Button" parent="menu/app layout/VBoxContainer"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_focus_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 theme_override_colors/font_pressed_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
@@ -399,6 +413,7 @@ offset_bottom = 10.132999
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6, 0.6)
+mouse_filter = 1
 texture = ExtResource("10_pmp5h")
 patch_margin_left = 8
 patch_margin_top = 8
@@ -407,40 +422,8 @@ patch_margin_bottom = 8
 
 [node name="info label" type="Label" parent="menu/app layout/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 1
 text = "some thing some thing usefull"
-
-[node name="web layout" type="Control" parent="menu"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 40.0
-offset_right = -8.0
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="menu/web layout"]
-visible = false
-layout_mode = 0
-offset_left = 8.0
-offset_top = 40.0
-offset_right = 224.0
-offset_bottom = 56.0
-theme_override_fonts/font = ExtResource("5_143ns")
-text = "File Name:"
-
-[node name="name edit" type="LineEdit" parent="menu/web layout"]
-visible = false
-layout_mode = 0
-offset_left = 8.0
-offset_top = 40.0
-offset_right = 224.0
-offset_bottom = 65.0
-theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
-text = "Logic diagram.png"
 
 [node name="select" parent="." instance=ExtResource("11_8d8um")]
 layout_mode = 1

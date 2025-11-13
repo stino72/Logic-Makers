@@ -8,6 +8,9 @@ extends Button
 
 @export var other_buttons: Array[QuickBarButton]
 
+var overlapping_button: bool = false
+var overlapping_menu: bool = false
+
 func _init() -> void:
 	await ready
 	mouse_entered.connect(_on_mouse_entered)
@@ -16,8 +19,28 @@ func _init() -> void:
 	pressed.connect(_on_button_pressed)
 	if not menu:
 		return
+	menu.mouse_entered.connect(_on_menu_mouse_entered)
+	menu.mouse_exited.connect(_on_menu_mouse_exited)
 	menu.hide()
 	close_button.pressed.connect(_on_close_button_pressed)
+
+
+func _input(event: InputEvent) -> void:
+	if not menu:
+		return
+	elif menu.visible == false:
+		return
+	elif event is InputEventMouseMotion:
+		return
+	elif event is InputEventMouseButton and event.pressed == false:
+		return
+	elif Input.is_action_just_pressed("new gate") and Global.is_editing_text == false:
+		menu.hide()
+		button_pressed = false
+	
+	if not overlapping_button and not overlapping_menu:
+		menu.hide()
+		button_pressed = false
 
 
 func _on_button_pressed() -> void:
@@ -42,8 +65,18 @@ func _on_close_button_pressed() -> void:
 
 
 func _on_mouse_entered() -> void:
+	overlapping_button = true
 	panel.show()
 
 
 func _on_mouse_exited() -> void:
+	overlapping_button = false
 	panel.hide()
+
+
+func _on_menu_mouse_entered() -> void:
+	overlapping_menu = true
+
+
+func _on_menu_mouse_exited() -> void:
+	overlapping_menu = false
