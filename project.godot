@@ -10,9 +10,11 @@ config_version=5
 
 [application]
 
-config/name="TM logic visualizer"
+config/name="Logic Makers"
 run/main_scene="uid://bp5ihnqk8n7c4"
 config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0.047058824, 0.06666667, 0.09019608, 1)
+boot_splash/image="uid://dln2p0soxdhxq"
 config/icon="res://icon.svg"
 
 [autoload]
