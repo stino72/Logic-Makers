@@ -30,6 +30,8 @@ func _input(event: InputEvent) -> void:
 		return
 	elif event is InputEventMouseButton and event.pressed == false:
 		return
+	elif event is InputEventKey and Global.is_editing_text:
+		return
 	elif Input.is_action_just_pressed("new gate") and Global.is_editing_text == false:
 		menu.hide()
 		button_pressed = false

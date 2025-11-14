@@ -193,6 +193,7 @@ scroll_fit_content_height = true
 caret_multiple = false
 script = ExtResource("6_p316v")
 
+[connection signal="mouse_entered" from="Area2D" to="note panel/note text" method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="note panel/note text" method="_on_area_2d_mouse_exited"]
 [connection signal="closed" from="configurator" to="." method="_on_configurator_closed"]
 [connection signal="focus_entered" from="note panel/note text" to="note panel/note text" method="_on_focus_entered"]

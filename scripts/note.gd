@@ -1,9 +1,21 @@
 extends TextEdit
 
-func _on_area_2d_mouse_exited() -> void:
-	select(0, 0, 0, 0)
-	release_focus()
-	Global.is_editing_text = false
+var overlapping: bool = false
+
+func _input(event: InputEvent) -> void:
+	if not has_focus():
+		return
+	elif event is InputEventMouseMotion:
+		return
+	elif event is InputEventMouseButton and event.pressed == false:
+		return
+	elif event is InputEventKey and Global.is_editing_text:
+		return
+	elif Input.is_action_just_pressed("new gate") and Global.is_editing_text == false:
+		release_focus()
+	
+	if not overlapping:
+		release_focus()
 
 
 func _on_focus_entered() -> void:
@@ -12,3 +24,11 @@ func _on_focus_entered() -> void:
 
 func _on_focus_exited() -> void:
 	Global.is_editing_text = false
+
+
+func _on_area_2d_mouse_entered() -> void:
+	overlapping = true
+
+
+func _on_area_2d_mouse_exited() -> void:
+	overlapping = false
