@@ -81,7 +81,7 @@ function godotFileAccessWebStart() {
 	var input = document.createElement("input");
 	input.setAttribute("type", "file");
 	
-	const MAX_SIZE = 128 * 1024;
+	const MAX_SIZE = 256 * 1024;
 	
 	var interface = {
 		setLoadedCallback: (loaded) => loadedCallback = loaded,
