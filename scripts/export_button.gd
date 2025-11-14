@@ -55,7 +55,7 @@ func _on_location_button_pressed() -> void:
 	
 	var path: String
 	if not selected_path:
-		path = "res://local save files/Logic diagram.png" # OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+		path = OS.get_system_dir(OS.SYSTEM_DIR_PICTURES) + "/Logic diagram.png"
 	else:
 		path = selected_path + "/" + selected_name
 	
