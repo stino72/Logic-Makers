@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://i513tpjcc8vq"]
 
+[ext_resource type="Texture2D" uid="uid://dkvd6yfhe5fne" path="res://textures/theme/delete icon.png" id="1_a7q75"]
 [ext_resource type="Script" uid="uid://dyexwhu1ulpj" path="res://scripts/clear_button.gd" id="2_a7q75"]
-[ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="3_g2gm7"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="4_rnfyi"]
 [ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="5_jfe4x"]
 
@@ -41,7 +41,7 @@ theme_override_colors/icon_hover_pressed_color = Color(0.078431375, 0.15294118, 
 theme_override_styles/normal = SubResource("StyleBoxEmpty_v55e5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g2gm7")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_v55e5")
-icon = ExtResource("3_g2gm7")
+icon = ExtResource("1_a7q75")
 script = ExtResource("2_a7q75")
 panel = NodePath("Panel")
 metadata/_custom_type_script = "uid://ding2kjlr1678"

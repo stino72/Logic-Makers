@@ -1,8 +1,8 @@
 [gd_scene load_steps=30 format=3 uid="uid://bbkouikdnpfwv"]
 
+[ext_resource type="Texture2D" uid="uid://bxnd3tk77upfd" path="res://textures/theme/export icon.png" id="1_3sgyg"]
 [ext_resource type="Script" uid="uid://js6vr17l3a5b" path="res://scripts/export_button.gd" id="1_cy14s"]
 [ext_resource type="Shader" uid="uid://ccxe2c3sbpi2" path="res://shaders/modulate.gdshader" id="2_1b53u"]
-[ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="3_3sgyg"]
 [ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="4_n2nl6"]
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="5_143ns"]
 [ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="6_30ouc"]
@@ -149,7 +149,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_1b53u")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ua0yd")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_3sgyg")
 toggle_mode = true
-icon = ExtResource("3_3sgyg")
+icon = ExtResource("1_3sgyg")
 script = ExtResource("1_cy14s")
 panel = NodePath("Panel")
 menu = NodePath("menu")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://de0xlcwnan635"]
 
-[ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="1_dus2h"]
+[ext_resource type="Texture2D" uid="uid://cv3xwq6us3nar" path="res://textures/theme/help icon.png" id="1_hcicr"]
 [ext_resource type="Script" uid="uid://ding2kjlr1678" path="res://scripts/menu button.gd" id="2_xj6gm"]
 [ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="3_w31y7"]
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="4_5j1gn"]
@@ -60,7 +60,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_gakur")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ua0yd")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ueexa")
 toggle_mode = true
-icon = ExtResource("1_dus2h")
+icon = ExtResource("1_hcicr")
 script = ExtResource("2_xj6gm")
 panel = NodePath("Panel")
 menu = NodePath("menu")
