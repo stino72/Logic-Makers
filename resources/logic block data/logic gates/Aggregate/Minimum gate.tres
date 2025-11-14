@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_2m64p"]
 script = ExtResource("1_q0if5")
 enum_name = "Aggregate Function"
-options = Array[String](["Minimum ( ∧ )"])
+options = Array[String](["Minimum ( ^ )"])
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
 [resource]
