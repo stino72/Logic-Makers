@@ -100,7 +100,7 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
 
-[node name="save button" type="Button" node_paths=PackedStringArray("panel", "menu", "close_button")]
+[node name="save button2" type="Button" node_paths=PackedStringArray("panel", "menu", "close_button")]
 custom_minimum_size = Vector2(48, 48)
 offset_right = 48.0
 offset_bottom = 48.0

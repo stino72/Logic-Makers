@@ -1,0 +1,366 @@
+[gd_scene load_steps=17 format=3 uid="uid://de0xlcwnan635"]
+
+[ext_resource type="Texture2D" uid="uid://bb1jhbhkeq4q0" path="res://textures/theme/save icon.png" id="1_dus2h"]
+[ext_resource type="Script" uid="uid://ding2kjlr1678" path="res://scripts/menu button.gd" id="2_xj6gm"]
+[ext_resource type="Texture2D" uid="uid://bwff8t468f4gw" path="res://textures/theme/menu.png" id="3_w31y7"]
+[ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="4_5j1gn"]
+[ext_resource type="Shader" uid="uid://ccxe2c3sbpi2" path="res://shaders/modulate.gdshader" id="5_s58co"]
+[ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="6_cugvl"]
+[ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="7_lm443"]
+[ext_resource type="PackedScene" uid="uid://de8wridpcxpoy" path="res://scenes/ui/mouse_input_icon.tscn" id="8_hcicr"]
+[ext_resource type="PackedScene" uid="uid://m64v1r6ab342" path="res://scenes/ui/input_icon.tscn" id="8_qgfyl"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="11_hu37u"]
+[ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="12_vafxa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gakur"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua0yd"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ueexa"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1piqi"]
+shader = ExtResource("5_s58co")
+shader_parameter/modulate = true
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eiem"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.011200001, 0.03276001, 0.07, 0.5921569)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
+
+[node name="help button" type="Button" node_paths=PackedStringArray("panel", "menu", "close_button")]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 48.0
+offset_bottom = 48.0
+theme_override_colors/icon_pressed_color = Color(0.078431375, 0.15294118, 0.23921569, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.078431375, 0.15294118, 0.23921569, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gakur")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ua0yd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ueexa")
+toggle_mode = true
+icon = ExtResource("1_dus2h")
+script = ExtResource("2_xj6gm")
+panel = NodePath("Panel")
+menu = NodePath("menu")
+close_button = NodePath("menu/close button")
+
+[node name="menu" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 232.0
+offset_bottom = 248.0
+grow_vertical = 0
+mouse_filter = 0
+texture = ExtResource("3_w31y7")
+patch_margin_left = 5
+patch_margin_top = 40
+patch_margin_right = 84
+patch_margin_bottom = 3
+
+[node name="Label" type="RichTextLabel" parent="menu"]
+layout_mode = 1
+offset_left = 8.0
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("4_5j1gn")
+bbcode_enabled = true
+text = "[color=0d1c2e]Help"
+vertical_alignment = 1
+
+[node name="close button" type="Button" parent="menu"]
+material = SubResource("ShaderMaterial_1piqi")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 3.88
+offset_right = -8.0
+offset_bottom = 27.880013
+grow_horizontal = 0
+mouse_filter = 1
+icon = ExtResource("6_cugvl")
+flat = true
+script = ExtResource("7_lm443")
+
+[node name="save button" type="Control" parent="menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 40.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="menu/save button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="input 4" type="Control" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="menu/save button/VBoxContainer/input 4"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -184.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+bbcode_enabled = true
+text = "Place"
+vertical_alignment = 2
+
+[node name="mouse input icon" parent="menu/save button/VBoxContainer/input 4" instance=ExtResource("8_hcicr")]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 33.0
+
+[node name="input 5" type="Control" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="menu/save button/VBoxContainer/input 5"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -184.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+bbcode_enabled = true
+text = "Cancel Placement / Edit"
+vertical_alignment = 2
+
+[node name="mouse input icon" parent="menu/save button/VBoxContainer/input 5" instance=ExtResource("8_hcicr")]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 33.0
+flip_h = true
+
+[node name="input 6" type="Control" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="menu/save button/VBoxContainer/input 6"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+bbcode_enabled = true
+text = "Delete"
+vertical_alignment = 2
+
+[node name="input icon" parent="menu/save button/VBoxContainer/input 6" instance=ExtResource("8_qgfyl")]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -12.0
+offset_right = 28.0
+offset_bottom = 12.0
+grow_vertical = 2
+
+[node name="Label" parent="menu/save button/VBoxContainer/input 6/input icon" index="1"]
+text = "[b]Delete"
+
+[node name="input 3" type="Control" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="menu/save button/VBoxContainer/input 3"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+bbcode_enabled = true
+text = "Add Logic Gate"
+vertical_alignment = 2
+
+[node name="input icon" parent="menu/save button/VBoxContainer/input 3" instance=ExtResource("8_qgfyl")]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -12.0
+offset_right = 28.0
+offset_bottom = 12.0
+grow_vertical = 2
+
+[node name="Label" parent="menu/save button/VBoxContainer/input 3/input icon" index="1"]
+text = "[b]Space"
+
+[node name="input 1" type="Control" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="menu/save button/VBoxContainer/input 1"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -184.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+bbcode_enabled = true
+text = "Center Camera"
+vertical_alignment = 2
+
+[node name="input icon" parent="menu/save button/VBoxContainer/input 1" instance=ExtResource("8_qgfyl")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -12.0
+offset_right = 28.0
+offset_bottom = 12.0
+grow_vertical = 2
+
+[node name="Label" parent="menu/save button/VBoxContainer/input 1/input icon" index="1"]
+text = "[b]F"
+
+[node name="input 2" type="Control" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="menu/save button/VBoxContainer/input 2"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -184.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+bbcode_enabled = true
+text = "Toggle Preview Mode"
+vertical_alignment = 2
+
+[node name="input icon" parent="menu/save button/VBoxContainer/input 2" instance=ExtResource("8_qgfyl")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -12.0
+offset_right = 28.0
+offset_bottom = 12.0
+grow_vertical = 2
+
+[node name="Label" parent="menu/save button/VBoxContainer/input 2/input icon" index="1"]
+text = "[b]F1"
+
+[node name="select" parent="." instance=ExtResource("11_hu37u")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="icon" parent="select" index="0"]
+texture = ExtResource("12_vafxa")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = 8.0
+offset_right = 26.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8eiem")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = "Help"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="toggled" from="." to="." method="_on_toggled"]
+[connection signal="mouse_entered" from="menu/close button" to="menu/close button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="menu/close button" to="menu/close button" method="_on_mouse_exited"]
+
+[editable path="menu/save button/VBoxContainer/input 6/input icon"]
+[editable path="menu/save button/VBoxContainer/input 3/input icon"]
+[editable path="menu/save button/VBoxContainer/input 1/input icon"]
+[editable path="menu/save button/VBoxContainer/input 2/input icon"]
+[editable path="select"]
