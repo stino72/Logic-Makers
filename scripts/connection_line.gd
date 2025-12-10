@@ -10,7 +10,7 @@ func create_line(start: LineConnection, end: LineConnection) -> void:
 	start_point = start
 	end_point = end
 	
-	update_color()
+	update_color() 
 	
 	start.connected_lines.append(self)
 	end.connected_lines.append(self)
