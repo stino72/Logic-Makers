@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
 
 [sub_resource type="Resource" id="Resource_pi6ia"]
 script = ExtResource("4_aergy")
-variable_name = "Minimun"
+variable_name = "Minimum"
 default_value = -100.0
 min_value = -100.0
 max_value = 100.0
@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_x2t0r"]
 script = ExtResource("4_aergy")
-variable_name = "Maximun"
+variable_name = "Maximum"
 default_value = 100.0
 min_value = -100.0
 max_value = 100.0
