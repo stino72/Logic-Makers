@@ -38,6 +38,7 @@ const BLOCKS = {
 	"Other Accumulator": preload("uid://dne58hq70pyfk"),
 	"Other Number Display": preload("uid://bj20qj2e4tvjp"),
 	"Other Randomizer": preload("uid://b5ct5m4ipyrbf"),
+	"Other Hue Light Panel": preload("uid://duosogmvsypcq"),
 	"Sensors Distance Sensor": preload("uid://ctg4v4sm8f2kr"),
 	"Sensors Speed Sensor": preload("uid://cjgjqahvfkwb3"),
 	"Sensors Altitude Sensor": preload("uid://e206rnr8ce3t"),
@@ -68,7 +69,7 @@ func _ready() -> void:
 	
 	# generates the Dictionary for "BLOCKS"
 	#for i: PopupMenu in get_children():
-		#for j: int in i.item_count:
+		#for j: int in i.item_count: 
 			#print("	" + "%c" % 34 + i.name + " " + i.get_item_text(j) + "%c" % 34 + ": null,")
 		
 	#for i: String in BLOCKS:

@@ -7,6 +7,21 @@ const DELAY_UI = preload("uid://c12x4w7qes2e5")
 const ENUM_UI = preload("uid://dx28bdiv2anp1")
 const TOGGLE_UI = preload("uid://bew55ip7a8yco")
 
+const LINE_CONNECTER_POS_1X1 = [
+	Vector2.INF,
+	Vector2.INF,
+	Vector2(-64, -96),
+	Vector2.INF,
+	Vector2.INF,
+	Vector2(-64, 96),
+	Vector2(-160, 0),
+	Vector2.INF,
+	Vector2.INF,
+	Vector2(32, 0),
+	Vector2.INF,
+	Vector2.INF,
+]
+
 const LINE_CONNECTER_POS_1X2 = [
 	Vector2(0, -96),
 	Vector2(64, -96),
@@ -37,6 +52,13 @@ const LINE_CONNECTER_POS_2X2 = [
 	Vector2(160, -128),
 ]
 
+const SIZE_MARKERS_POS_1X1 = [
+	Vector2(-128, 64),
+	Vector2(0, 64),
+	Vector2(-128, -64),
+	Vector2(0, -64),
+]
+ 
 const SIZE_MARKERS_POS_1X2 = [
 	Vector2(-128, 64),
 	Vector2(128, 64),
@@ -218,7 +240,12 @@ func set_color(color: Color) -> void:
 func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 	match size:
 		LOGIC_BLOCK_SIZES.SIZE_1X1:
-			pass
+			offset = Vector2(-64, 0)
+			base.offset = Vector2(-64, 0)
+			collision_shape.position = Vector2(-64, 0)
+			collision_shape.shape.size = Vector2(127, 127)
+			set_line_connction_pos(LINE_CONNECTER_POS_1X1)
+			set_size_markers_pos(SIZE_MARKERS_POS_1X1)
 		LOGIC_BLOCK_SIZES.SIZE_1X2:
 			offset = Vector2.ZERO
 			base.offset = Vector2.ZERO

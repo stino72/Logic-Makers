@@ -112,16 +112,19 @@ item_5/text = "Greater Equals"
 item_5/id = 5
 
 [node name="Other" type="PopupMenu" parent="." groups=["sub viewports"]]
+oversampling_override = 1.0
 size = Vector2i(145, 100)
 content_scale_mode = 1
 theme_override_constants/item_start_padding = 12
-item_count = 3
+item_count = 4
 item_0/text = "Accumulator"
 item_0/id = 0
 item_1/text = "Number Display"
 item_1/id = 1
 item_2/text = "Randomizer"
 item_2/id = 2
+item_3/text = "Hue Light Panel"
+item_3/id = 3
 
 [node name="Sensors" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_mode = 1
