@@ -86,6 +86,8 @@ enum LOGIC_BLOCK_SIZES {
 @export var placing_color: Color = Color(1, 1, 1, 0.5)
 @export var overlapping_color: Color = Color(1, 0, 0, 0.5)
 
+var mouse_off_set: Vector2 = Vector2.ZERO
+
 var is_placed: bool = false
 
 var show_configurator: bool = false:
@@ -206,7 +208,7 @@ func _process(_delta: float) -> void:
 	if is_placed:
 		return
 	
-	position = get_global_mouse_position().snappedf(128)
+	position = (get_global_mouse_position() + mouse_off_set).snappedf(128)
 	
 	modulate = overlapping_color if is_overlaping() else placing_color
 	
@@ -246,6 +248,7 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 			collision_shape.shape.size = Vector2(127, 127)
 			set_line_connction_pos(LINE_CONNECTER_POS_1X1)
 			set_size_markers_pos(SIZE_MARKERS_POS_1X1)
+			mouse_off_set = Vector2(64, 0)
 		LOGIC_BLOCK_SIZES.SIZE_1X2:
 			offset = Vector2.ZERO
 			base.offset = Vector2.ZERO
@@ -253,6 +256,7 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 			collision_shape.shape.size = Vector2(255, 127)
 			set_line_connction_pos(LINE_CONNECTER_POS_1X2)
 			set_size_markers_pos(SIZE_MARKERS_POS_1X2)
+			mouse_off_set = Vector2.ZERO
 		LOGIC_BLOCK_SIZES.SIZE_2X2:
 			offset = Vector2(0, -64)
 			base.offset = Vector2(0, -64)
@@ -260,6 +264,7 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 			collision_shape.shape.size = Vector2(255, 255)
 			set_line_connction_pos(LINE_CONNECTER_POS_2X2)
 			set_size_markers_pos(SIZE_MARKERS_POS_2X2)
+			mouse_off_set = Vector2(0, 64)
 	
 	if not is_placed:
 		return

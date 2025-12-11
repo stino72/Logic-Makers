@@ -30,6 +30,7 @@ name = "Hue Light Panel"
 texture = ExtResource("3_643xo")
 base = ExtResource("1_3i08e")
 size = 0
+connection_mode = 1
 input_count = 1
 variables = Array[ExtResource("4_y4mq1")]([SubResource("Resource_643xo"), SubResource("Resource_i0tm3")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"
