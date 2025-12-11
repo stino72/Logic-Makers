@@ -10,6 +10,6 @@ joint_mode = 2
 script = ExtResource("2_nvon2")
 
 [node name="Arrow head" type="Sprite2D" parent="."]
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.38, 0.53)
 texture = ExtResource("3_os5qp")
-offset = Vector2(54, 0)
+offset = Vector2(55, 0)

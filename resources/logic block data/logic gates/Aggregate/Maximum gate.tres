@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_bn864"]
 script = ExtResource("1_by5ni")
 enum_name = "Aggregate Function"
-options = Array[String](["Maximum ( ∨ )"])
+options = Array[String](["Maximum ( v )"])
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
 [resource]
