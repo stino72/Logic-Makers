@@ -6,6 +6,8 @@ extends ConfigProperty
 @export var line_edit: LineEdit
 @export var slider: HSlider
 
+@export var pin_button: Button
+
 @export var min_value: float = -1000
 @export var max_value: float = 1000
 @export var default_value: float = 0
@@ -17,6 +19,8 @@ extends ConfigProperty
 @export var is_delay: bool = false
 
 var last_valid_text: String = ""
+
+var pinned: bool = false
 
 func _ready() -> void:
 	name_label.text = variable_name
@@ -36,7 +40,7 @@ func _ready() -> void:
 		return
 	
 	Global.preview_changed.connect(_on_preview_changed)
-	if slider.value == default_value and Global.is_preview:
+	if slider.value == default_value and Global.is_preview and not pinned:
 		hide()
 
 
@@ -77,8 +81,15 @@ func _on_line_edit_focus_exited() -> void:
 
 
 func _on_preview_changed(preview: bool) -> void:
+	if pin_button:
+		pin_button.visible = not preview
+	
 	var config: Configurator = get_parent().get_parent()
-	if slider.value == default_value and preview and not config.pinned:
+	if slider.value == default_value and preview and not config.pinned and not pinned:
 		hide()
 	else:
 		show()
+
+
+func _on_pin_button_toggled(toggled_on: bool) -> void:
+	pinned = toggled_on

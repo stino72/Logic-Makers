@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://bfdukp5p7n62o"]
+[gd_scene load_steps=11 format=3 uid="uid://bfdukp5p7n62o"]
 
 [ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="1_4iswu"]
+[ext_resource type="Texture2D" uid="uid://biu1yh2ap27ve" path="res://textures/theme/pin.png" id="2_0plwa"]
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="2_iv875"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_gbywv"]
 [ext_resource type="Script" uid="uid://csqalmv37rgxu" path="res://scripts/configurator/slider.gd" id="3_xk8ko"]
@@ -27,11 +28,35 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k31wa"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.03556663, 0.08249966, 0.14400142, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kcv3k"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08949957, 0.16453785, 0.2643671, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gu60"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 corner_detail = 5
 
-[node name="variable UI" type="Control" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
+[node name="variable UI" type="Control" node_paths=PackedStringArray("name_label", "line_edit", "slider", "pin_button")]
 custom_minimum_size = Vector2(176, 76)
 layout_mode = 3
 anchors_preset = 0
@@ -41,6 +66,7 @@ script = ExtResource("1_4iswu")
 name_label = NodePath("background/Panel/name Label")
 line_edit = NodePath("background/LineEdit")
 slider = NodePath("background/Slider")
+pin_button = NodePath("background/Panel/pin button")
 config_type = 1
 
 [node name="background" type="Panel" parent="."]
@@ -68,6 +94,22 @@ grow_vertical = 2
 text = "Variable"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="pin button" type="Button" parent="background/Panel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1.735
+offset_top = -10.335
+offset_right = 49.735
+offset_bottom = 37.665
+grow_vertical = 2
+scale = Vector2(0.425, 0.425)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_k31wa")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kcv3k")
+toggle_mode = true
+icon = ExtResource("2_0plwa")
 
 [node name="LineEdit" type="LineEdit" parent="background"]
 layout_mode = 1
@@ -115,6 +157,7 @@ offset_bottom = 1.9999695
 grow_horizontal = 2
 grow_vertical = 2
 
+[connection signal="toggled" from="background/Panel/pin button" to="." method="_on_pin_button_toggled"]
 [connection signal="focus_exited" from="background/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="background/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="background/LineEdit" to="." method="_on_line_edit_text_submitted"]
