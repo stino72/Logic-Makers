@@ -53,6 +53,8 @@ const BLOCKS = {
 
 @export var editmode: bool = false
 
+var scale: float = 1
+
 func _ready() -> void:
 	add_submenu_node_item("Boolean", $Boolean, 1)
 	add_submenu_node_item("Arithmetics", $Arithmetics, 2)
@@ -77,15 +79,24 @@ func _ready() -> void:
 		#print("	" + "%c" % 34 + node_path.replace("res://resources/logic block data/", "") + "%c" % 34 + ",")
 
 
+func set_popup_size(popup_size: float) -> void:
+	content_scale_factor = popup_size
+	for i: Node in get_children():
+		i.content_scale_factor = popup_size
+
+
 func toggle_menu() -> void:
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	buildzone.menus.close_all()
 	
 	position = position + Vector2i(get_mouse_position())
 	if not visible:
-		popup(Rect2i(position, Vector2i(200, 0)))
+		popup(Rect2i(position, Vector2i(int(200 * scale), 0)))
+		set_popup_size(scale)
 	else:
 		hide()
+	
+	print(content_scale_factor)
 
 
 func _on_index_pressed(index: int, menu: PopupMenu) -> void:
@@ -99,4 +110,9 @@ func _on_index_pressed(index: int, menu: PopupMenu) -> void:
 		block_edit_menu.editing_gate.set_logic_gate_data(data)
 	else:
 		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
+		
+		if Global.is_mobile:
+			await get_tree().process_frame
+			await get_tree().process_frame
+		
 		buildzone.new_gate(data)

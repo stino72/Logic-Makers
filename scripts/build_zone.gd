@@ -60,7 +60,7 @@ func new_gate(data: LogicGateData) -> void:
 
 
 func _process(_delta: float) -> void:
-	if Global.is_preview:
+	if Global.is_preview or Global.is_mobile:
 		return
 	
 	if line_start and Input.is_action_just_pressed("delete"):
@@ -220,6 +220,8 @@ func _on_logic_gate_mouse_exited(gate: LogicGate) -> void:
 
 
 func _on_line_connection_mouse_entered(connection: LineConnection) -> void:
+	if Global.is_mobile:
+		return
 	if not line_start and not is_valid_start(connection) and connection.connected_lines.is_empty():
 		return
 	if line_start and (not is_valid_end(connection) or line_start.owner == connection.owner):
@@ -229,6 +231,9 @@ func _on_line_connection_mouse_entered(connection: LineConnection) -> void:
 
 
 func _on_line_connection_mouse_exited(connection: LineConnection) -> void:
+	if Global.is_mobile:
+		return
+	
 	if over_lapping_connection == connection:
 		over_lapping_connection = null
 		connection_highlight.hide()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=15 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dwxglyhj771p" path="res://textures/arrow head.png" id="7_87pf5"]
 [ext_resource type="Script" uid="uid://gkd6qs4m84ou" path="res://scripts/save_manager.gd" id="8_6a4lk"]
 [ext_resource type="Script" uid="uid://qf02ooeqd8ep" path="res://scripts/input_blocker.gd" id="9_0jgi4"]
+[ext_resource type="Script" uid="uid://85obidb6uqwd" path="res://scripts/mobile_manager.gd" id="9_gunst"]
 [ext_resource type="Script" uid="uid://c6lgi817bim8y" path="res://scripts/image_export_manager.gd" id="10_06qr5"]
 [ext_resource type="PackedScene" uid="uid://d2l4821trop8f" path="res://scenes/ui/ui.tscn" id="11_8gy7m"]
 [ext_resource type="PackedScene" uid="uid://bqoroavi3mykb" path="res://scenes/ui/popup.tscn" id="12_4ok8y"]
@@ -88,6 +89,7 @@ script = ExtResource("3_wbdm3")
 [node name="block menu" parent="menus" instance=ExtResource("3_bupna")]
 
 [node name="block edit menu" parent="menus" instance=ExtResource("4_oyl7e")]
+size = Vector2i(301, 147)
 
 [node name="preview arrow" type="Line2D" parent="."]
 visible = false
@@ -103,6 +105,12 @@ texture = ExtResource("7_87pf5")
 [node name="logic gate group" type="Node2D" parent="."]
 
 [node name="connection line group" type="Node2D" parent="."]
+
+[node name="Mobile manager" type="Node" parent="."]
+script = ExtResource("9_gunst")
+
+[node name="hold timer" type="Timer" parent="Mobile manager"]
+wait_time = 30.0
 
 [node name="save manager" type="Node" parent="."]
 script = ExtResource("8_6a4lk")

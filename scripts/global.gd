@@ -11,6 +11,8 @@ var loaded_file_name: String = "Logic.json"
 
 var notif: Notifcation = null
 
+var is_mobile = false
+
 func _ready() -> void:
 	if not OS.get_name() == "Web":
 		get_tree().call_group("sub viewports", "set_msaa_2d", Viewport.MSAA_2X)

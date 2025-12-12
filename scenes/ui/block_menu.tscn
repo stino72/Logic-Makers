@@ -6,7 +6,7 @@
 oversampling_override = 1.0
 size = Vector2i(239, 340)
 visible = true
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 1
 item_0/text = "logic blocks"
@@ -15,9 +15,10 @@ item_0/separator = true
 script = ExtResource("1_0gr6x")
 
 [node name="Boolean" type="PopupMenu" parent="." groups=["sub viewports"]]
+oversampling_override = 1.0
 size = Vector2i(100, 116)
 min_size = Vector2i(100, 0)
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 4
 item_0/text = "OR"
@@ -30,9 +31,10 @@ item_3/text = "NOR"
 item_3/id = 3
 
 [node name="Arithmetics" type="PopupMenu" parent="." groups=["sub viewports"]]
+oversampling_override = 1.0
 size = Vector2i(171, 197)
 min_size = Vector2i(100, 0)
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 7
 item_0/text = "Add ( + )"
@@ -51,7 +53,7 @@ item_6/text = "Power (Constant^x)"
 item_6/id = 6
 
 [node name="Functions" type="PopupMenu" parent="." groups=["sub viewports"]]
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 12
 item_0/text = "Absolute"
@@ -81,7 +83,7 @@ item_11/id = 11
 
 [node name="Aggregate" type="PopupMenu" parent="." groups=["sub viewports"]]
 size = Vector2i(134, 116)
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 4
 item_0/text = "Sum ( ∑ )"
@@ -95,7 +97,7 @@ item_3/id = 3
 
 [node name="Comparison" type="PopupMenu" parent="." groups=["sub viewports"]]
 size = Vector2i(135, 170)
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 6
 item_0/text = "Less Than"
@@ -114,7 +116,7 @@ item_5/id = 5
 [node name="Other" type="PopupMenu" parent="." groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(145, 100)
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 4
 item_0/text = "Accumulator"
@@ -127,7 +129,7 @@ item_3/text = "Hue Light Panel"
 item_3/id = 3
 
 [node name="Sensors" type="PopupMenu" parent="." groups=["sub viewports"]]
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 6
 item_0/text = "Distance Sensor"
@@ -144,7 +146,7 @@ item_5/text = "Gravity Sensor"
 item_5/id = 5
 
 [node name="Generic" type="PopupMenu" parent="." groups=["sub viewports"]]
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 4
 item_0/text = "Input"

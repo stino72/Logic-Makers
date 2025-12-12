@@ -1,6 +1,8 @@
 class_name Notifcation
 extends CanvasLayer
 
+@onready var menu: NinePatchRect = $"Notifcation container/menu"
+
 @onready var notifcation_container: Control = $"Notifcation container"
 
 @onready var title_label: RichTextLabel = $"Notifcation container/menu/title"
@@ -13,6 +15,10 @@ extends CanvasLayer
 func _ready() -> void:
 	notifcation_container.hide()
 	Global.notif = self
+
+
+func set_message_size(size: float) -> void:
+	menu.scale = Vector2.ONE * size
 
 
 func show_notifcation(title: String, message: String) -> void:

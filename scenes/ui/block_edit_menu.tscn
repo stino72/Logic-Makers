@@ -14,9 +14,9 @@ border_color = Color(0.8, 0.8, 0.8, 0)
 
 [node name="block edit menu" type="PopupMenu" groups=["sub viewports"]]
 oversampling_override = 1.0
-size = Vector2i(224, 147)
+size = Vector2i(220, 108)
 visible = true
-content_scale_mode = 1
+content_scale_stretch = 1
 theme_override_constants/h_separation = 4
 theme_override_constants/item_start_padding = 4
 theme_override_constants/item_end_padding = 4
@@ -41,8 +41,8 @@ editmode = true
 
 [node name="Color menu" type="PopupMenu" parent="." groups=["sub viewports"]]
 oversampling_override = 1.0
-size = Vector2i(268, 170)
-content_scale_mode = 1
+size = Vector2i(314, 178)
+content_scale_stretch = 1
 item_count = 6
 item_0/text = "                                                               "
 item_0/id = 0
