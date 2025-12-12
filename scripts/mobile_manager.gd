@@ -44,14 +44,14 @@ func get_pressed_element() -> Node:
 		return null
 	
 	for hit in result: 
-		if hit.collider.owner is LogicGate:
+		if hit.collider.owner is LogicGate or hit.collider is LogicGate:
 			return hit.collider.owner
 	return result[0].collider.owner
 
 
 func _process(_delta: float) -> void:
-	#if not Global.is_mobile == true:
-		#return
+	if not Global.is_mobile == true:
+		return
 	
 	if Input.is_action_just_pressed("mobile press"):
 		hold_timer.start()
@@ -83,7 +83,7 @@ func held_down() -> void:
 	var pressed_item: Node = get_pressed_element()
 	if pressed_item == null:
 		new_gate()
-	elif pressed_item is LogicGate:
+	elif pressed_item is LogicGate or pressed_item.owner is LogicGate:
 		configure_gate()
 	elif pressed_item is LineConnection:
 		delete_connection(pressed_item)

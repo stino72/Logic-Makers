@@ -126,7 +126,7 @@ func _ready() -> void:
 
 
 func set_logic_gate_data(data: LogicGateData) -> void:
-	note_text.text = ""
+	note_text.text = "test"
 	
 	logic_gate_data = data
 	texture = data.texture
