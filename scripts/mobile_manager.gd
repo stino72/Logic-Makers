@@ -1,3 +1,4 @@
+class_name MobileManager
 extends Node
 
 @export var mobile_ui_size = 2.5
@@ -109,7 +110,7 @@ func _on_hold_timer_timeout() -> void:
 	if build_zone.current_gate:
 		return
 	
-	if hold_start_pos.distance_to(owner.get_global_mouse_position()) > 15:
+	if hold_start_pos.distance_to(owner.get_global_mouse_position()) > 5:
 		return
 	
 	held_down()

@@ -6,11 +6,23 @@ extends Camera2D
 @export var max_zoom = 1
 
 @onready var input_blocker: Control = $"../input blocker"
+@onready var build_zone: BuildZone = $".."
+
+@onready var mobile_manager: MobileManager = $"../Mobile manager"
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.is_action_pressed("pickup"):
+	if event is InputEventMouseMotion and is_valid_input():
 		position = get_screen_center_position() + event.relative * -1 * pan_speed * pow(zoom.x, -1)
 
+
+func is_valid_input() -> bool:
+	if Input.is_action_pressed("pickup"):
+		return true
+	elif not Global.is_mobile:
+		return false
+	elif Input.is_action_pressed("mobile press") and not build_zone.current_gate and mobile_manager.get_pressed_element() == null:
+		return true
+	return false
 
 func _process(_delta: float) -> void:
 	
