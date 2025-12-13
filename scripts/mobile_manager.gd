@@ -3,6 +3,8 @@ extends Node
 @export var mobile_ui_size = 2.5
 @export var hold_time = 0.5
 
+var hold_start_pos: Vector2
+
 @onready var popup: Notifcation = $"../popup"
 @onready var ui: UI = $"../ui"
 
@@ -44,7 +46,7 @@ func get_pressed_element() -> Node:
 		return null
 	
 	for hit in result: 
-		if hit.collider.owner is LogicGate or hit.collider is LogicGate:
+		if hit.collider.owner is LogicGate or hit.collider is LogicGate and not hit.collider is LineConnection:
 			return hit.collider.owner
 	return result[0].collider.owner
 
@@ -55,10 +57,8 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("mobile press"):
 		hold_timer.start()
-		print(get_pressed_element())
+		hold_start_pos = owner.get_global_mouse_position()
 	if Input.is_action_just_released("mobile press"):
-		var time_pressed: float = hold_timer.wait_time - hold_timer.time_left
-		
 		if build_zone.current_gate:
 			build_zone.current_gate.place()
 			build_zone.over_lapping_gate = build_zone.current_gate
@@ -66,11 +66,11 @@ func _process(_delta: float) -> void:
 			build_zone.current_gate = null
 			return
 		
-		if time_pressed > hold_time:
-			held_down()
-		else:
-			pressed()
 		print(hold_timer.time_left)
+		if hold_timer.time_left:
+			pressed()
+		
+		hold_timer.stop()
 
 
 func pressed() -> void:
@@ -83,10 +83,10 @@ func held_down() -> void:
 	var pressed_item: Node = get_pressed_element()
 	if pressed_item == null:
 		new_gate()
-	elif pressed_item is LogicGate or pressed_item.owner is LogicGate:
-		configure_gate()
 	elif pressed_item is LineConnection:
 		delete_connection(pressed_item)
+	elif pressed_item is LogicGate or pressed_item.owner is LogicGate:
+		configure_gate()
 
 
 func new_gate() -> void:
@@ -103,3 +103,13 @@ func delete_connection(connection: LineConnection) -> void:
 	var size: int = connection.connected_lines.size()
 	if size > 0:
 		connection.connected_lines[size - 1].delete()
+
+
+func _on_hold_timer_timeout() -> void:
+	if build_zone.current_gate:
+		return
+	
+	if hold_start_pos.distance_to(owner.get_global_mouse_position()) > 15:
+		return
+	
+	held_down()

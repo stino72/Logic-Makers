@@ -110,7 +110,8 @@ texture = ExtResource("7_87pf5")
 script = ExtResource("9_gunst")
 
 [node name="hold timer" type="Timer" parent="Mobile manager"]
-wait_time = 30.0
+wait_time = 0.3
+one_shot = true
 
 [node name="save manager" type="Node" parent="."]
 script = ExtResource("8_6a4lk")
@@ -121,3 +122,5 @@ script = ExtResource("10_06qr5")
 [node name="ui" parent="." instance=ExtResource("11_8gy7m")]
 
 [node name="popup" parent="." instance=ExtResource("12_4ok8y")]
+
+[connection signal="timeout" from="Mobile manager/hold timer" to="Mobile manager" method="_on_hold_timer_timeout"]
