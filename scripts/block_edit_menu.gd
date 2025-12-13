@@ -62,6 +62,10 @@ func _on_index_pressed(index: int) -> void:
 			editing_gate.configurator.update_line()
 			
 		8: # move
+			if Global.is_mobile:
+				await get_tree().process_frame
+				await get_tree().process_frame
+			
 			editing_gate.pick_up()
 			buildzone.highlight.hide()
 			buildzone.current_gate = editing_gate
