@@ -25,6 +25,8 @@ func is_valid_input() -> bool:
 	return false
 
 func _process(_delta: float) -> void:
+	if Global.is_mobile:
+		return
 	
 	if Input.is_action_just_pressed("pickup"):
 		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
@@ -44,3 +46,8 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("center camera") and not Global.is_editing_text:
 		position = Vector2.ZERO
+
+
+func _on_v_slider_value_changed(value: float) -> void:
+	value *= -1
+	zoom = Vector2(value, value)
