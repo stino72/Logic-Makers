@@ -82,7 +82,10 @@ func pressed() -> void:
 
 func held_down() -> void:
 	var pressed_item: Node = get_pressed_element()
-	if pressed_item == null:
+	if build_zone.line_start:
+		build_zone.line_start = null
+		build_zone.preview_arrow.hide()
+	elif pressed_item == null:
 		new_gate()
 	elif pressed_item is LineConnection:
 		delete_connection(pressed_item)

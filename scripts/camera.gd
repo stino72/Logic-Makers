@@ -26,7 +26,6 @@ func _input(event: InputEvent) -> void:
 func input_mobile(event: InputEvent) -> void:
 	if event is InputEventScreenPinch:
 		if event.relative > 150: # ignore large inputs
-			onscreen_output.print(event.relative)
 			return
 		
 		zoom_camera(event.relative * zoom_speed_mobile)
@@ -34,6 +33,10 @@ func input_mobile(event: InputEvent) -> void:
 	
 	if event is InputEventSingleScreenDrag:
 		if build_zone.current_gate:
+			return
+		
+		if event.relative.length() > 150: # ignore large inputs
+			onscreen_output.print(event.relative.length())
 			return
 		
 		position = get_screen_center_position() + event.relative * pan_speed_mobile * pow(zoom.x, -1)
