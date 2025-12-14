@@ -17,8 +17,6 @@ var hold_start_pos: Vector2
 @onready var block_edit_menu: BlockEditMenu = $"../menus/block edit menu"
 @onready var block_menu: BlockMenu = $"../menus/block menu"
 
-@onready var mobile_controls: CanvasLayer = $"../Mobile controls"
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().process_frame
@@ -28,9 +26,8 @@ func _ready() -> void:
 		
 		block_menu.scale = mobile_ui_size
 		block_edit_menu.scale = mobile_ui_size
-	else:
-		mobile_controls.queue_free()
-	Global.is_mobile = true
+		
+		Global.is_mobile = true
 
 
 func get_pressed_element() -> Node:
