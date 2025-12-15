@@ -14,7 +14,6 @@ extends Camera2D
 @onready var build_zone: BuildZone = $".."
 
 @onready var mobile_manager: MobileManager = $"../Mobile manager"
-@onready var onscreen_output: Output = $"../OnscreenOutput"
 
 func _input(event: InputEvent) -> void:
 	if Global.is_mobile:
@@ -36,7 +35,6 @@ func input_mobile(event: InputEvent) -> void:
 			return
 		
 		if event.relative.length() > 150: # ignore large inputs
-			onscreen_output.print(event.relative.length())
 			return
 		
 		position = get_screen_center_position() + event.relative * pan_speed_mobile * pow(zoom.x, -1)

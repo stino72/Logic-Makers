@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 Colors="*res://scripts/colors.gd"
 Global="*res://scripts/global.gd"
 InputManager="*res://addons/InputManager.gd"
+CustomLoggerUi="*res://scenes/custom_logger_ui.tscn"
 
 [editor]
 

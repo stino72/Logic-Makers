@@ -95,9 +95,7 @@ func toggle_menu() -> void:
 		set_popup_size(scale)
 	else:
 		hide()
-	
-	print(content_scale_factor)
-
+ 
 
 func _on_index_pressed(index: int, menu: PopupMenu) -> void:
 	var key: String = menu.name + " " + menu.get_item_text(index)

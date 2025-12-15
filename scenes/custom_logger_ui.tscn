@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://lfteur4axd5k"]
+
+[ext_resource type="Script" uid="uid://bnd5tmhcbtl6y" path="res://scripts/custom_logger_ui.gd" id="1_ret88"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c73ru"]
+content_margin_left = 20.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 1024
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 116.0
+offset_right = -585.0
+offset_bottom = -194.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c73ru")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel"]
+layout_mode = 2
+bbcode_enabled = true
+scroll_following = true
+script = ExtResource("1_ret88")

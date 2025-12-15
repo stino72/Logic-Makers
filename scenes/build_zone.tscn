@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene load_steps=15 format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://c6lgi817bim8y" path="res://scripts/image_export_manager.gd" id="10_06qr5"]
 [ext_resource type="PackedScene" uid="uid://d2l4821trop8f" path="res://scenes/ui/ui.tscn" id="11_8gy7m"]
 [ext_resource type="PackedScene" uid="uid://bqoroavi3mykb" path="res://scenes/ui/popup.tscn" id="12_4ok8y"]
-[ext_resource type="PackedScene" uid="uid://bjetmrco2b8bw" path="res://addons/onscreen_output/output.tscn" id="14_jp4ou"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87pf5"]
 content_margin_left = 0.0
@@ -123,7 +122,5 @@ script = ExtResource("10_06qr5")
 [node name="ui" parent="." instance=ExtResource("11_8gy7m")]
 
 [node name="popup" parent="." instance=ExtResource("12_4ok8y")]
-
-[node name="OnscreenOutput" parent="." instance=ExtResource("14_jp4ou")]
 
 [connection signal="timeout" from="Mobile manager/hold timer" to="Mobile manager" method="_on_hold_timer_timeout"]

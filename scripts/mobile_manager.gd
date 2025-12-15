@@ -67,7 +67,7 @@ func _process(_delta: float) -> void:
 			build_zone.current_gate = null
 			return
 		
-		print(hold_timer.time_left)
+		#print(hold_timer.time_left)
 		if hold_timer.time_left:
 			pressed()
 		

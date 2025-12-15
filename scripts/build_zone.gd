@@ -27,8 +27,6 @@ var show_preview: bool = false
 
 @onready var save_manager: SaveManager = $"save manager"
 @onready var image_export_manager: ImageExportManager = $"image export manager"
-@onready var onscreen_output: Output = $OnscreenOutput
-
 
 func _ready() -> void:
 	highlight.hide()
