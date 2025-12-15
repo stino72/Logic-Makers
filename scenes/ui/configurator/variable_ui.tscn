@@ -127,8 +127,7 @@ alignment = 1
 max_length = 7
 context_menu_enabled = false
 emoji_menu_enabled = false
-virtual_keyboard_enabled = false
-virtual_keyboard_show_on_focus = false
+virtual_keyboard_type = 3
 
 [node name="Slider" type="HSlider" parent="background"]
 layout_mode = 1
@@ -158,6 +157,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [connection signal="toggled" from="background/Panel/pin button" to="." method="_on_pin_button_toggled"]
+[connection signal="focus_entered" from="background/LineEdit" to="." method="_on_line_edit_focus_entered"]
 [connection signal="focus_exited" from="background/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="background/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="background/LineEdit" to="." method="_on_line_edit_text_submitted"]

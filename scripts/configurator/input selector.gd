@@ -169,7 +169,6 @@ func _on_virtual_keyboard_text_changed(new_text: String) -> void:
 	if not waiting_for_input: 
 		return
 	var key_code: Key = OS.find_keycode_from_string(new_text[0].to_lower())
-	prints(new_text[0], new_text[0].to_lower(), key_code)
 	
 	DisplayServer.virtual_keyboard_hide()
 	if allowed_keys.has(key_code):

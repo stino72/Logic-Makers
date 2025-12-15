@@ -121,8 +121,6 @@ alignment = 1
 max_length = 7
 context_menu_enabled = false
 emoji_menu_enabled = false
-virtual_keyboard_enabled = false
-virtual_keyboard_show_on_focus = false
 
 [node name="Slider" type="HSlider" parent="VBoxContainer/delay slider/background"]
 layout_mode = 1
@@ -207,8 +205,6 @@ alignment = 1
 max_length = 7
 context_menu_enabled = false
 emoji_menu_enabled = false
-virtual_keyboard_enabled = false
-virtual_keyboard_show_on_focus = false
 
 [node name="Slider" type="HSlider" parent="VBoxContainer/Duration slider/background"]
 layout_mode = 1
@@ -296,8 +292,6 @@ max_length = 7
 editable = false
 context_menu_enabled = false
 emoji_menu_enabled = false
-virtual_keyboard_enabled = false
-virtual_keyboard_show_on_focus = false
 
 [node name="Slider" type="HSlider" parent="VBoxContainer/Pause slider/background"]
 layout_mode = 1

@@ -56,4 +56,5 @@ func clamp_caret(caret_colum: int, file_name: String) -> int:
 
 
 func _on_virtual_keyboard_text_entered(text: String) -> void:
+	#print(text)
 	virtual_keyboard_text_changed.emit(text)

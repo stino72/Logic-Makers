@@ -38,7 +38,11 @@ func get_pressed_element() -> Node:
 	var hover: Control = get_viewport().gui_get_hovered_control()
 	if hover:
 		return hover
-
+	
+	var focus_owner: Control = get_viewport().gui_get_focus_owner()
+	if focus_owner:
+		focus_owner.release_focus()
+	
 	var space_state: PhysicsDirectSpaceState2D = get_tree().root.get_world_2d().direct_space_state
 	var par: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
 	par.position = mouse_pos
@@ -69,7 +73,6 @@ func _process(_delta: float) -> void:
 			build_zone.current_gate = null
 			return
 		
-		#print(hold_timer.time_left)
 		if hold_timer.time_left:
 			pressed()
 		
