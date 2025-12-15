@@ -22,12 +22,11 @@ func _input(event: InputEvent) -> void:
 
 func _on_focus_entered() -> void:
 	Global.is_editing_text = true
-	print("focused")
-	DisplayServer.virtual_keyboard_show("text")
+	if Global.is_mobile:
+		DisplayServer.virtual_keyboard_show("text")
 
 
 func _on_focus_exited() -> void:
-	print("lost focus")
 	Global.is_editing_text = false
 
 

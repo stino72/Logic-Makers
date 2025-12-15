@@ -222,6 +222,7 @@ func place() -> void:
 	modulate = Color.WHITE
 	z_index = 10
 	line_group.show()
+	note_text.focus_mode = Control.FOCUS_ALL
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	area_2d.mouse_entered.connect(buildzone._on_logic_gate_mouse_entered.bind(self))
@@ -307,6 +308,7 @@ func pick_up() -> void:
 	remove_from_group("Logic gates")
 	z_index = 100
 	line_group.hide()
+	note_text.focus_mode = Control.FOCUS_NONE
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	area_2d.mouse_entered.disconnect(buildzone._on_logic_gate_mouse_entered)

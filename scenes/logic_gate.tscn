@@ -181,6 +181,7 @@ offset_left = 8.0
 offset_top = 8.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 0
 mouse_filter = 1
 theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_3rgqt")
