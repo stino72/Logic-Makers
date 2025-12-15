@@ -93,6 +93,8 @@ func _ready() -> void:
 		set_icon(default_keybind)
 	elif default_mouse_button:
 		print("e")
+	
+	Global.virtual_keyboard_text_changed.connect(_on_virtual_keyboard_text_changed)
 
 
 func _input(event: InputEvent) -> void:
@@ -100,7 +102,7 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event is InputEventKey:
-		if not event.is_pressed() or event.is_echo():
+		if not event.is_pressed() or event.is_echo() or Global.is_mobile:
 			return
 		
 		if allowed_keys.has(event.keycode):
@@ -159,3 +161,19 @@ func _on_button_pressed() -> void:
 	mouse_input_icon.hide()
 	waiting_for_input = true
 	button.disabled = true
+	if Global.is_mobile:
+		DisplayServer.virtual_keyboard_show("")
+
+
+func _on_virtual_keyboard_text_changed(new_text: String) -> void:
+	if not waiting_for_input: 
+		return
+	var key_code: Key = OS.find_keycode_from_string(new_text[0].to_lower())
+	prints(new_text[0], new_text[0].to_lower(), key_code)
+	
+	DisplayServer.virtual_keyboard_hide()
+	if allowed_keys.has(key_code):
+		set_icon(key_code)
+		waiting_for_input = false
+	else:
+		DisplayServer.virtual_keyboard_show("")
