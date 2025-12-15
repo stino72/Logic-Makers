@@ -3,6 +3,8 @@ extends TextEdit
 var overlapping: bool = false
 
 func _input(event: InputEvent) -> void:
+	if Global.is_mobile:
+		return
 	if not has_focus():
 		return
 	elif event is InputEventMouseMotion:
@@ -20,9 +22,12 @@ func _input(event: InputEvent) -> void:
 
 func _on_focus_entered() -> void:
 	Global.is_editing_text = true
+	print("focused")
+	DisplayServer.virtual_keyboard_show("text")
 
 
 func _on_focus_exited() -> void:
+	print("lost focus")
 	Global.is_editing_text = false
 
 
