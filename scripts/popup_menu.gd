@@ -53,7 +53,7 @@ const BLOCKS = {
 
 @export var editmode: bool = false
 
-var scale: float = 1
+var scale: float = 1 
 
 func _ready() -> void:
 	add_submenu_node_item("Boolean", $Boolean, 1)
@@ -87,15 +87,15 @@ func set_popup_size(popup_size: float) -> void:
 
 func toggle_menu() -> void:
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	buildzone.menus.close_all()
+	buildzone.menus.block_edit_menu.hide()
 	
-	position = position + Vector2i(get_mouse_position())
 	if not visible:
-		popup(Rect2i(position, Vector2i(int(200 * scale), 0)))
+		popup(Rect2i(get_tree().root.get_mouse_position(), Vector2i(int(200 * scale), 0)))
 		set_popup_size(scale)
-	else:
+	else: 
 		hide()
- 
+		set_position.call_deferred(Vector2i.ZERO) 
+
 
 func _on_index_pressed(index: int, menu: PopupMenu) -> void:
 	var key: String = menu.name + " " + menu.get_item_text(index)

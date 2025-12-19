@@ -27,16 +27,16 @@ func toggle_menu(gate: LogicGate) -> void:
 	set_item_checked(1, gate.show_configurator)
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	buildzone.menus.close_all()
-	
-	position = position + Vector2i(get_mouse_position())
+	buildzone.menus.block_menu.hide()
+
 	if not visible:
 		editing_gate = gate
-		popup(Rect2i(position, Vector2i(int(200 * scale), 0)))
+		popup(Rect2i(get_tree().root.get_mouse_position(), Vector2i(int(200 * scale), 0)))
 		set_popup_size(scale)
 		set_disabled(gate)
 	else:
 		hide()
+		set_position.call_deferred(Vector2i.ZERO) 
 
 
 func set_disabled(gate: LogicGate) -> void:
