@@ -14,8 +14,3 @@ func close_all() -> void:
 			continue
 		
 		i.hide()
-		
-		print("closed")
-		i.set_position.call_deferred(Vector2i.ZERO) 
-		await get_tree().process_frame
-		print(i.position)

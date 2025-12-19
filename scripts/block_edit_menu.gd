@@ -36,7 +36,6 @@ func toggle_menu(gate: LogicGate) -> void:
 		set_disabled(gate)
 	else:
 		hide()
-		set_position.call_deferred(Vector2i.ZERO) 
 
 
 func set_disabled(gate: LogicGate) -> void:

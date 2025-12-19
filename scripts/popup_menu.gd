@@ -94,7 +94,6 @@ func toggle_menu() -> void:
 		set_popup_size(scale)
 	else: 
 		hide()
-		set_position.call_deferred(Vector2i.ZERO) 
 
 
 func _on_index_pressed(index: int, menu: PopupMenu) -> void:
