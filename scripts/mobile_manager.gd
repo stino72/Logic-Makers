@@ -27,8 +27,6 @@ func _ready() -> void:
 		block_menu.scale = mobile_ui_size
 		block_edit_menu.scale = mobile_ui_size
 		
-		#DisplayServer.window_set_input_text_callback(Global._on_virtual_keyboard_text_entered)
-		
 		Global.is_mobile = true
 
 

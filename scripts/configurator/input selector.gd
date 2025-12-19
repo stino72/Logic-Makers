@@ -85,6 +85,7 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 @onready var mouse_input_icon: MouseInputIcon = $"Panel/VSplitContainer/Control2/mouse input icon"
 
 @onready var toggle: CheckButton = $Panel/VSplitContainer/Control/toggle
+@onready var mobile_input: LineEdit = $"mobile input"
 
 func _ready() -> void:
 	output_icon.texture = icon
@@ -94,7 +95,7 @@ func _ready() -> void:
 	elif default_mouse_button:
 		print("e")
 	
-	Global.virtual_keyboard_text_changed.connect(_on_virtual_keyboard_text_changed)
+	#Global.virtual_keyboard_text_changed.connect(_on_virtual_keyboard_text_changed)
 
 
 func _input(event: InputEvent) -> void:
@@ -162,7 +163,16 @@ func _on_button_pressed() -> void:
 	waiting_for_input = true
 	button.disabled = true
 	if Global.is_mobile:
-		DisplayServer.virtual_keyboard_show("")
+		mobile_input.text = ""
+		mobile_input.grab_focus.call_deferred()
+
+
+func _process(_delta: float) -> void:
+	if not Global.is_mobile or not waiting_for_input:
+		return
+	
+	if mobile_input.text != "":
+		_on_virtual_keyboard_text_changed(mobile_input.text)
 
 
 func _on_virtual_keyboard_text_changed(new_text: String) -> void:
@@ -175,4 +185,5 @@ func _on_virtual_keyboard_text_changed(new_text: String) -> void:
 		set_icon(key_code)
 		waiting_for_input = false
 	else:
-		DisplayServer.virtual_keyboard_show("")
+		mobile_input.text = ""
+		DisplayServer.virtual_keyboard_show.call_deferred("")

@@ -2,8 +2,6 @@ extends Node
 
 signal preview_changed(preview: bool)
 
-signal virtual_keyboard_text_changed(new_text: String)
-
 var is_preview: bool = false
 
 var is_editing_text: bool = false
@@ -53,8 +51,3 @@ func clamp_caret(caret_colum: int, file_name: String) -> int:
 	var l: int = file_name.get_extension().length() + 1
 	
 	return clampi(caret_colum, 0, file_name.length() - l)
-
-
-func _on_virtual_keyboard_text_entered(text: String) -> void:
-	#print(text)
-	virtual_keyboard_text_changed.emit(text)

@@ -22,8 +22,6 @@ func _input(event: InputEvent) -> void:
 
 func _on_focus_entered() -> void:
 	Global.is_editing_text = true
-	if Global.is_mobile:
-		DisplayServer.virtual_keyboard_show("text")
 
 
 func _on_focus_exited() -> void:

@@ -36,8 +36,6 @@ func _ready() -> void:
 	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
 	line_edit.text = prefix % default_value
 	
-	Global.virtual_keyboard_text_changed.connect(_on_line_edit_text_changed)
-	
 	if is_delay:
 		return
 	
@@ -49,9 +47,6 @@ func _ready() -> void:
 func _on_line_edit_text_changed(new_text: String) -> void:
 	if not line_edit.has_focus():
 		return
-	
-	if Global.is_mobile:
-		line_edit.text = new_text
 	
 	if new_text.is_empty():
 		last_valid_text = ""
@@ -86,10 +81,14 @@ func _on_slider_value_changed(value: float) -> void:
 
 func _on_line_edit_focus_entered() -> void:
 	line_edit.set_caret_column(line_edit.text.length())
+	if Global.is_mobile:
+		line_edit.caret_force_displayed = true
 
 
 func _on_line_edit_focus_exited() -> void:
 	_on_line_edit_text_submitted(line_edit.text)
+	if Global.is_mobile:
+		line_edit.caret_force_displayed = false
 
 
 func _on_preview_changed(preview: bool) -> void:

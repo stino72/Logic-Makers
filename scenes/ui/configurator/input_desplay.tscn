@@ -250,5 +250,11 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.667, 1.667)
 
+[node name="mobile input" type="LineEdit" parent="."]
+layout_mode = 0
+offset_right = 71.9375
+offset_bottom = 25.0
+scale = Vector2(1e-05, 1e-05)
+
 [connection signal="pressed" from="Panel/VSplitContainer/Control2/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Panel/VSplitContainer/Control2/reset button" to="." method="_on_reset_button_pressed"]

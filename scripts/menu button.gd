@@ -53,6 +53,8 @@ func _on_close_button_pressed() -> void:
 
 func _on_mouse_entered() -> void:
 	overlapping_button = true
+	if Global.is_mobile:
+		return
 	panel.show()
 
 
