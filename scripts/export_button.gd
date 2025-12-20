@@ -13,7 +13,6 @@ var last_text_mobile: String = ""
 @onready var location_edit: LineEdit = $"menu/app layout/VBoxContainer/location edit"
 
 #@onready var name_edit: LineEdit = $"menu/save button/VBoxContainer/name edit"
-@onready var slider: HSlider = $"menu/app layout/VBoxContainer/scale slider/background/Slider"
 @onready var info_label: Label = $"menu/app layout/VBoxContainer/info label"
 @onready var export_button: Button = $"menu/app layout/VBoxContainer/export button"
 
@@ -27,7 +26,7 @@ func _ready() -> void:
 		location_edit.editable = true
 		selected_name = location_edit.text
 		location_button.hide()
-		menu.size.y = 216
+		menu.size.y = 164
 	else:
 		location_edit.text = "Select Path"
 
@@ -50,9 +49,9 @@ func _on_save_button_pressed() -> void:
 		return
 	
 	if OS.get_name() == "Web":
-		buildzone.image_export_manager.export_image_web(selected_name, slider.value)
+		buildzone.image_export_manager.export_image_web(selected_name)
 	else:
-		buildzone.image_export_manager.export_image_app(selected_path + "/" + selected_name, slider.value)
+		buildzone.image_export_manager.export_image_app(selected_path + "/" + selected_name)
 
 
 func _on_location_button_pressed() -> void:

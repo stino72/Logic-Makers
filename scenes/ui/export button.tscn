@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bbkouikdnpfwv"]
+[gd_scene load_steps=24 format=3 uid="uid://bbkouikdnpfwv"]
 
 [ext_resource type="Texture2D" uid="uid://bxnd3tk77upfd" path="res://textures/theme/export icon.png" id="1_3sgyg"]
 [ext_resource type="Script" uid="uid://js6vr17l3a5b" path="res://scripts/export_button.gd" id="1_cy14s"]
@@ -7,9 +7,7 @@
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="5_143ns"]
 [ext_resource type="Texture2D" uid="uid://rp0hnf76g4m1" path="res://textures/theme/cross.png" id="6_30ouc"]
 [ext_resource type="Script" uid="uid://cd263plxfetcr" path="res://scripts/configurator/close_button.gd" id="7_uk2b1"]
-[ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="8_3sgyg"]
 [ext_resource type="Shader" uid="uid://x2ex4h2rn1g" path="res://shaders/I am lazy.gdshader" id="8_k27ab"]
-[ext_resource type="Script" uid="uid://csqalmv37rgxu" path="res://scripts/configurator/slider.gd" id="9_n2nl6"]
 [ext_resource type="Texture2D" uid="uid://dxpbu5xa5jke6" path="res://textures/line long.png" id="9_w2yjl"]
 [ext_resource type="Texture2D" uid="uid://do0lujjui7lfe" path="res://textures/theme/select.png" id="10_pmp5h"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="11_8d8um"]
@@ -94,36 +92,6 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3sgyg"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.043500006, 0.08609998, 0.15, 0.60784316)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2nl6"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.043137256, 0.08627451, 0.14901961, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uk2b1"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-corner_detail = 5
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_k27ab"]
-color = Color(0.2901961, 0.36078432, 0.47058824, 1)
-grow_begin = 0.0
-grow_end = 0.0
-thickness = 4
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ouwjl"]
 shader = ExtResource("8_k27ab")
 
@@ -156,13 +124,12 @@ menu = NodePath("menu")
 close_button = NodePath("menu/close button")
 
 [node name="menu" type="NinePatchRect" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_right = 232.0
-offset_bottom = 248.0
+offset_bottom = 200.0
 grow_vertical = 0
 mouse_filter = 0
 texture = ExtResource("4_n2nl6")
@@ -272,103 +239,6 @@ patch_margin_top = 8
 patch_margin_right = 8
 patch_margin_bottom = 8
 
-[node name="scale slider" type="Control" parent="menu/app layout/VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
-custom_minimum_size = Vector2(176, 46)
-layout_mode = 2
-mouse_filter = 1
-script = ExtResource("8_3sgyg")
-name_label = NodePath("background/Panel/name Label")
-line_edit = NodePath("background/LineEdit")
-slider = NodePath("background/Slider")
-min_value = 1.0
-max_value = 2.0
-default_value = 2.0
-high_precision_slider = true
-variable_name = "Image Scale"
-is_delay = true
-
-[node name="background" type="Panel" parent="menu/app layout/VBoxContainer/scale slider"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 32.0
-grow_horizontal = 2
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_3sgyg")
-
-[node name="Panel" type="Panel" parent="menu/app layout/VBoxContainer/scale slider/background"]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 108.0
-grow_vertical = 2
-mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_n2nl6")
-
-[node name="name Label" type="Label" parent="menu/app layout/VBoxContainer/scale slider/background/Panel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-theme_override_fonts/font = ExtResource("5_143ns")
-text = "Image Scale"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="LineEdit" type="LineEdit" parent="menu/app layout/VBoxContainer/scale slider/background"]
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -108.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_filter = 1
-theme_override_fonts/font = ExtResource("5_143ns")
-theme_override_styles/normal = SubResource("StyleBoxFlat_uk2b1")
-text = "10000"
-alignment = 1
-max_length = 7
-context_menu_enabled = false
-emoji_menu_enabled = false
-virtual_keyboard_enabled = false
-virtual_keyboard_show_on_focus = false
-
-[node name="Slider" type="HSlider" parent="menu/app layout/VBoxContainer/scale slider/background"]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = -4.0
-offset_right = -4.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 1
-theme_override_styles/slider = SubResource("StyleBoxLine_k27ab")
-step = 0.1
-value = 30.0
-scrollable = false
-script = ExtResource("9_n2nl6")
-
-[node name="select" parent="menu/app layout/VBoxContainer/scale slider/background/Slider" instance=ExtResource("11_8d8um")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -1.0
-offset_right = 4.0
-offset_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="TextureRect" type="TextureRect" parent="menu/app layout/VBoxContainer"]
 material = SubResource("ShaderMaterial_ouwjl")
 layout_mode = 2
@@ -469,12 +339,6 @@ vertical_alignment = 1
 [connection signal="text_changed" from="menu/app layout/VBoxContainer/location edit" to="." method="_on_location_edit_text_changed"]
 [connection signal="text_submitted" from="menu/app layout/VBoxContainer/location edit" to="." method="_on_location_edit_text_submitted"]
 [connection signal="pressed" from="menu/app layout/VBoxContainer/location button" to="." method="_on_location_button_pressed"]
-[connection signal="focus_exited" from="menu/app layout/VBoxContainer/scale slider/background/LineEdit" to="menu/app layout/VBoxContainer/scale slider" method="_on_line_edit_focus_exited"]
-[connection signal="text_changed" from="menu/app layout/VBoxContainer/scale slider/background/LineEdit" to="menu/app layout/VBoxContainer/scale slider" method="_on_line_edit_text_changed"]
-[connection signal="text_submitted" from="menu/app layout/VBoxContainer/scale slider/background/LineEdit" to="menu/app layout/VBoxContainer/scale slider" method="_on_line_edit_text_submitted"]
-[connection signal="drag_ended" from="menu/app layout/VBoxContainer/scale slider/background/Slider" to="menu/app layout/VBoxContainer/scale slider/background/Slider" method="_on_drag_ended"]
-[connection signal="drag_started" from="menu/app layout/VBoxContainer/scale slider/background/Slider" to="menu/app layout/VBoxContainer/scale slider/background/Slider" method="_on_drag_started"]
-[connection signal="value_changed" from="menu/app layout/VBoxContainer/scale slider/background/Slider" to="menu/app layout/VBoxContainer/scale slider" method="_on_slider_value_changed"]
 [connection signal="pressed" from="menu/app layout/VBoxContainer/export button" to="." method="_on_save_button_pressed"]
 
 [editable path="select"]

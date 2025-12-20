@@ -1,6 +1,8 @@
 class_name ImageExportManager
 extends Node
 
+const IMAGE_SCALE = 2
+
 const DEBUG_ICON = preload("uid://boucn6xfouoo6")
 
 @export var padding: float = 25
@@ -12,20 +14,20 @@ var image: Image
 
 @onready var build_zone: BuildZone = $".."
 
-func export_image_web(file_name: String, scale: float) -> void:
-	await get_image(scale)
+func export_image_web(file_name: String) -> void:
+	await get_image()
 	
 	var data: PackedByteArray = image.save_png_to_buffer()
 	JavaScriptBridge.download_buffer(data, file_name, "image/png")
 
 
-func export_image_app(path: String, scale: float) -> void:
-	await get_image(scale)
+func export_image_app(path: String) -> void:
+	await get_image()
 	image.save_png(path)
 	image = null
 
 
-func get_image(scale: float) -> void:
+func get_image() -> void:
 	if build_zone.logic_gate_group.get_child_count() == 0:
 		return
 	
@@ -52,8 +54,8 @@ func get_image(scale: float) -> void:
 	
 	var root: Window = get_tree().root
 	var screen_size: Vector2 = root.size
-	root.size = rect.size * scale
-	root.content_scale_factor = scale
+	root.size = rect.size * IMAGE_SCALE
+	root.content_scale_factor = IMAGE_SCALE
 	
 	var cam_pos: Vector2 = camera.global_position
 	var cam_zoom: Vector2 = camera.zoom
