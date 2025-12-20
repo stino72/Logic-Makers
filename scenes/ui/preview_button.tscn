@@ -1,0 +1,98 @@
+[gd_scene load_steps=8 format=3 uid="uid://dfks1gt22t3h8"]
+
+[ext_resource type="Texture2D" uid="uid://dkwiyfpvn7ulp" path="res://textures/theme/preview icon.png" id="1_bfwuv"]
+[ext_resource type="Script" uid="uid://bk4bputba13qq" path="res://scripts/preview_button.gd" id="2_bfwuv"]
+[ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="3_4gmmi"]
+[ext_resource type="Texture2D" uid="uid://lsj4xclryxby" path="res://textures/theme/ui select.png" id="4_w2yct"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v55e5"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2gm7"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrlc4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.011200001, 0.03276001, 0.07, 0.5921569)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
+
+[node name="preview button" type="Button" node_paths=PackedStringArray("panel")]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_colors/icon_pressed_color = Color(0.078431375, 0.15294118, 0.23921569, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.078431375, 0.15294118, 0.23921569, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_v55e5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g2gm7")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_v55e5")
+toggle_mode = true
+icon = ExtResource("1_bfwuv")
+script = ExtResource("2_bfwuv")
+panel = NodePath("Panel")
+metadata/_custom_type_script = "uid://ding2kjlr1678"
+
+[node name="select" parent="." instance=ExtResource("3_4gmmi")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="icon" parent="select" index="0"]
+texture = ExtResource("4_w2yct")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -82.0
+offset_top = 8.0
+offset_right = 82.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrlc4")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = "Toggle Preview [F1]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]
+
+[editable path="select"]

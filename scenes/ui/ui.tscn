@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d2l4821trop8f"]
+[gd_scene load_steps=13 format=3 uid="uid://d2l4821trop8f"]
 
 [ext_resource type="Script" uid="uid://bymbh8j4188id" path="res://scripts/ui.gd" id="1_g5kmx"]
 [ext_resource type="PackedScene" uid="uid://dhd2mflcjtqws" path="res://scenes/ui/save button.tscn" id="1_u7n8c"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://i513tpjcc8vq" path="res://scenes/ui/clear_button.tscn" id="5_0dwhk"]
 [ext_resource type="Texture2D" uid="uid://cbql3rvllg01f" path="res://textures/theme/spacer line.png" id="5_7vp6q"]
 [ext_resource type="PackedScene" uid="uid://de0xlcwnan635" path="res://scenes/ui/help button.tscn" id="6_pfayw"]
+[ext_resource type="PackedScene" uid="uid://dfks1gt22t3h8" path="res://scenes/ui/preview_button.tscn" id="6_uegxj"]
 [ext_resource type="Texture2D" uid="uid://db7p358g50x78" path="res://textures/theme/empty.png" id="8_jcn1r"]
 
 [sub_resource type="Animation" id="Animation_uegxj"]
@@ -78,6 +79,13 @@ layout_mode = 2
 layout_mode = 2
 texture = ExtResource("5_7vp6q")
 
+[node name="preview button" parent="Control/HBoxContainer" instance=ExtResource("6_uegxj")]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_7vp6q")
+
 [node name="clear button" parent="Control/HBoxContainer" instance=ExtResource("5_0dwhk")]
 layout_mode = 2
 
@@ -87,8 +95,8 @@ layout_mode = 2
 [node name="Sprite2D" type="Sprite2D" parent="Control"]
 modulate = Color(0.07092724, 0.11867834, 0.1732451, 1)
 show_behind_parent = true
-position = Vector2(177, 24.000002)
-scale = Vector2(17.648924, 3.3101337)
+position = Vector2(205.89891, 24.000002)
+scale = Vector2(21.261288, 3.3101337)
 skew = 0.43633232
 texture = ExtResource("8_jcn1r")
 
