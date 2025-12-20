@@ -138,6 +138,9 @@ func set_icon(key) -> void:
 	
 	await get_tree().process_frame
 	button.disabled = false
+	
+	await get_tree().process_frame
+	Global.is_editing_text = false
 
 
 func is_default() -> bool:
@@ -154,6 +157,7 @@ func _on_reset_button_pressed() -> void:
 	current_key_is_mouse = false
 	input_icon.hide()
 	mouse_input_icon.hide()
+	Global.is_editing_text = false
 
 
 func _on_button_pressed() -> void:
@@ -162,6 +166,7 @@ func _on_button_pressed() -> void:
 	mouse_input_icon.hide()
 	waiting_for_input = true
 	button.disabled = true
+	Global.is_editing_text = true
 	if Global.is_mobile:
 		mobile_input.text = ""
 		mobile_input.grab_focus.call_deferred()
