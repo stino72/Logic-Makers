@@ -2,6 +2,9 @@ extends Node
 
 signal preview_changed(preview: bool)
 
+@warning_ignore("unused_signal") # <- it is used just not here (its here so other nodes can easily acces it)
+signal mobile_set(mobile: bool)
+
 var is_preview: bool = false
 
 var is_editing_text: bool = false

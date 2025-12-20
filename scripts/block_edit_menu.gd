@@ -9,13 +9,23 @@ func _ready() -> void:
 	add_submenu_node_item("Change Type", $"block menu", 5)
 	add_submenu_node_item("Change Color", $"Color menu", 6)
 	add_separator("", 7)
-	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
-	add_item("Move", 8, KEY_MASK_CTRL | KEY_X)
+	add_item("Move", 8)
 	add_separator("", 9)
-	add_item("Delete", 10, KEY_DELETE)
+	add_item("Delete", 10)
+	
+	Global.mobile_set.connect(_on_mobile_set)
+
+
+func _on_mobile_set(mobile: bool) -> void:
+	if mobile == true:
+		return
 	
 	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
 	set_item_accelerator(1, KEY_MASK_CTRL | KEY_E)
+	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
+	set_item_accelerator(8, KEY_MASK_CTRL | KEY_X)
+	set_item_accelerator(10, KEY_DELETE)
+
 
 func set_popup_size(popup_size: float) -> void:
 	content_scale_factor = popup_size

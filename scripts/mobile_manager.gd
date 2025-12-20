@@ -28,7 +28,8 @@ func _ready() -> void:
 		block_edit_menu.scale = mobile_ui_size
 		
 		Global.is_mobile = true
-
+	
+	Global.mobile_set.emit(Global.is_mobile)
 
 func get_pressed_element() -> Node:
 	var mouse_pos = owner.get_global_mouse_position()
