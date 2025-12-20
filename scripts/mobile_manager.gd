@@ -36,7 +36,8 @@ func get_pressed_element() -> Node:
 	
 	var hover: Control = get_viewport().gui_get_hovered_control()
 	if hover:
-		return hover
+		if not hover.is_in_group("mobile pressed ignore"):
+			return hover
 	
 	var focus_owner: Control = get_viewport().gui_get_focus_owner()
 	if focus_owner:
@@ -47,6 +48,8 @@ func get_pressed_element() -> Node:
 	par.position = mouse_pos
 	par.collide_with_areas = true
 	var result: Array[Dictionary] = space_state.intersect_point(par, 3)
+	
+	print(result)
 	
 	if not result:
 		return null
@@ -100,18 +103,14 @@ func held_down() -> void:
 		new_gate()
 	elif pressed_item is LineConnection:
 		delete_connection(pressed_item)
-	elif pressed_item is LogicGate or pressed_item.owner is LogicGate:
-		configure_gate()
+	elif pressed_item is LogicGate:
+		build_zone.block_edit_menu.toggle_menu(pressed_item)
 
 
 func new_gate() -> void:
 	if build_zone.current_gate == null and not build_zone.line_start and not Global.is_editing_text:
 		build_zone.highlight.hide()
 		build_zone.block_menu.toggle_menu()
-
-
-func configure_gate() -> void:
-	build_zone.block_edit_menu.toggle_menu(build_zone.over_lapping_gate)
 
 
 func delete_connection(connection: LineConnection) -> void:

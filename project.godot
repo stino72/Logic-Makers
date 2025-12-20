@@ -36,6 +36,7 @@ version_control/autoload_on_startup=true
 "Connection line"=""
 "size markers"=""
 "sub viewports"=""
+"mobile pressed ignore"=""
 
 [gui]
 

@@ -142,7 +142,7 @@ offset_top = 0.0
 offset_bottom = 100.0
 logic_gate = NodePath("..")
 
-[node name="note panel" type="Panel" parent="."]
+[node name="note panel" type="Panel" parent="." groups=["mobile pressed ignore"]]
 visible = false
 offset_left = -128.0
 offset_top = -48.0
@@ -151,7 +151,7 @@ offset_bottom = 64.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0cgve")
 
-[node name="Panel2" type="Panel" parent="note panel"]
+[node name="Panel2" type="Panel" parent="note panel" groups=["mobile pressed ignore"]]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -159,7 +159,7 @@ offset_top = -16.0
 offset_bottom = 8.0
 grow_horizontal = 2
 
-[node name="note name" type="RichTextLabel" parent="note panel/Panel2"]
+[node name="note name" type="RichTextLabel" parent="note panel/Panel2" groups=["mobile pressed ignore"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
