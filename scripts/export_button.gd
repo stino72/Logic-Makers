@@ -8,6 +8,8 @@ const VALID_FILE_NAME = "File name is valid"
 var selected_path: String = ""
 var selected_name: String = ""
 
+var last_text_mobile: String = ""
+
 @onready var location_edit: LineEdit = $"menu/app layout/VBoxContainer/location edit"
 
 #@onready var name_edit: LineEdit = $"menu/save button/VBoxContainer/name edit"
@@ -32,6 +34,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	location_edit.caret_column = Global.clamp_caret(location_edit.caret_column, location_edit.text)
+	if Global.is_mobile and menu.visible:
+		if location_edit.text != last_text_mobile:
+			_on_location_edit_text_changed(location_edit.text)
+			last_text_mobile = location_edit.text
 
 
 func _on_toggled(_toggled_on: bool) -> void:
@@ -111,10 +117,15 @@ func _on_location_edit_text_changed(new_text: String) -> void:
 
 func _on_location_edit_focus_entered() -> void:
 	Global.is_editing_text = true
+	if Global.is_mobile:
+		location_edit.caret_force_displayed = true
+		location_edit.caret_column = location_edit.text.length() - 4
 
 
 func _on_location_edit_focus_exited() -> void:
 	Global.is_editing_text = false
+	if Global.is_mobile:
+		location_edit.caret_force_displayed = false
 
 
 func _on_location_edit_text_submitted(_new_text: String) -> void:
