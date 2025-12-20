@@ -128,6 +128,7 @@ max_length = 7
 context_menu_enabled = false
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
+caret_blink = true
 
 [node name="Slider" type="HSlider" parent="background"]
 layout_mode = 1

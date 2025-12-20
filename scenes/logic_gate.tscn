@@ -191,6 +191,7 @@ context_menu_enabled = false
 emoji_menu_enabled = false
 wrap_mode = 1
 scroll_fit_content_height = true
+caret_blink = true
 caret_multiple = false
 script = ExtResource("6_p316v")
 

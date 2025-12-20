@@ -5,6 +5,8 @@ const INVALID_CHAR_MESSAGE = "File name has invalid characters"
 const NOTHING_TO_SAVE_MESSAGE = "Nothing to Save"
 const VALID_FILE_NAME = "File name is valid"
 
+var last_text_mobile: String = ""
+
 @onready var line_edit: LineEdit = $"menu/save button/VBoxContainer/LineEdit"
 @onready var info_label: Label = $"menu/save button/VBoxContainer/info label"
 @onready var save_button: Button = $"menu/save button/VBoxContainer/save button"
@@ -15,6 +17,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	line_edit.caret_column = Global.clamp_caret(line_edit.caret_column, line_edit.text)
+	if Global.is_mobile and menu.visible:
+		if line_edit.text != last_text_mobile:
+			_on_line_edit_text_changed(line_edit.text)
+			last_text_mobile = line_edit.text
 
 
 func _on_toggled(_toggled_on: bool) -> void:
@@ -44,7 +50,8 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 	new_text = Global.add_extension(new_text, "json")
 	line_edit.text = new_text
 	line_edit.caret_column = Global.clamp_caret(caret_pos, new_text)
-	is_file_name_valid(new_text)
+	if is_file_name_valid(new_text):
+		Global.loaded_file_name = line_edit.text
 
 
 func is_file_name_valid(file_name: String) -> bool:
@@ -119,7 +126,12 @@ func _on_line_edit_text_submitted(_new_text: String) -> void:
 
 func _on_line_edit_focus_exited() -> void:
 	Global.is_editing_text = false
+	if Global.is_mobile:
+		line_edit.caret_force_displayed = false
 
 
 func _on_line_edit_focus_entered() -> void:
 	Global.is_editing_text = true
+	if Global.is_mobile:
+		line_edit.caret_force_displayed = true
+		line_edit.caret_column = line_edit.text.length() - 5
