@@ -52,9 +52,16 @@ func get_pressed_element() -> Node:
 		return null
 	
 	for hit in result: 
-		if hit.collider.owner is LogicGate or hit.collider is LogicGate and not hit.collider is LineConnection:
+		if hit.collider.owner is LogicGate:
 			return hit.collider.owner
-	return result[0].collider.owner
+	
+	for hit in result:
+		if hit.collider.owner is LineConnection: 
+			if hit.collider.owner.disabled:
+				continue
+			return hit.collider.owner
+	
+	return null
 
 
 func _process(_delta: float) -> void:
