@@ -66,7 +66,7 @@ func get_pressed_element() -> Node:
 
 
 func _process(_delta: float) -> void:
-	if not Global.is_mobile == true:
+	if not Global.is_mobile == true or Global.is_preview:
 		return
 	
 	if Input.is_action_just_pressed("mobile press"):

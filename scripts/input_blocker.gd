@@ -1,8 +1,7 @@
 extends Control
 
-
 func _ready() -> void:
-	Global.preview_changed.connect(_on_preview_changed)
+	#Global.preview_changed.connect(_on_preview_changed)
 	visible = Global.is_preview
 
 

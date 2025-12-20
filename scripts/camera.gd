@@ -1,3 +1,4 @@
+class_name Camera
 extends Camera2D
 
 @export var pan_speed_pc: float = -5
@@ -10,7 +11,6 @@ extends Camera2D
 @export var max_zoom_pc = 1
 @export var max_zoom_Mobile = 2
 
-@onready var input_blocker: Control = $"../input blocker"
 @onready var build_zone: BuildZone = $".."
 
 @onready var mobile_manager: MobileManager = $"../Mobile manager"
@@ -51,10 +51,8 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("pickup"):
 		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
-		input_blocker.mouse_default_cursor_shape = Control.CURSOR_DRAG
 	if Input.is_action_just_released("pickup"):
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-		input_blocker.mouse_default_cursor_shape = Control.CURSOR_ARROW
 	
 	if Input.is_action_just_released("zoom in"):
 		zoom_camera(zoom_speed_pc)
