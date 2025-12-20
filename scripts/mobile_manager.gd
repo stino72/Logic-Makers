@@ -49,8 +49,6 @@ func get_pressed_element() -> Node:
 	par.collide_with_areas = true
 	var result: Array[Dictionary] = space_state.intersect_point(par, 3)
 	
-	print(result)
-	
 	if not result:
 		return null
 	

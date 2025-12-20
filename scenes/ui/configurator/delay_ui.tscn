@@ -322,12 +322,14 @@ offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[connection signal="focus_entered" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_focus_entered"]
 [connection signal="focus_exited" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_text_submitted"]
 [connection signal="drag_ended" from="VBoxContainer/delay slider/background/Slider" to="VBoxContainer/delay slider/background/Slider" method="_on_drag_ended"]
 [connection signal="drag_started" from="VBoxContainer/delay slider/background/Slider" to="VBoxContainer/delay slider/background/Slider" method="_on_drag_started"]
 [connection signal="value_changed" from="VBoxContainer/delay slider/background/Slider" to="VBoxContainer/delay slider" method="_on_slider_value_changed"]
+[connection signal="focus_entered" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_focus_entered"]
 [connection signal="focus_exited" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_text_submitted"]
@@ -335,6 +337,7 @@ grow_vertical = 2
 [connection signal="drag_started" from="VBoxContainer/Duration slider/background/Slider" to="VBoxContainer/Duration slider/background/Slider" method="_on_drag_started"]
 [connection signal="value_changed" from="VBoxContainer/Duration slider/background/Slider" to="." method="_on_slider_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/Duration slider/background/Slider" to="VBoxContainer/Duration slider" method="_on_slider_value_changed"]
+[connection signal="focus_entered" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_focus_entered"]
 [connection signal="focus_exited" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_text_submitted"]

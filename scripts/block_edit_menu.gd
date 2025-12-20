@@ -57,8 +57,6 @@ func set_disabled(gate: LogicGate) -> void:
 
 
 func _on_index_pressed(index: int) -> void:
-	print(index)
-	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	
 	match index:
@@ -82,8 +80,6 @@ func _on_index_pressed(index: int) -> void:
 			buildzone.current_gate = editing_gate
 			
 		10: # delete
-			print("delete")
-			
 			editing_gate.delete()
 			
 			buildzone.highlight.hide()
