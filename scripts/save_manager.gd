@@ -68,7 +68,8 @@ const FILES = [
 	"Generic/Output.tres",
 	"Generic/Note.tres",
 	"Generic/Comment.tres",
-	"logic gates/Other/hue panel.tres"
+	"logic gates/Other/hue panel.tres",
+	"logic gates/mechanical/hinge.tres",
 ]
 
 @onready var build_zone: BuildZone = $".."
