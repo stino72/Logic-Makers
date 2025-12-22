@@ -171,11 +171,10 @@ func setup_configure() -> void:
 		configurator.container.add_child(input, true)
 		input.input_negative.visible = true if logic_gate_data.input_count == 2 else false
 		input.input_positive.default_keybind = logic_gate_data.default_input_positive
-		input.input_positive.set_icon(logic_gate_data.default_input_positive)
 		input.input_negative.default_keybind = logic_gate_data.default_input_negative
-		input.input_negative.set_icon(logic_gate_data.default_input_negative)
+		input.update_icons()
 	
-	for i: VariableSettings in logic_gate_data.variables:
+	for i: VariableSettings in logic_gate_data.variables: 
 		var variable: VariableUI = VARIABLE_UI.instantiate()
 		variable.variable_name = i.variable_name
 		variable.default_value = i.default_value

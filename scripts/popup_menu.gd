@@ -45,6 +45,7 @@ const BLOCKS = {
 	"Sensors Angle Sensor": preload("uid://dyqyx835a7jw2"),
 	"Sensors Compass Sensor": preload("uid://bvsccp8reyjtu"),
 	"Sensors Gravity Sensor": preload("uid://cmetqfike2jgs"),
+	"Mechanical Steering Hinge": preload("uid://dvbqjsj48a0sq"),
 	"Generic Input": preload("uid://dqain7d7711fw"),
 	"Generic Ouput": preload("uid://dr55lla3iaf5m"),
 	"Generic Note": preload("uid://bydo412jgdddr"),
@@ -63,8 +64,9 @@ func _ready() -> void:
 	add_submenu_node_item("Aggregate", $Aggregate, 5)
 	add_submenu_node_item("Other", $Other, 6)
 	add_separator("", 7)
-	add_submenu_node_item("Sensors", $Sensors, 6)
-	add_submenu_node_item("Generic", $Generic, 7)
+	add_submenu_node_item("Sensors", $Sensors, 8)
+	add_submenu_node_item("Mechanical", $Mechanical, 9)
+	add_submenu_node_item("Generic", $Generic, 10)
 	
 	for i: PopupMenu in get_children():
 		i.index_pressed.connect(_on_index_pressed.bind(i))

@@ -32,6 +32,7 @@ var text_override: Dictionary[Key, String] = {
 @onready var label: RichTextLabel = %Label
 
 func set_key(new_key: Key) -> void:
+	print(new_key)
 	if text_override.has(new_key):
 		label.text = "[b]" + text_override[new_key]
 	else:
@@ -41,6 +42,8 @@ func set_key(new_key: Key) -> void:
 	if size_override.has(new_key):
 		size.x = size_override[new_key]
 	else:
-		size.x = 24
+		size.x = 24 
 	
 	position.x = default_pos + 12 - size.x / 2
+	
+	prints(position.x, default_pos, size.x)

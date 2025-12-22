@@ -90,10 +90,6 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 func _ready() -> void:
 	output_icon.texture = icon
 	input_name_label.text = input_name
-	if default_keybind:
-		set_icon(default_keybind)
-	elif default_mouse_button:
-		print("e")
 	
 	#Global.virtual_keyboard_text_changed.connect(_on_virtual_keyboard_text_changed)
 

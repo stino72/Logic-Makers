@@ -16,3 +16,12 @@ func _on_preview_changed(perview: bool) -> void:
 		hide()
 	else:
 		show()
+
+
+func update_icons() -> void:
+	await get_tree().process_frame
+	var config: Configurator = get_parent().get_parent()
+	config.show()
+	input_negative.set_icon(input_negative.default_keybind)
+	input_positive.set_icon(input_positive.default_keybind)
+	config.hide.call_deferred()

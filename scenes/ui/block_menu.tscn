@@ -145,6 +145,13 @@ item_4/id = 4
 item_5/text = "Gravity Sensor"
 item_5/id = 5
 
+[node name="Mechanical" type="PopupMenu" parent="." groups=["sub viewports"]]
+content_scale_stretch = 1
+theme_override_constants/item_start_padding = 12
+item_count = 1
+item_0/text = "Steering Hinge"
+item_0/id = 0
+
 [node name="Generic" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
