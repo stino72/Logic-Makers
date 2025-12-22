@@ -30,7 +30,7 @@ var pinned: bool = false
 @onready var marker_br: SizeMarker = $"buttom snap/br"
 
 func _ready() -> void:
-	update_line()
+	update_line.call_deferred()
 	
 	Global.preview_changed.connect(_on_preview_changed)
 
