@@ -94,6 +94,11 @@ func _ready() -> void:
 	#Global.virtual_keyboard_text_changed.connect(_on_virtual_keyboard_text_changed)
 
 
+func set_input_icon(new_icon: CompressedTexture2D, new_input_name: String) -> void:
+	output_icon.texture = new_icon
+	input_name_label.text = new_input_name
+
+
 func _input(event: InputEvent) -> void:
 	if not waiting_for_input:
 		return

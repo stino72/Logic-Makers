@@ -1,6 +1,8 @@
 class_name LogicGate
 extends Sprite2D
 
+const POWER_ICON = preload("uid://ydwi72obyabx")
+
 const INPUT_UI = preload("uid://8rohxm4sqc41")
 const VARIABLE_UI = preload("uid://bfdukp5p7n62o")
 const DELAY_UI = preload("uid://c12x4w7qes2e5")
@@ -169,7 +171,9 @@ func setup_configure() -> void:
 	if logic_gate_data.input_count > 0:
 		var input: InputUI = INPUT_UI.instantiate()
 		configurator.container.add_child(input, true)
-		input.input_negative.visible = true if logic_gate_data.input_count == 2 else false
+		if logic_gate_data.input_count != 2:
+			input.input_negative.hide()
+			input.input_positive.set_input_icon(POWER_ICON, "Power")
 		input.input_positive.default_keybind = logic_gate_data.default_input_positive
 		input.input_negative.default_keybind = logic_gate_data.default_input_negative
 		input.update_icons()
