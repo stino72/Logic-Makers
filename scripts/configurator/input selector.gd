@@ -121,10 +121,10 @@ func _input(event: InputEvent) -> void:
 
 
 func set_icon(key) -> void:
-	print(key)
+	#print(key)
 	if key == Key.KEY_NONE:
 		return
-	
+	 
 	current_key = key
 	button.text = ""
 	button.release_focus()

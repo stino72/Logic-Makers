@@ -315,6 +315,14 @@ func load_property(property: ConfigProperty, data: Dictionary) -> void:
 		return
 	
 	if property is InputUI:
+		await get_tree().process_frame
+		property.input_positive.input_icon.hide()
+		property.input_positive.mouse_input_icon.hide()
+		property.input_positive.button.text = InputDisplay.NULL_KEY_STRING
+		property.input_negative.input_icon.hide()
+		property.input_negative.mouse_input_icon.hide()
+		property.input_negative.button.text = InputDisplay.NULL_KEY_STRING
+		
 		var positive_data: Dictionary = data["p"]
 		property.input_positive.set_icon(positive_data["i"])
 		property.input_positive.toggle.button_pressed = bool(positive_data["t"])
