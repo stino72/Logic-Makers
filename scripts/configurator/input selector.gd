@@ -121,6 +121,7 @@ func _input(event: InputEvent) -> void:
 
 
 func set_icon(key) -> void:
+	print(key)
 	if key == Key.KEY_NONE:
 		return
 	

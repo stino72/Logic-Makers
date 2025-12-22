@@ -71,6 +71,7 @@ const FILES = [
 	"logic gates/Other/hue panel.tres",
 	"logic gates/mechanical/hinge.tres",
 	"logic gates/mechanical/servo.tres",
+	"logic gates/mechanical/piston.tres"
 ]
 
 @onready var build_zone: BuildZone = $".."
