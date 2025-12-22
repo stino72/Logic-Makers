@@ -73,7 +73,7 @@ func _process(_delta: float) -> void:
 		hold_timer.start()
 		hold_start_pos = owner.get_global_mouse_position()
 	if Input.is_action_just_released("mobile press"):
-		if build_zone.current_gate:
+		if build_zone.current_gate and not build_zone.current_gate.is_overlaping():
 			build_zone.current_gate.place()
 			build_zone.over_lapping_gate = build_zone.current_gate
 			build_zone.show_highlight()
