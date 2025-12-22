@@ -65,14 +65,13 @@ menu = NodePath("menu")
 close_button = NodePath("menu/close button")
 
 [node name="menu" type="NinePatchRect" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = -184.0
 offset_right = 48.0
-offset_bottom = 224.0
+offset_bottom = 288.0
 grow_vertical = 0
 mouse_filter = 0
 texture = ExtResource("3_krabu")
@@ -131,11 +130,14 @@ grow_vertical = 2
 theme_override_constants/line_separation = 0
 theme_override_constants/paragraph_separation = 6
 bbcode_enabled = true
-text = "[b][Hold][/b] New Gate.
+text = "[b][Hold background][/b] place New Gate.
 [b][Tab][/b] Place
-[b][Hold on A gate][/b] Edit gate
+[b][Hold gate][/b] Edit gate
+----------------------------------------------------------------
 [b][Tab connection][/b] Place Arrow
-[b][Hold on background][/b] Cancel Arrow placement
+[b][Hold connection][/b] Delete Arrow
+[b][Hold][/b] Cancel Arrow placement
+----------------------------------------------------------------
 [b][Swipe][/b] Move camera
 [b][Pinch][/b] Zoom camera"
 fit_content = true
