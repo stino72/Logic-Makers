@@ -49,7 +49,7 @@ const BLOCKS = {
 	"Mechanical Rotating Servo": preload("uid://d2aredftoj6yy"),
 	"Mechanical Piston": preload("uid://cf7adxjhv2d2b"),
 	"Generic Input": preload("uid://dqain7d7711fw"),
-	"Generic Ouput": preload("uid://dr55lla3iaf5m"),
+	"Generic Output": preload("uid://dr55lla3iaf5m"),
 	"Generic Note": preload("uid://bydo412jgdddr"),
 	"Generic Comment": preload("uid://n16b767hgwxs"),
 }
