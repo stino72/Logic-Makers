@@ -285,19 +285,16 @@ func load_logic_gate(data: Dictionary, version: int) -> void:
 		color = 53 if color == -1 else color
 		new_gate.set_color(Colors.TRAILMAKERS_COLORS[color])
 	
-	load_configuator_data(new_gate, data["o"], version)
+	load_configuator_data(new_gate, data["o"], data["d"], version)
 	
 	new_gate.note_text.text = data["t"]
 
 
-func load_configuator_data(gate: LogicGate, data: Dictionary, version: int) -> void:
+func load_configuator_data(gate: LogicGate, data: Dictionary, gate_id: int, version: int) -> void:
 	var configurator: Configurator = gate.configurator
 	configurator.position = Vector2(data["x"], data["y"])
 	gate.show_configurator = bool(data["s"])
 	configurator.update_line()
-	
-	if version != CURRECT_SAVE_VERSION:
-		pass
 	
 	var properties: Array = data["p"]
 	if configurator.container.get_child_count() != properties.size() and version == CURRECT_SAVE_VERSION:
@@ -315,10 +312,13 @@ func load_configuator_data(gate: LogicGate, data: Dictionary, version: int) -> v
 		if i is ConfigProperty:
 			if properties.size() <= data_index:
 				print("out of bounds, index: ", data_index)
-				return
+				break
 			
 			if await load_property(i, properties[data_index]) == true:
 				data_index += 1
+	
+	if version != CURRECT_SAVE_VERSION:
+		load_corrections(gate, data, gate_id, version)
 
 
 func load_property(property: ConfigProperty, data: Dictionary) -> bool:
@@ -358,6 +358,14 @@ func load_property(property: ConfigProperty, data: Dictionary) -> bool:
 		property.check_button.button_pressed = bool(data["s"])
 	
 	return true
+
+
+const HINGE_HOLD_PROPERTY_ID = 7
+func load_corrections(gate: LogicGate, data: Dictionary, gate_id: int, _version: int) -> void:
+	match FILES[gate_id]:
+		"logic gates/mechanical/hinge.tres":
+			if data["p"][HINGE_HOLD_PROPERTY_ID]["s"] == 1:
+				gate.configurator.container.get_children()[HINGE_HOLD_PROPERTY_ID].option_button.selected = 2
 
 
 func load_connection_line(data: Dictionary, _version: int) -> void:

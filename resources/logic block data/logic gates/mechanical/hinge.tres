@@ -1,15 +1,17 @@
 [gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://dvbqjsj48a0sq"]
 
 [ext_resource type="Texture2D" uid="uid://bdvvhuqa8548x" path="res://textures/logic blocks/hinge base.png" id="1_e42ft"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_bnc4y"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_e42ft"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_bnc4y"]
 [ext_resource type="Texture2D" uid="uid://n0qfq5ghnsma" path="res://textures/logic blocks/Mechnical/hinge.png" id="3_t3yh0"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_t3yh0"]
 
 [sub_resource type="Resource" id="Resource_7viml"]
-script = ExtResource("3_bnc4y")
-toggle_name = "Hold Position"
-metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+script = ExtResource("2_bnc4y")
+enum_name = "Mode"
+options = Array[String](["Steering", "Linear", "Hold"])
+metadata/_custom_type_script = "uid://nr33atm6oro3"
 
 [sub_resource type="Resource" id="Resource_e42ft"]
 script = ExtResource("4_t3yh0")
@@ -17,7 +19,6 @@ variable_name = "Speed"
 default_value = 1.0
 min_value = -2.0
 max_value = 2.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_bnc4y"]
@@ -26,7 +27,6 @@ variable_name = "Angle"
 default_value = 30.0
 min_value = 5.0
 max_value = 90.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_t3yh0"]
@@ -35,7 +35,6 @@ variable_name = "Steering Help"
 default_value = 100.0
 min_value = 0.0
 max_value = 100.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_gnfwy"]
@@ -44,7 +43,6 @@ variable_name = "Strength"
 default_value = 100.0
 min_value = 0.0
 max_value = 200.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_0spe0"]
@@ -53,7 +51,6 @@ variable_name = "Damping"
 default_value = 1.0
 min_value = 0.1
 max_value = 10.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]
@@ -66,5 +63,5 @@ connection_mode = 1
 default_input_positive = 68
 default_input_negative = 65
 variables = Array[ExtResource("4_t3yh0")]([SubResource("Resource_e42ft"), SubResource("Resource_bnc4y"), SubResource("Resource_t3yh0"), SubResource("Resource_gnfwy"), SubResource("Resource_0spe0")])
-toggles = Array[ExtResource("3_bnc4y")]([SubResource("Resource_7viml")])
+mode_enum = SubResource("Resource_7viml")
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"
