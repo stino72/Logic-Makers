@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=8 format=3 uid="uid://ddavv2gbrkdvx"]
+[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://ddavv2gbrkdvx"]
 
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_16lly"]
 [ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="1_h0rhb"]

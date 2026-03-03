@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=11 format=3 uid="uid://d2aredftoj6yy"]
+[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://d2aredftoj6yy"]
 
 [ext_resource type="Texture2D" uid="uid://djmjueiivhgr0" path="res://textures/logic blocks/servo base.png" id="1_ujbct"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_ujbct"]
@@ -25,7 +25,7 @@ script = ExtResource("4_ctpby")
 variable_name = "Angle"
 default_value = 30.0
 min_value = 5.0
-max_value = 90.0
+max_value = 360.0
 high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 

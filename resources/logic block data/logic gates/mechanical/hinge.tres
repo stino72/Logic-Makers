@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" load_steps=12 format=3 uid="uid://dvbqjsj48a0sq"]
+[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://dvbqjsj48a0sq"]
 
 [ext_resource type="Texture2D" uid="uid://bdvvhuqa8548x" path="res://textures/logic blocks/hinge base.png" id="1_e42ft"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_e42ft"]
