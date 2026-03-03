@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://8rohxm4sqc41"]
+[gd_scene format=3 uid="uid://8rohxm4sqc41"]
 
 [ext_resource type="PackedScene" uid="uid://cik1wxq6fad3x" path="res://scenes/ui/configurator/input_desplay.tscn" id="1_ebkb0"]
 [ext_resource type="Script" uid="uid://bmdwv1jqq7pva" path="res://scripts/configurator/input_ui.gd" id="1_ot7xs"]
 [ext_resource type="Texture2D" uid="uid://bymx6v1ajiwyy" path="res://textures/theme/negative.png" id="3_r1sq1"]
 
-[node name="input ui" type="Control"]
+[node name="input ui" type="Control" unique_id=953870729]
 custom_minimum_size = Vector2(176, 120)
 layout_mode = 3
 anchors_preset = 0
@@ -12,21 +12,20 @@ offset_right = 176.0
 offset_bottom = 120.0
 script = ExtResource("1_ot7xs")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1209483843]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 2
-alignment = 1
+theme_override_constants/separation = 4
 
-[node name="input Negative" parent="HBoxContainer" instance=ExtResource("1_ebkb0")]
+[node name="input Negative" parent="HBoxContainer" unique_id=1636239187 instance=ExtResource("1_ebkb0")]
 layout_mode = 2
 icon = ExtResource("3_r1sq1")
 input_name = "Negative"
 
-[node name="input Positive" parent="HBoxContainer" instance=ExtResource("1_ebkb0")]
+[node name="input Positive" parent="HBoxContainer" unique_id=574935116 instance=ExtResource("1_ebkb0")]
 layout_mode = 2
 input_name = "Positive"

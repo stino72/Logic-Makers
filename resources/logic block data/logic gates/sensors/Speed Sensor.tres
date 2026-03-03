@@ -19,6 +19,12 @@ script = ExtResource("4_mgng4")
 toggle_name = "Trigger Below"
 metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
 
+[sub_resource type="Resource" id="Resource_mgng4"]
+script = ExtResource("4_mgng4")
+toggle_name = "Mute on Input"
+toggle_default = true
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
 [sub_resource type="Resource" id="Resource_qwsmq"]
 script = ExtResource("5_g3u8u")
 variable_name = "Speed (KPH)"
@@ -40,10 +46,8 @@ metadata/_custom_type_script = "uid://3dubb0rb8upm"
 script = ExtResource("2_tfmuy")
 name = "Speed Sensor"
 texture = ExtResource("3_mp2x4")
-connection_mode = 2
-input_count = 0
+input_count = 1
 variables = Array[ExtResource("5_g3u8u")]([SubResource("Resource_qwsmq"), SubResource("Resource_mp2x4")])
-has_timing_settings = false
 mode_enum = SubResource("Resource_0nix8")
-toggles = Array[ExtResource("4_mgng4")]([SubResource("Resource_tfmuy")])
+toggles = Array[ExtResource("4_mgng4")]([SubResource("Resource_tfmuy"), SubResource("Resource_mgng4")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"
