@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bfdukp5p7n62o"]
+[gd_scene format=3 uid="uid://bfdukp5p7n62o"]
 
 [ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="1_4iswu"]
 [ext_resource type="Texture2D" uid="uid://biu1yh2ap27ve" path="res://textures/theme/pin.png" id="2_0plwa"]
@@ -56,7 +56,7 @@ corner_detail = 5
 bg_color = Color(0.6, 0.6, 0.6, 0)
 corner_detail = 5
 
-[node name="variable UI" type="Control" node_paths=PackedStringArray("name_label", "line_edit", "slider", "pin_button")]
+[node name="variable UI" type="Control" unique_id=834673024 node_paths=PackedStringArray("name_label", "line_edit", "slider", "pin_button")]
 custom_minimum_size = Vector2(176, 76)
 layout_mode = 3
 anchors_preset = 0
@@ -69,14 +69,14 @@ slider = NodePath("background/Slider")
 pin_button = NodePath("background/Panel/pin button")
 config_type = 1
 
-[node name="background" type="Panel" parent="."]
+[node name="background" type="Panel" parent="." unique_id=1189242469]
 custom_minimum_size = Vector2(176, 56)
 layout_mode = 0
 offset_right = 176.0
 offset_bottom = 56.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_iv875")
 
-[node name="Panel" type="Panel" parent="background"]
+[node name="Panel" type="Panel" parent="background" unique_id=707177024]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -84,7 +84,7 @@ offset_bottom = 24.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4iswu")
 
-[node name="name Label" type="Label" parent="background/Panel"]
+[node name="name Label" type="Label" parent="background/Panel" unique_id=782756347]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -95,7 +95,7 @@ text = "Variable"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="pin button" type="Button" parent="background/Panel"]
+[node name="pin button" type="Button" parent="background/Panel" unique_id=2096851747]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -111,7 +111,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_kcv3k")
 toggle_mode = true
 icon = ExtResource("2_0plwa")
 
-[node name="LineEdit" type="LineEdit" parent="background"]
+[node name="LineEdit" type="LineEdit" parent="background" unique_id=159672046]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -124,13 +124,13 @@ theme_override_fonts/font = ExtResource("2_iv875")
 theme_override_styles/normal = SubResource("StyleBoxFlat_5gu60")
 text = "10000"
 alignment = 1
-max_length = 7
+max_length = 12
 context_menu_enabled = false
 emoji_menu_enabled = false
 virtual_keyboard_type = 2
 caret_blink = true
 
-[node name="Slider" type="HSlider" parent="background"]
+[node name="Slider" type="HSlider" parent="background" unique_id=670403276]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -140,12 +140,12 @@ offset_top = 4.0
 offset_bottom = 20.00003
 grow_horizontal = 2
 grow_vertical = 0
-step = 0.1
+step = 0.01
 value = 30.0
 scrollable = false
 script = ExtResource("3_xk8ko")
 
-[node name="select" parent="background/Slider" instance=ExtResource("3_gbywv")]
+[node name="select" parent="background/Slider" unique_id=221751233 instance=ExtResource("3_gbywv")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

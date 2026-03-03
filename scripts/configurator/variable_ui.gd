@@ -12,8 +12,6 @@ extends ConfigProperty
 @export var max_value: float = 1000
 @export var default_value: float = 0
 
-@export var high_precision_slider: bool = false
-
 @export var variable_name: String = "Variable"
 
 @export var is_delay: bool = false
@@ -28,13 +26,11 @@ func _ready() -> void:
 	slider.min_value = min_value
 	slider.max_value = max_value
 	
-	slider.value =  default_value
+	slider.value = default_value
 	
-	if high_precision_slider:
-		slider.step = 0.01
+	slider.step = 0.01 if not is_delay else 0.1
 	
-	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
-	line_edit.text = prefix % default_value
+	line_edit.text = "%3.1f" % default_value
 	
 	if is_delay:
 		return
@@ -52,7 +48,7 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 		last_valid_text = ""
 		return
 	
-	if (!new_text.is_valid_float() and new_text != "-" and new_text != "-." and new_text != ".") or new_text.length() > 5:
+	if (!new_text.is_valid_float() and new_text != "-" and new_text != "-." and new_text != "."):
 		var cursor_pos: int = line_edit.get_caret_column()
 		line_edit.text = last_valid_text
 		line_edit.set_caret_column(cursor_pos - 1)
@@ -64,18 +60,21 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	var value: float = new_text.to_float()
 	value = clampf(value, min_value, max_value)
+	value = snappedf(value, 0.0001)
 	slider.value = value
 	var string: String = str(value)
-	if high_precision_slider and string.find(".") == string.length() - 2:
-		string += "0"
 	
 	line_edit.text = string
 	last_valid_text = line_edit.text
 
 
 func _on_slider_value_changed(value: float) -> void:
-	var prefix: String = "%3.1f" if not high_precision_slider else "%3.2f"
-	line_edit.text = prefix % value
+	if not is_delay:
+		line_edit.text = "%3.2f" % value
+		if line_edit.text.ends_with("0"):
+			line_edit.text = line_edit.text.erase(line_edit.text.length() - 1)
+	else:
+		line_edit.text = "%3.1f" % value
 	last_valid_text = line_edit.text
 
 
