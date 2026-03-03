@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bp5ihnqk8n7c4"]
+[gd_scene format=3 uid="uid://bp5ihnqk8n7c4"]
 
 [ext_resource type="Script" uid="uid://23255tp3kujm" path="res://scripts/build_zone.gd" id="1_6tvb5"]
 [ext_resource type="Script" uid="uid://r15li3xwem7x" path="res://scripts/camera.gd" id="2_4q5aa"]
@@ -30,10 +30,10 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 corner_detail = 5
 
-[node name="build zone" type="Node2D" groups=["build zone"]]
+[node name="build zone" type="Node2D" unique_id=1771342614 groups=["build zone"]]
 script = ExtResource("1_6tvb5")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1349310477]
 limit_left = -4608
 limit_top = -4608
 limit_right = 4608
@@ -43,7 +43,7 @@ position_smoothing_speed = 12.0
 editor_draw_limits = true
 script = ExtResource("2_4q5aa")
 
-[node name="Highlight" type="NinePatchRect" parent="."]
+[node name="Highlight" type="NinePatchRect" parent="." unique_id=218862005]
 z_index = 500
 offset_left = -112.0
 offset_top = 8.0
@@ -55,7 +55,7 @@ patch_margin_top = 24
 patch_margin_right = 24
 patch_margin_bottom = 24
 
-[node name="connection highlight" type="Panel" parent="."]
+[node name="connection highlight" type="Panel" parent="." unique_id=788518606]
 offset_left = -64.0
 offset_top = -64.0
 offset_right = -25.599998
@@ -63,7 +63,7 @@ offset_bottom = -25.599998
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_87pf5")
 
-[node name="background" type="ColorRect" parent="."]
+[node name="background" type="ColorRect" parent="." unique_id=2072912590]
 z_index = -1000
 offset_left = -5000.0
 offset_top = -5000.0
@@ -72,44 +72,44 @@ offset_bottom = 5000.0
 mouse_filter = 2
 color = Color(0.04779564, 0.06614745, 0.09183989, 1)
 
-[node name="menus" type="Node" parent="."]
+[node name="menus" type="Node" parent="." unique_id=550774152]
 script = ExtResource("3_wbdm3")
 
-[node name="block menu" parent="menus" instance=ExtResource("3_bupna")]
+[node name="block menu" parent="menus" unique_id=781579092 instance=ExtResource("3_bupna")]
 
-[node name="block edit menu" parent="menus" instance=ExtResource("4_oyl7e")]
+[node name="block edit menu" parent="menus" unique_id=828868353 instance=ExtResource("4_oyl7e")]
 size = Vector2i(301, 147)
 
-[node name="preview arrow" type="Line2D" parent="."]
+[node name="preview arrow" type="Line2D" parent="." unique_id=1700805685]
 visible = false
 points = PackedVector2Array(0, 0, 0, -80)
 width = 15.0
 
-[node name="ArrowHead" type="Sprite2D" parent="preview arrow"]
+[node name="ArrowHead" type="Sprite2D" parent="preview arrow" unique_id=3612790]
 position = Vector2(-5.684384e-14, -88)
 rotation = -1.5707964
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("7_87pf5")
 
-[node name="logic gate group" type="Node2D" parent="."]
+[node name="logic gate group" type="Node2D" parent="." unique_id=1134680723]
 
-[node name="connection line group" type="Node2D" parent="."]
+[node name="connection line group" type="Node2D" parent="." unique_id=1197038437]
 
-[node name="Mobile manager" type="Node" parent="."]
+[node name="Mobile manager" type="Node" parent="." unique_id=1211192313]
 script = ExtResource("9_gunst")
 
-[node name="hold timer" type="Timer" parent="Mobile manager"]
+[node name="hold timer" type="Timer" parent="Mobile manager" unique_id=435952568]
 wait_time = 0.3
 one_shot = true
 
-[node name="save manager" type="Node" parent="."]
+[node name="save manager" type="Node" parent="." unique_id=1429029997]
 script = ExtResource("8_6a4lk")
 
-[node name="image export manager" type="Node" parent="."]
+[node name="image export manager" type="Node" parent="." unique_id=835430765]
 script = ExtResource("10_06qr5")
 
-[node name="ui" parent="." instance=ExtResource("11_8gy7m")]
+[node name="ui" parent="." unique_id=117562902 instance=ExtResource("11_8gy7m")]
 
-[node name="popup" parent="." instance=ExtResource("12_4ok8y")]
+[node name="popup" parent="." unique_id=1766131455 instance=ExtResource("12_4ok8y")]
 
 [connection signal="timeout" from="Mobile manager/hold timer" to="Mobile manager" method="_on_hold_timer_timeout"]

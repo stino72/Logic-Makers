@@ -16,10 +16,12 @@ enum LOAD_ERROR {
 	connections_left,
 	parse_error,
 	invalid_file,
+	old_version,
 }
 
 const LOGIC_GATE = preload("uid://1ujpgs4h8pjl")
 const CONNECTION_LINE = preload("uid://dh1d5j1srfr60")
+const CURRECT_SAVE_VERSION = 2
 
 const FILES = [
 	"logic gates/Boolean/OR gate.tres",
@@ -110,7 +112,7 @@ func has_objects_to_save() -> bool:
 
 func generate_save_file() -> String:
 	var data: Dictionary[String, Variant] = {
-		"v" = 1,
+		"v" = CURRECT_SAVE_VERSION,
 		"l" = [],
 		"c" = [],
 	}
@@ -257,22 +259,19 @@ func load_file(save_file: String) -> LOAD_ERROR:
 		printerr("Json file invalid")
 		return LOAD_ERROR.invalid_file
 	
-	match int(data["v"]):
-		1:
-			load_data_version_1(data)
+	for i: Dictionary in data["l"]:
+		load_logic_gate(i, data["v"])
+	
+	for i: Dictionary in data["c"]:
+		load_connection_line(i, data["v"])
+	
+	if data["v"] != CURRECT_SAVE_VERSION:
+		return LOAD_ERROR.old_version
 	
 	return LOAD_ERROR.load_completed
 
 
-func load_data_version_1(data: Dictionary) -> void:
-	for i: Dictionary in data["l"]:
-		load_logic_gate(i)
-	
-	for i: Dictionary in data["c"]:
-		load_connection_line(i)
-
-
-func load_logic_gate(data: Dictionary) -> void:
+func load_logic_gate(data: Dictionary, version: int) -> void:
 	var new_gate: LogicGate = LOGIC_GATE.instantiate()
 	new_gate.position = Vector2(data["x"] * 128, data["y"] * 128)
 	new_gate.logic_gate_data = load("res://resources/logic block data/" + FILES[data["d"]])
@@ -286,33 +285,46 @@ func load_logic_gate(data: Dictionary) -> void:
 		color = 53 if color == -1 else color
 		new_gate.set_color(Colors.TRAILMAKERS_COLORS[color])
 	
-	load_configuator_data(new_gate, data["o"])
+	load_configuator_data(new_gate, data["o"], version)
 	
 	new_gate.note_text.text = data["t"]
 
 
-func load_configuator_data(gate: LogicGate, data: Dictionary) -> void:
+func load_configuator_data(gate: LogicGate, data: Dictionary, version: int) -> void:
 	var configurator: Configurator = gate.configurator
 	configurator.position = Vector2(data["x"], data["y"])
 	gate.show_configurator = bool(data["s"])
 	configurator.update_line()
 	
+	if version != CURRECT_SAVE_VERSION:
+		pass
+	
 	var properties: Array = data["p"]
-	if configurator.container.get_child_count() != properties.size():
+	if configurator.container.get_child_count() != properties.size() and version == CURRECT_SAVE_VERSION:
 		printerr("data doesn't match amount required")
 		return
 	
 	var config_properties: Array[Node] = configurator.container.get_children()
 	
-	for i: int in properties.size():
-		if config_properties[i] is ConfigProperty:
-			load_property(config_properties[i], properties[i])
+	#for i: int in properties.size():
+		#if config_properties[i] is ConfigProperty:
+			#load_property(config_properties[i], properties[i])
+	
+	var data_index: int = 0
+	for i: Node in config_properties:
+		if i is ConfigProperty:
+			if properties.size() <= data_index:
+				print("out of bounds, index: ", data_index)
+				return
+			
+			if await load_property(i, properties[data_index]) == true:
+				data_index += 1
 
 
-func load_property(property: ConfigProperty, data: Dictionary) -> void:
+func load_property(property: ConfigProperty, data: Dictionary) -> bool:
 	if property.config_type != data["t"]:
 		printerr("data doesn't match type")
-		return
+		return false
 	
 	if property is InputUI:
 		await get_tree().process_frame
@@ -344,9 +356,11 @@ func load_property(property: ConfigProperty, data: Dictionary) -> void:
 		
 	elif property is ToggleUI:
 		property.check_button.button_pressed = bool(data["s"])
+	
+	return true
 
 
-func load_connection_line(data: Dictionary) -> void:
+func load_connection_line(data: Dictionary, _version: int) -> void:
 	var line: ConnectionLine = CONNECTION_LINE.instantiate()
 	build_zone.connection_line_group.add_child(line, true)
 	line.create_line(build_zone.logic_gate_group.get_node(data["s"]), build_zone.logic_gate_group.get_node(data["e"]))
