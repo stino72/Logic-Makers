@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://d2aredftoj6yy"]
 
 [ext_resource type="Texture2D" uid="uid://djmjueiivhgr0" path="res://textures/logic blocks/servo base.png" id="1_ujbct"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_bdbbs"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_ujbct"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_bdbbs"]
 [ext_resource type="Texture2D" uid="uid://v7lwhqr30qss" path="res://textures/logic blocks/Mechnical/servo.png" id="3_ctpby"]
@@ -17,7 +18,6 @@ variable_name = "Speed"
 default_value = 1.0
 min_value = -2.0
 max_value = 2.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_bnc4y"]
@@ -26,7 +26,6 @@ variable_name = "Angle"
 default_value = 30.0
 min_value = 5.0
 max_value = 360.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_gnfwy"]
@@ -35,7 +34,6 @@ variable_name = "Strength"
 default_value = 100.0
 min_value = 0.0
 max_value = 200.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_0spe0"]
@@ -44,7 +42,6 @@ variable_name = "Damping"
 default_value = 1.0
 min_value = 0.1
 max_value = 10.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]

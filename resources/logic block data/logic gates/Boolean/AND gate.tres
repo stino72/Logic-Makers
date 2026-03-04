@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_sbbdj"]
 [ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_xdf7b"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_osu87"]
 [ext_resource type="Texture2D" uid="uid://b8ahr77pncr7r" path="res://textures/logic blocks/Boolean/AND gate.png" id="2_sbbdj"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_ix4j8"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_8r8wq"]
@@ -12,7 +13,6 @@ variable_name = "Output"
 default_value = 1.0
 min_value = -1.0
 max_value = 1.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]

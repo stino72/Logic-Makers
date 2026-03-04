@@ -189,12 +189,12 @@ func setup_configure() -> void:
 	if logic_gate_data.has_timing_settings:
 		configurator.container.add_child(DELAY_UI.instantiate(), true)
 	
-	if logic_gate_data.mode_enum:
+	for i: EnumSettings in logic_gate_data.enums:
 		var enum_ui: EnumUI = ENUM_UI.instantiate()
-		enum_ui.enum_name = logic_gate_data.mode_enum.enum_name
-		enum_ui.options = logic_gate_data.mode_enum.options
-		enum_ui.default = logic_gate_data.mode_enum.default
-		enum_ui.pinned = logic_gate_data.mode_enum.pinned
+		enum_ui.enum_name = i.enum_name
+		enum_ui.options = i.options
+		enum_ui.default = i.default
+		enum_ui.pinned = i.pinned
 		configurator.container.add_child(enum_ui, true)
 	
 	for i: ToggleSettings in logic_gate_data.toggles:

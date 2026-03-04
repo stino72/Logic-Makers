@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="1_3gcrb"]
 [ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_o011x"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_5u2s1"]
 [ext_resource type="Texture2D" uid="uid://nnk263as645x" path="res://textures/logic blocks/Other/Accumilator.png" id="2_o011x"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_5u2s1"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_aergy"]
@@ -17,7 +18,6 @@ variable_name = "Minimum"
 default_value = -100.0
 min_value = -100.0
 max_value = 100.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_x2t0r"]
@@ -26,7 +26,6 @@ variable_name = "Maximum"
 default_value = 100.0
 min_value = -100.0
 max_value = 100.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_3xl7b"]
@@ -35,7 +34,6 @@ variable_name = "Scale"
 default_value = 1.0
 min_value = -100.0
 max_value = 100.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]

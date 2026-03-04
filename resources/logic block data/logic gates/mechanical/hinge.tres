@@ -7,6 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://n0qfq5ghnsma" path="res://textures/logic blocks/Mechnical/hinge.png" id="3_t3yh0"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_t3yh0"]
 
+[sub_resource type="Resource" id="Resource_3pgbc"]
+script = ExtResource("2_bnc4y")
+enum_name = "Mode"
+options = Array[String](["Steering", "Linear", "Hold"])
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
 [sub_resource type="Resource" id="Resource_7viml"]
 script = ExtResource("2_bnc4y")
 enum_name = "Mode"
@@ -64,4 +70,5 @@ default_input_positive = 68
 default_input_negative = 65
 variables = Array[ExtResource("4_t3yh0")]([SubResource("Resource_e42ft"), SubResource("Resource_bnc4y"), SubResource("Resource_t3yh0"), SubResource("Resource_gnfwy"), SubResource("Resource_0spe0")])
 mode_enum = SubResource("Resource_7viml")
+enums = Array[ExtResource("2_bnc4y")]([SubResource("Resource_3pgbc")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

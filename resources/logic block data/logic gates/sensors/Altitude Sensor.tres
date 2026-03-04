@@ -7,6 +7,13 @@
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="4_xyst7"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="5_0ikda"]
 
+[sub_resource type="Resource" id="Resource_xyst7"]
+script = ExtResource("1_25rba")
+enum_name = "Output mode"
+options = Array[String](["Trigger", "Measurement", "Normalized"])
+pinned = false
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
 [sub_resource type="Resource" id="Resource_0nix8"]
 script = ExtResource("1_25rba")
 enum_name = "Output mode"
@@ -44,7 +51,6 @@ variable_name = "Output"
 default_value = 1.0
 min_value = -1.0
 max_value = 1.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]
@@ -54,5 +60,6 @@ texture = ExtResource("3_25rba")
 input_count = 1
 variables = Array[ExtResource("5_0ikda")]([SubResource("Resource_25rba"), SubResource("Resource_mp2x4")])
 mode_enum = SubResource("Resource_0nix8")
+enums = Array[ExtResource("1_25rba")]([SubResource("Resource_xyst7")])
 toggles = Array[ExtResource("4_xyst7")]([SubResource("Resource_tfmuy"), SubResource("Resource_v6qss"), SubResource("Resource_qrvdh")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

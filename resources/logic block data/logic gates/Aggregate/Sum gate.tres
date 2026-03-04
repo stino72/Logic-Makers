@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="4_pvcdb"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="5_xkayl"]
 
+[sub_resource type="Resource" id="Resource_axahq"]
+script = ExtResource("1_x7k7y")
+enum_name = "Aggregate Function"
+options = Array[String](["Sum ( ∑ )"])
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
 [sub_resource type="Resource" id="Resource_4mkdm"]
 script = ExtResource("1_x7k7y")
 enum_name = "Aggregate Function"
@@ -18,4 +24,5 @@ script = ExtResource("1_y6djc")
 name = "Aggregate Logic Gate"
 texture = ExtResource("2_dxhj3")
 mode_enum = SubResource("Resource_4mkdm")
+enums = Array[ExtResource("1_x7k7y")]([SubResource("Resource_axahq")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

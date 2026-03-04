@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dn2m14eel3qnx" path="res://textures/logic blocks/piston base.png" id="1_0f5m6"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_0f5m6"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_41qgo"]
 [ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="3_41qgo"]
 [ext_resource type="Texture2D" uid="uid://6abin2nua3jg" path="res://textures/logic blocks/Mechnical/piston.png" id="3_csx02"]
 [ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="4_csx02"]
@@ -17,7 +18,6 @@ variable_name = "Speed"
 default_value = 1.0
 min_value = -100.0
 max_value = 100.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_41qgo"]
@@ -26,7 +26,6 @@ variable_name = "Start pos"
 default_value = 1.0
 min_value = 0.0
 max_value = 1.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [sub_resource type="Resource" id="Resource_csx02"]
@@ -35,7 +34,6 @@ variable_name = "Damping"
 default_value = 1.0
 min_value = 0.1
 max_value = 10.0
-high_precision_slider = true
 metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]
