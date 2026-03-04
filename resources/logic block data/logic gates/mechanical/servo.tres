@@ -54,5 +54,6 @@ connection_mode = 1
 default_input_positive = 68
 default_input_negative = 65
 variables = Array[ExtResource("4_ctpby")]([SubResource("Resource_e42ft"), SubResource("Resource_bnc4y"), SubResource("Resource_gnfwy"), SubResource("Resource_0spe0")])
+has_output_channels = false
 toggles = Array[ExtResource("3_bdbbs")]([SubResource("Resource_7viml")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

@@ -45,5 +45,6 @@ connection_mode = 1
 default_input_positive = 4194320
 default_input_negative = 4194322
 variables = Array[ExtResource("4_csx02")]([SubResource("Resource_0f5m6"), SubResource("Resource_41qgo"), SubResource("Resource_csx02")])
+has_output_channels = false
 toggles = Array[ExtResource("3_41qgo")]([SubResource("Resource_pfrao")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

@@ -7,6 +7,7 @@ enum TYPE {
 	DELAY,
 	ENUM,
 	TOGGLE,
+	LOGIC_OUTPUT_CHANNEL,
 }
 
 @export var config_type: TYPE

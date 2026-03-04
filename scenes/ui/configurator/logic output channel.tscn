@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cle4uvk52rcku"]
+
+[ext_resource type="Script" uid="uid://cv422f5h7glps" path="res://scripts/configurator/logic_output_channel.gd" id="1_7sh7x"]
+
+[node name="Logic output channel" type="Control" unique_id=1599844232]
+custom_minimum_size = Vector2(176, 50)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 176.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("1_7sh7x")
+config_type = 5
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1753613007]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+selected = 0
+item_count = 2
+popup/item_0/text = "Channel 0 (C0)"
+popup/item_0/id = 0
+popup/item_1/text = "Channel 1 (C1)"
+popup/item_1/id = 1
+
+[node name="Label" type="Label" parent="." unique_id=801953337]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 17.0
+grow_horizontal = 2
+text = "Logic Ouput Channel"
+
+[connection signal="mouse_entered" from="OptionButton" to="." method="_on_option_button_mouse_entered"]
+[connection signal="mouse_exited" from="OptionButton" to="." method="_on_option_button_mouse_exited"]

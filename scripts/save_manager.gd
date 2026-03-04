@@ -161,6 +161,7 @@ func save_configurator(configurator: Configurator) -> Dictionary[String, Variant
 
 
 func save_property(property: ConfigProperty) -> Dictionary[String, Variant]:
+	prints(property.name, property.config_type)
 	var data: Dictionary[String, Variant] = {
 		"t" = property.config_type,
 	}
@@ -197,7 +198,13 @@ func save_property(property: ConfigProperty) -> Dictionary[String, Variant]:
 			"s" = property.option_button.selected,
 		}
 		data.merge(property_data)
-		
+	
+	elif property is LogicOutputChannel:
+		var property_data: Dictionary[String, Variant] = {
+			"s" = property.option_button.selected,
+		}
+		data.merge(property_data)
+	
 	elif property is ToggleUI:
 		var property_data: Dictionary[String, Variant] = {
 			"s" = int(property.check_button.button_pressed),
@@ -352,6 +359,9 @@ func load_property(property: ConfigProperty, data: Dictionary) -> bool:
 		property.pause._on_line_edit_text_submitted(str(data["p"]))
 		
 	elif property is EnumUI:
+		property.option_button.selected = data["s"]
+	
+	elif property is LogicOutputChannel:
 		property.option_button.selected = data["s"]
 		
 	elif property is ToggleUI:

@@ -23,6 +23,7 @@ extends Resource
 @export var variables: Array[VariableSettings] = []
 @export var has_timing_settings: bool = true
 @export var enums: Array[EnumSettings]
+@export var has_output_channels: bool = true
 @export var toggles: Array[ToggleSettings] = []
 
 @export_group("Note")

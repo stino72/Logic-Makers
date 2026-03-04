@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b04gyclb7ohpl"]
+[gd_scene format=3 uid="uid://b04gyclb7ohpl"]
 
 [ext_resource type="Texture2D" uid="uid://cdtrwmd2trjok" path="res://textures/configurator background.png" id="1_eeplf"]
 [ext_resource type="Script" uid="uid://bwrbbgkgs66a4" path="res://scripts/configurator/configurator.gd" id="1_m4pwe"]
@@ -44,7 +44,7 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 corner_detail = 5
 
-[node name="configurator" type="TextureRect"]
+[node name="configurator" type="TextureRect" unique_id=539245588]
 z_index = 2000
 offset_top = 24.0
 offset_right = 192.0
@@ -54,7 +54,7 @@ texture = ExtResource("1_eeplf")
 expand_mode = 1
 script = ExtResource("1_m4pwe")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=717585599]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,7 +66,7 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="bar" type="Panel" parent="."]
+[node name="bar" type="Panel" parent="." unique_id=549973644]
 z_index = -1
 layout_mode = 1
 anchors_preset = 10
@@ -76,7 +76,7 @@ offset_bottom = 1.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeplf")
 
-[node name="name label" type="RichTextLabel" parent="bar"]
+[node name="name label" type="RichTextLabel" parent="bar" unique_id=1844914057]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,7 +93,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Close button" type="Button" parent="bar"]
+[node name="Close button" type="Button" parent="bar" unique_id=525373958]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -107,7 +107,7 @@ icon = ExtResource("3_jyhe3")
 flat = true
 script = ExtResource("4_iyhka")
 
-[node name="pin button" type="Button" parent="bar"]
+[node name="pin button" type="Button" parent="bar" unique_id=510820997]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -125,19 +125,19 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_c4bmi")
 toggle_mode = true
 icon = ExtResource("5_eeplf")
 
-[node name="line marker 1" type="Marker2D" parent="."]
+[node name="line marker 1" type="Marker2D" parent="." unique_id=2023078040]
 
-[node name="line marker 2" type="Marker2D" parent="."]
+[node name="line marker 2" type="Marker2D" parent="." unique_id=1841383470]
 position = Vector2(192, 0)
 
-[node name="Line2D" type="Line2D" parent="."]
+[node name="Line2D" type="Line2D" parent="." unique_id=1902189434]
 z_index = -2001
 points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 width = 5.0
 default_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
 texture = ExtResource("3_5c6h0")
 
-[node name="name label" type="Label" parent="."]
+[node name="name label" type="Label" parent="." unique_id=696777498]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -147,7 +147,7 @@ text = "Block name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="TextureRect" parent="."]
+[node name="Panel" type="TextureRect" parent="." unique_id=1809367901]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 22.0
@@ -155,27 +155,27 @@ offset_right = 184.0
 offset_bottom = 24.0
 texture = ExtResource("6_m4pwe")
 
-[node name="tl" type="Marker2D" parent="." groups=["size markers"]]
+[node name="tl" type="Marker2D" parent="." unique_id=1626192863 groups=["size markers"]]
 position = Vector2(0, -24)
 script = ExtResource("8_bks6k")
 
-[node name="debug icon" type="Sprite2D" parent="tl"]
+[node name="debug icon" type="Sprite2D" parent="tl" unique_id=1401167955]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("8_c4bmi")
 
-[node name="tr" type="Marker2D" parent="." groups=["size markers"]]
+[node name="tr" type="Marker2D" parent="." unique_id=1960370685 groups=["size markers"]]
 position = Vector2(192, -24)
 script = ExtResource("8_bks6k")
 
-[node name="debug icon" type="Sprite2D" parent="tr"]
+[node name="debug icon" type="Sprite2D" parent="tr" unique_id=287306156]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("8_c4bmi")
 
-[node name="buttom snap" type="Control" parent="."]
+[node name="buttom snap" type="Control" parent="." unique_id=555505359]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -187,22 +187,23 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
-[node name="bl" type="Marker2D" parent="buttom snap" groups=["size markers"]]
+[node name="bl" type="Marker2D" parent="buttom snap" unique_id=92420712 groups=["size markers"]]
 position = Vector2(-76, 40)
 script = ExtResource("8_bks6k")
 
-[node name="debug icon" type="Sprite2D" parent="buttom snap/bl"]
+[node name="debug icon" type="Sprite2D" parent="buttom snap/bl" unique_id=1627037742]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("8_c4bmi")
 
-[node name="br" type="Marker2D" parent="buttom snap" groups=["size markers"]]
+[node name="br" type="Marker2D" parent="buttom snap" unique_id=488842294 groups=["size markers"]]
 position = Vector2(116, 40)
 script = ExtResource("8_bks6k")
 
-[node name="debug icon" type="Sprite2D" parent="buttom snap/br"]
+[node name="debug icon" type="Sprite2D" parent="buttom snap/br" unique_id=923287920]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)

@@ -7,6 +7,7 @@ const INPUT_UI = preload("uid://8rohxm4sqc41")
 const VARIABLE_UI = preload("uid://bfdukp5p7n62o")
 const DELAY_UI = preload("uid://c12x4w7qes2e5")
 const ENUM_UI = preload("uid://dx28bdiv2anp1")
+const LOGIC_OUTPUT_CHANNEL = preload("uid://cle4uvk52rcku")
 const TOGGLE_UI = preload("uid://bew55ip7a8yco")
 
 const LINE_CONNECTER_POS_1X1 = [
@@ -196,6 +197,9 @@ func setup_configure() -> void:
 		enum_ui.default = i.default
 		enum_ui.pinned = i.pinned
 		configurator.container.add_child(enum_ui, true)
+	
+	if logic_gate_data.has_output_channels:
+		configurator.container.add_child(LOGIC_OUTPUT_CHANNEL.instantiate(), true)
 	
 	for i: ToggleSettings in logic_gate_data.toggles:
 		var toggle: ToggleUI = TOGGLE_UI.instantiate()
