@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://cn8whsbgl6cdk"]
+
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_vi2pi"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_iwfmh"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="3_fsucd"]
+[ext_resource type="Texture2D" uid="uid://xpjitumtxctc" path="res://textures/logic blocks/Sensors/Latitude Sensor.png" id="4_vi2pi"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="5_qsdr7"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="6_orf3c"]
+
+[sub_resource type="Resource" id="Resource_xyst7"]
+script = ExtResource("2_iwfmh")
+enum_name = "Output mode"
+options = Array[String](["Trigger", "Measurement", "Normalized"])
+pinned = false
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
+[sub_resource type="Resource" id="Resource_iwfmh"]
+script = ExtResource("2_iwfmh")
+enum_name = "Mode"
+options = Array[String](["Latitude"])
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
+[sub_resource type="Resource" id="Resource_tfmuy"]
+script = ExtResource("5_qsdr7")
+toggle_name = "Trigger Below"
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_qrvdh"]
+script = ExtResource("5_qsdr7")
+toggle_name = "Mute on Input"
+toggle_default = true
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_vi2pi"]
+script = ExtResource("5_qsdr7")
+toggle_name = "Reletive"
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_25rba"]
+script = ExtResource("6_orf3c")
+variable_name = "Threshold"
+default_value = 1.0
+min_value = -5000.0
+max_value = 5000.0
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[sub_resource type="Resource" id="Resource_mp2x4"]
+script = ExtResource("6_orf3c")
+variable_name = "Output"
+default_value = 1.0
+min_value = -1.0
+max_value = 1.0
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[resource]
+script = ExtResource("3_fsucd")
+name = "Position Sensor"
+texture = ExtResource("4_vi2pi")
+input_count = 1
+variables = Array[ExtResource("6_orf3c")]([SubResource("Resource_25rba"), SubResource("Resource_mp2x4")])
+enums = Array[ExtResource("2_iwfmh")]([SubResource("Resource_xyst7"), SubResource("Resource_iwfmh")])
+toggles = Array[ExtResource("5_qsdr7")]([SubResource("Resource_tfmuy"), SubResource("Resource_qrvdh"), SubResource("Resource_vi2pi")])
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

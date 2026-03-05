@@ -14,13 +14,6 @@ options = Array[String](["Trigger", "Measurement", "Normalized"])
 pinned = false
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
-[sub_resource type="Resource" id="Resource_aq45q"]
-script = ExtResource("2_7d8u5")
-enum_name = "Output mode"
-options = Array[String](["Trigger", "Measurement", "Normalized"])
-pinned = false
-metadata/_custom_type_script = "uid://nr33atm6oro3"
-
 [sub_resource type="Resource" id="Resource_q8oiw"]
 script = ExtResource("5_f2s7d")
 toggle_name = "Trigger Outside"
@@ -63,7 +56,6 @@ base = ExtResource("1_tb848")
 size = 2
 input_count = 1
 variables = Array[ExtResource("6_fpoer")]([SubResource("Resource_l4ynw"), SubResource("Resource_08klo"), SubResource("Resource_guq3n")])
-mode_enum = SubResource("Resource_aq45q")
 enums = Array[ExtResource("2_7d8u5")]([SubResource("Resource_7d8u5")])
 toggles = Array[ExtResource("5_f2s7d")]([SubResource("Resource_q8oiw"), SubResource("Resource_tb848")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

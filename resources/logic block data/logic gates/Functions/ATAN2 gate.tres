@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://cguibympchv07"]
+
+[ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_5qgmr"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_0ubt0"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="3_wuaeb"]
+[ext_resource type="Texture2D" uid="uid://cpe2h02fbwbmc" path="res://textures/logic blocks/Functions/ATAN2 gate.png" id="4_5qgmr"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="5_g6pqw"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="6_h372s"]
+
+[sub_resource type="Resource" id="Resource_dfw4x"]
+script = ExtResource("2_0ubt0")
+enum_name = "Function"
+options = Array[String](["ArcTan2"])
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
+[resource]
+script = ExtResource("3_wuaeb")
+name = "Functions Logic Gate"
+texture = ExtResource("4_5qgmr")
+enums = Array[ExtResource("2_0ubt0")]([SubResource("Resource_dfw4x")])
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

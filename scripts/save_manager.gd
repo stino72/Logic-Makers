@@ -73,7 +73,14 @@ const FILES = [
 	"logic gates/Other/hue panel.tres",
 	"logic gates/mechanical/hinge.tres",
 	"logic gates/mechanical/servo.tres",
-	"logic gates/mechanical/piston.tres"
+	"logic gates/mechanical/piston.tres",
+	"logic gates/Arithmetics/Divide C0 C1 gate.tres",
+	"logic gates/Functions/ATAN2 gate.tres",
+	"logic gates/Functions/Log2 gate.tres",
+	"logic gates/Functions/Log10 gate.tres",
+	"logic gates/Functions/LogE gate.tres",
+	"logic gates/sensors/Latitude Sensor.tres",
+	"logic gates/sensors/Longitude Sensor.tres",
 ]
 
 @onready var build_zone: BuildZone = $".."

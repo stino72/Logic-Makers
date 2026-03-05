@@ -14,13 +14,6 @@ options = Array[String](["Trigger", "Measurement", "Normalized"])
 pinned = false
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
-[sub_resource type="Resource" id="Resource_0nix8"]
-script = ExtResource("1_3lect")
-enum_name = "Output mode"
-options = Array[String](["Trigger", "Measurement", "Normalized"])
-pinned = false
-metadata/_custom_type_script = "uid://nr33atm6oro3"
-
 [sub_resource type="Resource" id="Resource_r8hkp"]
 script = ExtResource("2_yf5yp")
 toggle_name = "Invert Trigger"
@@ -65,7 +58,6 @@ name = "Distance Sensor"
 texture = ExtResource("2_3lect")
 input_count = 1
 variables = Array[ExtResource("3_3lect")]([SubResource("Resource_yf5yp"), SubResource("Resource_3lect"), SubResource("Resource_tw2xt")])
-mode_enum = SubResource("Resource_0nix8")
 enums = Array[ExtResource("1_3lect")]([SubResource("Resource_0sicg")])
 toggles = Array[ExtResource("2_yf5yp")]([SubResource("Resource_r8hkp"), SubResource("Resource_24m4e"), SubResource("Resource_wsfcq")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

@@ -14,17 +14,9 @@ options = Array[String](["Disabled", "Nearest", "Floor", "Ceil"])
 pinned = false
 metadata/_custom_type_script = "uid://nr33atm6oro3"
 
-[sub_resource type="Resource" id="Resource_1fepx"]
-script = ExtResource("1_ohy26")
-enum_name = "Rounding"
-options = Array[String](["Disabled", "Nearest", "Floor", "Ceil"])
-pinned = false
-metadata/_custom_type_script = "uid://nr33atm6oro3"
-
 [resource]
 script = ExtResource("2_3xojk")
 name = "Number Display"
 texture = ExtResource("3_37hnk")
-mode_enum = SubResource("Resource_1fepx")
 enums = Array[ExtResource("1_ohy26")]([SubResource("Resource_3xojk")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"
