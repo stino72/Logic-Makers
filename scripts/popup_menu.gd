@@ -40,6 +40,8 @@ const BLOCKS = {
 	"Comparison Not Equals": preload("uid://ccbya8jm7m1l4"),
 	"Comparison Less Equals": preload("uid://qojlxyu35jxn"),
 	"Comparison Greater Equals": preload("uid://d3kp318i4jl3l"),
+	"RC Radio Sender": preload("uid://cubcltywskb1m"),
+	"RC Radio Receiver": preload("uid://bt75ef4t1sq4w"),
 	"Other Accumulator": preload("uid://dne58hq70pyfk"),
 	"Other Number Display": preload("uid://bj20qj2e4tvjp"),
 	"Other Randomizer": preload("uid://b5ct5m4ipyrbf"),
@@ -71,6 +73,7 @@ func _ready() -> void:
 	add_submenu_node_item("Comparison", $Comparison, 3)
 	add_submenu_node_item("Functions", $Functions, 4)
 	add_submenu_node_item("Aggregate", $Aggregate, 5)
+	add_submenu_node_item("RC", $RC, 11)
 	add_submenu_node_item("Other", $Other, 6)
 	add_separator("", 7)
 	add_submenu_node_item("Sensors", $Sensors, 8)

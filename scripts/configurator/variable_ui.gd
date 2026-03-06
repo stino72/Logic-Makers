@@ -11,6 +11,7 @@ extends ConfigProperty
 @export var min_value: float = -1000
 @export var max_value: float = 1000
 @export var default_value: float = 0
+@export var is_int: bool = false
 
 @export var variable_name: String = "Variable"
 
@@ -28,9 +29,15 @@ func _ready() -> void:
 	
 	slider.value = default_value
 	
-	slider.step = 0.01 if not is_delay else 0.1
+	if is_delay:
+		slider.step = 0.1
+	elif is_int:
+		slider.step = 1
+	else:
+		slider.step = 0.01
 	
-	line_edit.text = "%3.1f" % default_value
+	var prefix: String = "%3.1f" if not is_int else "%0d"
+	line_edit.text = prefix % default_value
 	
 	if is_delay:
 		return
@@ -59,22 +66,30 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	var value: float = new_text.to_float()
-	value = clampf(value, min_value, max_value)
-	value = snappedf(value, 0.0001)
 	slider.value = value
-	var string: String = str(value)
 	
-	line_edit.text = string
+	if is_int:
+		@warning_ignore("narrowing_conversion")
+		value = clampi(value, min_value, max_value)
+		value = roundi(value)
+		line_edit.text = "%0d" % value
+	else:
+		value = clampf(value, min_value, max_value)
+		value = snappedf(value, 0.0001)
+		line_edit.text = str(value)
+	
 	last_valid_text = line_edit.text
 
 
 func _on_slider_value_changed(value: float) -> void:
-	if not is_delay:
+	if is_delay:
+		line_edit.text = "%3.1f" % value
+	elif is_int:
+		line_edit.text = "%0d" % value
+	else:
 		line_edit.text = "%3.2f" % value
 		if line_edit.text.ends_with("0"):
 			line_edit.text = line_edit.text.erase(line_edit.text.length() - 1)
-	else:
-		line_edit.text = "%3.1f" % value
 	last_valid_text = line_edit.text
 
 

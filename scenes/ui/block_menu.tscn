@@ -123,6 +123,15 @@ item_4/id = 4
 item_5/text = "Greater Equals"
 item_5/id = 5
 
+[node name="RC" type="PopupMenu" parent="." unique_id=504220170 groups=["sub viewports"]]
+content_scale_stretch = 1
+theme_override_constants/item_start_padding = 12
+item_count = 2
+item_0/text = "Radio Sender"
+item_0/id = 1
+item_1/text = "Radio Receiver"
+item_1/id = 0
+
 [node name="Other" type="PopupMenu" parent="." unique_id=903809580 groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(145, 100)

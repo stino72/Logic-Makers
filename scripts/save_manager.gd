@@ -81,6 +81,8 @@ const FILES = [
 	"logic gates/Functions/LogE gate.tres",
 	"logic gates/sensors/Latitude Sensor.tres",
 	"logic gates/sensors/Longitude Sensor.tres",
+	"logic gates/RC/Radio Receiver.tres",
+	"logic gates/RC/Radio Sender.tres",
 ]
 
 @onready var build_zone: BuildZone = $".."

@@ -185,6 +185,7 @@ func setup_configure() -> void:
 		variable.default_value = i.default_value
 		variable.min_value = i.min_value
 		variable.max_value = i.max_value
+		variable.is_int = i.is_int
 		configurator.container.add_child(variable, true)
 	
 	if logic_gate_data.has_timing_settings:
