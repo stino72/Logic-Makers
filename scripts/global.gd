@@ -24,11 +24,6 @@ func _ready() -> void:
 		get_tree().root.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("toggle preview"):
-		set_preview(!is_preview)
-
-
 func set_preview(state: bool) -> void:
 	is_preview = state
 	preview_changed.emit(is_preview)

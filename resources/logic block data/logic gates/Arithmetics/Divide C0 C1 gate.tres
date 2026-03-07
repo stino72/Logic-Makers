@@ -23,6 +23,7 @@ metadata/_custom_type_script = "uid://3dubb0rb8upm"
 script = ExtResource("3_bxos2")
 name = "Arithmetics Logic Gate"
 texture = ExtResource("4_3llw1")
+uses_logic_output_channels = true
 variables = Array[ExtResource("6_b48ct")]([SubResource("Resource_lp6aj")])
 enums = Array[ExtResource("2_tqikq")]([SubResource("Resource_t4evn")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"

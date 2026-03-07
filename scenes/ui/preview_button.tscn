@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dfks1gt22t3h8"]
+[gd_scene format=3 uid="uid://dfks1gt22t3h8"]
 
 [ext_resource type="Texture2D" uid="uid://dkwiyfpvn7ulp" path="res://textures/theme/preview icon.png" id="1_bfwuv"]
 [ext_resource type="Script" uid="uid://bk4bputba13qq" path="res://scripts/preview_button.gd" id="2_bfwuv"]
@@ -20,6 +20,13 @@ bg_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 border_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
 corner_detail = 5
 
+[sub_resource type="InputEventKey" id="InputEventKey_bfwuv"]
+device = -1
+keycode = 4194332
+
+[sub_resource type="Shortcut" id="Shortcut_jljjh"]
+events = [SubResource("InputEventKey_bfwuv")]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrlc4"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -32,7 +39,7 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
 
-[node name="preview button" type="Button" node_paths=PackedStringArray("panel")]
+[node name="preview button" type="Button" unique_id=1940073007 node_paths=PackedStringArray("panel")]
 custom_minimum_size = Vector2(48, 48)
 offset_right = 8.0
 offset_bottom = 8.0
@@ -42,12 +49,13 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_v55e5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_g2gm7")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_v55e5")
 toggle_mode = true
+shortcut = SubResource("Shortcut_jljjh")
 icon = ExtResource("1_bfwuv")
 script = ExtResource("2_bfwuv")
 panel = NodePath("Panel")
 metadata/_custom_type_script = "uid://ding2kjlr1678"
 
-[node name="select" parent="." instance=ExtResource("3_4gmmi")]
+[node name="select" parent="." unique_id=1689158481 instance=ExtResource("3_4gmmi")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,7 +72,7 @@ patch_margin_top = 16
 patch_margin_right = 16
 patch_margin_bottom = 16
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1795087033]
 visible = false
 z_index = 1
 layout_mode = 1
@@ -81,7 +89,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xrlc4")
 
-[node name="Label" type="Label" parent="Panel"]
+[node name="Label" type="Label" parent="Panel" unique_id=485796721]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

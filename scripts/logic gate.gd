@@ -89,6 +89,8 @@ enum LOGIC_BLOCK_SIZES {
 @export var placing_color: Color = Color(1, 1, 1, 0.5)
 @export var overlapping_color: Color = Color(1, 0, 0, 0.5)
 
+var uses_logic_output_Channels: bool = false
+
 var mouse_off_set: Vector2 = Vector2.ZERO
 
 var is_placed: bool = false
@@ -151,6 +153,8 @@ func set_logic_gate_data(data: LogicGateData) -> void:
 	note_panel.visible = data.Note
 	note_name.text = "[b]" + data.header
 	
+	uses_logic_output_Channels = data.uses_logic_output_channels
+	
 	set_size(data.size)
 	
 	set_connection_mode(data.connection_mode)
@@ -200,7 +204,9 @@ func setup_configure() -> void:
 		configurator.container.add_child(enum_ui, true)
 	
 	if logic_gate_data.has_output_channels:
-		configurator.container.add_child(LOGIC_OUTPUT_CHANNEL.instantiate(), true)
+		var logic_output_channel: LogicOutputChannel = LOGIC_OUTPUT_CHANNEL.instantiate()
+		logic_output_channel.logic_gate = self
+		configurator.container.add_child(logic_output_channel, true)
 	
 	for i: ToggleSettings in logic_gate_data.toggles:
 		var toggle: ToggleUI = TOGGLE_UI.instantiate()

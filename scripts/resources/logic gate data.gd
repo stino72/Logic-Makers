@@ -11,6 +11,8 @@ extends Resource
 @export var size: LogicGate.LOGIC_BLOCK_SIZES = LogicGate.LOGIC_BLOCK_SIZES.SIZE_1X2
 @export var connection_mode: LineConnection.CONNECTION_MODE
 
+@export var uses_logic_output_channels: bool = false
+
 @export_group("Configurator")
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var configurator: bool = true
 

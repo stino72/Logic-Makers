@@ -17,5 +17,6 @@ metadata/_custom_type_script = "uid://nr33atm6oro3"
 script = ExtResource("3_wuaeb")
 name = "Functions Logic Gate"
 texture = ExtResource("4_5qgmr")
+uses_logic_output_channels = true
 enums = Array[ExtResource("2_0ubt0")]([SubResource("Resource_dfw4x")])
 metadata/_custom_type_script = "uid://b1apdn5e1wggw"
