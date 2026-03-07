@@ -131,6 +131,7 @@ func show_highlight() -> void:
 	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5 + over_lapping_gate.offset
 	highlight.rotation = over_lapping_gate.rotation
 	highlight.size = over_lapping_gate.texture.get_size()
+	highlight.pivot_offset = highlight.size * 0.5
 	highlight.show()
 
 

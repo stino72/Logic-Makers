@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://d2l4821trop8f"]
+[gd_scene load_steps=14 format=3 uid="uid://d2l4821trop8f"]
 
 [ext_resource type="Script" uid="uid://bymbh8j4188id" path="res://scripts/ui.gd" id="1_g5kmx"]
 [ext_resource type="PackedScene" uid="uid://dhd2mflcjtqws" path="res://scenes/ui/save button.tscn" id="1_u7n8c"]
@@ -11,7 +11,23 @@
 [ext_resource type="Texture2D" uid="uid://db7p358g50x78" path="res://textures/theme/empty.png" id="8_jcn1r"]
 [ext_resource type="PackedScene" uid="uid://bt1kvrvsgm7hw" path="res://scenes/ui/help mobile button.tscn" id="9_y220t"]
 
-[sub_resource type="Animation" id="Animation_uegxj"]
+[sub_resource type="Animation" id="Animation_y220t"]
+resource_name = "startup"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -55), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4kltc"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -26,32 +42,16 @@ tracks/0/keys = {
 "values": [Vector2(0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_jcn1r"]
-resource_name = "startup"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, -64), Vector2(0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_y220t"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hl07w"]
 _data = {
-&"RESET": SubResource("Animation_uegxj"),
-&"startup": SubResource("Animation_jcn1r")
+&"RESET": SubResource("Animation_4kltc"),
+&"startup": SubResource("Animation_y220t")
 }
 
-[node name="ui" type="CanvasLayer" unique_id=1858893071]
+[node name="ui" type="CanvasLayer"]
 script = ExtResource("1_g5kmx")
 
-[node name="Control" type="Control" parent="." unique_id=817179732]
+[node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,44 +60,44 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=70460096]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
 layout_mode = 1
 offset_left = 50.0
 offset_right = 302.0
 offset_bottom = 48.0
 theme_override_constants/separation = 0
 
-[node name="save button" parent="Control/HBoxContainer" unique_id=70439962 instance=ExtResource("1_u7n8c")]
+[node name="save button" parent="Control/HBoxContainer" instance=ExtResource("1_u7n8c")]
 layout_mode = 2
 
-[node name="load button" parent="Control/HBoxContainer" unique_id=1480457195 instance=ExtResource("2_f5cxw")]
+[node name="load button" parent="Control/HBoxContainer" instance=ExtResource("2_f5cxw")]
 layout_mode = 2
 
-[node name="export button" parent="Control/HBoxContainer" unique_id=1286150409 instance=ExtResource("3_aac20")]
+[node name="export button" parent="Control/HBoxContainer" instance=ExtResource("3_aac20")]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer" unique_id=1092158153]
-layout_mode = 2
-texture = ExtResource("5_7vp6q")
-
-[node name="preview button" parent="Control/HBoxContainer" unique_id=239652817 instance=ExtResource("6_uegxj")]
-layout_mode = 2
-
-[node name="TextureRect2" type="TextureRect" parent="Control/HBoxContainer" unique_id=624770726]
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("5_7vp6q")
 
-[node name="clear button" parent="Control/HBoxContainer" unique_id=1402018405 instance=ExtResource("5_0dwhk")]
+[node name="preview button" parent="Control/HBoxContainer" instance=ExtResource("6_uegxj")]
 layout_mode = 2
 
-[node name="help button" parent="Control/HBoxContainer" unique_id=651767662 instance=ExtResource("6_pfayw")]
+[node name="TextureRect2" type="TextureRect" parent="Control/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_7vp6q")
+
+[node name="clear button" parent="Control/HBoxContainer" instance=ExtResource("5_0dwhk")]
 layout_mode = 2
 
-[node name="help mobile button" parent="Control/HBoxContainer" unique_id=73916123 instance=ExtResource("9_y220t")]
+[node name="help button" parent="Control/HBoxContainer" instance=ExtResource("6_pfayw")]
+layout_mode = 2
+
+[node name="help mobile button" parent="Control/HBoxContainer" instance=ExtResource("9_y220t")]
 visible = false
 layout_mode = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1605077216]
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
 modulate = Color(0.07092724, 0.11867834, 0.1732451, 1)
 show_behind_parent = true
 position = Vector2(205.89891, 24.000002)
@@ -105,7 +105,7 @@ scale = Vector2(21.261288, 3.3101337)
 skew = 0.43633232
 texture = ExtResource("8_jcn1r")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Control" unique_id=1971698626]
+[node name="Sprite2D2" type="Sprite2D" parent="Control"]
 modulate = Color(0.050980393, 0.101960786, 0.16078432, 1)
 show_behind_parent = true
 position = Vector2(2.000001, 27)
@@ -113,5 +113,7 @@ scale = Vector2(3.2823465, 3.7239006)
 skew = 0.43633232
 texture = ExtResource("8_jcn1r")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=512149393]
-libraries/ = SubResource("AnimationLibrary_y220t")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hl07w")
+}

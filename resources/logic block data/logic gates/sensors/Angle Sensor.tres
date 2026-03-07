@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://dyqyx835a7jw2"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=13 format=3 uid="uid://dyqyx835a7jw2"]
 
 [ext_resource type="Texture2D" uid="uid://82w34b6os3qi" path="res://textures/logic blocks/Angle sensor base.png" id="1_l4ynw"]
 [ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_08klo"]

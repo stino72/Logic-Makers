@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://cubcltywskb1m"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=9 format=3 uid="uid://cubcltywskb1m"]
 
 [ext_resource type="Texture2D" uid="uid://dypinvdinthig" path="res://textures/logic blocks/Radio Sender Base.png" id="1_bao53"]
 [ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_w02b5"]

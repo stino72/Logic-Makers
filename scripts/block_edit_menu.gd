@@ -49,6 +49,7 @@ func toggle_menu(gate: LogicGate) -> void:
 		hide()
 
 
+
 func set_disabled(gate: LogicGate) -> void:
 	set_item_disabled(1, not gate.has_configurator)
 	set_item_disabled(2, not gate.has_configurator)

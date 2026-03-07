@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://duosogmvsypcq"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=9 format=3 uid="uid://duosogmvsypcq"]
 
 [ext_resource type="Texture2D" uid="uid://dwsft88w11o5u" path="res://textures/logic blocks/hue panel base.png" id="1_3i08e"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_643xo"]

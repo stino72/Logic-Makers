@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://e206rnr8ce3t"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=13 format=3 uid="uid://e206rnr8ce3t"]
 
 [ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="1_25rba"]
 [ext_resource type="Texture2D" uid="uid://828oryhq741e" path="res://textures/logic blocks/logic block base.png" id="1_v6qss"]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LogicGateData" format=3 uid="uid://cf7adxjhv2d2b"]
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=11 format=3 uid="uid://cf7adxjhv2d2b"]
 
 [ext_resource type="Texture2D" uid="uid://dn2m14eel3qnx" path="res://textures/logic blocks/piston base.png" id="1_0f5m6"]
 [ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="2_0f5m6"]

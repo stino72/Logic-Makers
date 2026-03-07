@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Logic Makers"
 run/main_scene="uid://bp5ihnqk8n7c4"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/bg_color=Color(0.047058824, 0.06666667, 0.09019608, 1)
 boot_splash/image="uid://dln2p0soxdhxq"
 config/icon="res://icon.svg"
