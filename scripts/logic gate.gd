@@ -170,6 +170,10 @@ func set_logic_gate_data(data: LogicGateData) -> void:
 		i.queue_free()
 	
 	setup_configure()
+	
+	await get_tree().process_frame
+	if not can_rotate:
+		rotate_gate(0)
 
 
 func set_connection_mode(connection_mode: LineConnection.CONNECTION_MODE) -> void:

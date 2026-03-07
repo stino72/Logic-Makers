@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://dbrokfyw0njuv"]
+[gd_scene load_steps=2 format=3 uid="uid://dbrokfyw0njuv"]
 
 [ext_resource type="Script" uid="uid://dpp3p50pvpqnt" path="res://scripts/popup_menu.gd" id="1_0gr6x"]
 
-[node name="block menu" type="PopupMenu" unique_id=1029225090 groups=["sub viewports"]]
+[node name="block menu" type="PopupMenu" groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(239, 340)
 visible = true
@@ -14,7 +14,7 @@ item_0/id = 0
 item_0/separator = true
 script = ExtResource("1_0gr6x")
 
-[node name="Boolean" type="PopupMenu" parent="." unique_id=272472081 groups=["sub viewports"]]
+[node name="Boolean" type="PopupMenu" parent="." groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(100, 116)
 min_size = Vector2i(100, 0)
@@ -30,7 +30,7 @@ item_2/id = 2
 item_3/text = "NOR"
 item_3/id = 3
 
-[node name="Arithmetics" type="PopupMenu" parent="." unique_id=547346155 groups=["sub viewports"]]
+[node name="Arithmetics" type="PopupMenu" parent="." groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(171, 197)
 min_size = Vector2i(100, 0)
@@ -54,7 +54,7 @@ item_6/id = 6
 item_7/text = "Divide (C0/C1)"
 item_7/id = 7
 
-[node name="Functions" type="PopupMenu" parent="." unique_id=1908155312 groups=["sub viewports"]]
+[node name="Functions" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 16
@@ -91,7 +91,7 @@ item_14/id = 14
 item_15/text = "Log10"
 item_15/id = 15
 
-[node name="Aggregate" type="PopupMenu" parent="." unique_id=2020475752 groups=["sub viewports"]]
+[node name="Aggregate" type="PopupMenu" parent="." groups=["sub viewports"]]
 size = Vector2i(134, 116)
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
@@ -105,7 +105,7 @@ item_2/id = 2
 item_3/text = "Maximum ( v )"
 item_3/id = 3
 
-[node name="Comparison" type="PopupMenu" parent="." unique_id=814535217 groups=["sub viewports"]]
+[node name="Comparison" type="PopupMenu" parent="." groups=["sub viewports"]]
 size = Vector2i(135, 170)
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
@@ -123,7 +123,7 @@ item_4/id = 4
 item_5/text = "Greater Equals"
 item_5/id = 5
 
-[node name="RC" type="PopupMenu" parent="." unique_id=504220170 groups=["sub viewports"]]
+[node name="RC" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 2
@@ -132,7 +132,7 @@ item_0/id = 1
 item_1/text = "Radio Receiver"
 item_1/id = 0
 
-[node name="Other" type="PopupMenu" parent="." unique_id=903809580 groups=["sub viewports"]]
+[node name="Other" type="PopupMenu" parent="." groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(145, 100)
 content_scale_stretch = 1
@@ -147,7 +147,7 @@ item_2/id = 2
 item_3/text = "Hue Light Panel"
 item_3/id = 3
 
-[node name="Sensors" type="PopupMenu" parent="." unique_id=310817191 groups=["sub viewports"]]
+[node name="Sensors" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 8
@@ -168,7 +168,7 @@ item_6/id = 6
 item_7/text = "Position Sensor (Longitude)"
 item_7/id = 7
 
-[node name="Mechanical" type="PopupMenu" parent="." unique_id=474264545 groups=["sub viewports"]]
+[node name="Mechanical" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 3
@@ -179,7 +179,7 @@ item_1/id = 1
 item_2/text = "Piston"
 item_2/id = 2
 
-[node name="Generic" type="PopupMenu" parent="." unique_id=1973238800 groups=["sub viewports"]]
+[node name="Generic" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
 item_count = 4
