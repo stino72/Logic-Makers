@@ -115,7 +115,8 @@ var rot: int = 0
 
 @onready var base: Sprite2D = $base
 
-@onready var configurator: Configurator = $configurator
+@onready var configurator: Configurator = $"configurator anchor/configurator"
+@onready var configurator_anchor: Node2D = $"configurator anchor"
 
 @onready var note_panel: Panel = $"note panel"
 @onready var note_name: RichTextLabel = $"note panel/Panel2/note name"
@@ -323,6 +324,8 @@ func rotate_gate(rotation_index: int) -> void:
 	
 	if not is_placed:
 		return
+	
+	configurator_anchor.global_rotation = 0
 	
 	for i: LineConnection in line_connections:
 		i.update_direction()
