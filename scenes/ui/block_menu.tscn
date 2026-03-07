@@ -51,7 +51,7 @@ item_5/text = "Power (x^Constant)"
 item_5/id = 5
 item_6/text = "Power (Constant^x)"
 item_6/id = 6
-item_7/text = "Divide (C0⁄C1)"
+item_7/text = "Divide (C0/C1)"
 item_7/id = 7
 
 [node name="Functions" type="PopupMenu" parent="." unique_id=1908155312 groups=["sub viewports"]]

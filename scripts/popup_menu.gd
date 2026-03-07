@@ -13,7 +13,7 @@ const BLOCKS = {
 	"Arithmetics Modulo (%)": preload("uid://cx3broq52cr3n"),
 	"Arithmetics Power (x^Constant)": preload("uid://ybto1ynv6dyf"),
 	"Arithmetics Power (Constant^x)": preload("uid://54pemat5oh0b"),
-	"Arithmetics Divide (C0⁄C1)": preload("uid://cjsfg41tg7788"),
+	"Arithmetics Divide (C0/C1)": preload("uid://cjsfg41tg7788"),
 	"Functions Absolute": preload("uid://b11pecdcmbaeg"),
 	"Functions Sign": preload("uid://ddavv2gbrkdvx"),
 	"Functions Cos": preload("uid://cigtwijdu72j6"),
