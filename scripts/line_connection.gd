@@ -23,7 +23,7 @@ var connected_lines: Array[ConnectionLine]
 @onready var marker: SizeMarker = $marker
 
 func _ready() -> void:
-	dir = global_position.direction_to(start_point.global_position)
+	update_direction()
 	
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	line_connection_area.mouse_entered.connect(buildzone._on_line_connection_mouse_entered.bind(self))
@@ -36,6 +36,10 @@ func _ready() -> void:
 
 func set_marker() -> void:
 	marker.active = true if connected_lines.size() > 0 else false
+
+
+func update_direction() -> void:
+	dir = global_position.direction_to(start_point.global_position)
 
 
 func update_lines() -> void:

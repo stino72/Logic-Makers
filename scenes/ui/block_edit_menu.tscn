@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://c6y8qk1cc37ej"]
+[gd_scene format=3 uid="uid://c6y8qk1cc37ej"]
 
 [ext_resource type="Script" uid="uid://dst1xfrr30s1h" path="res://scripts/block_edit_menu.gd" id="1_u7upm"]
 [ext_resource type="PackedScene" uid="uid://dbrokfyw0njuv" path="res://scenes/ui/block_menu.tscn" id="2_hffwh"]
+[ext_resource type="Script" uid="uid://co0fth0qjunbw" path="res://scripts/rotation_menu.gd" id="3_fvih8"]
 [ext_resource type="Script" uid="uid://b1aak7q6wkmpi" path="res://scripts/color_menu.gd" id="3_h61dh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hffwh"]
@@ -12,7 +13,7 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.8, 0.8, 0.8, 0)
 
-[node name="block edit menu" type="PopupMenu" groups=["sub viewports"]]
+[node name="block edit menu" type="PopupMenu" unique_id=2114334746 groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(220, 108)
 visible = true
@@ -35,11 +36,23 @@ item_4/id = 4
 item_4/separator = true
 script = ExtResource("1_u7upm")
 
-[node name="block menu" parent="." instance=ExtResource("2_hffwh")]
+[node name="block menu" parent="." unique_id=255300748 instance=ExtResource("2_hffwh")]
 visible = false
 editmode = true
 
-[node name="Color menu" type="PopupMenu" parent="." groups=["sub viewports"]]
+[node name="Rotation menu" type="PopupMenu" parent="." unique_id=841300689]
+item_count = 4
+item_0/text = "0°"
+item_0/id = 0
+item_1/text = "90°"
+item_1/id = 1
+item_2/text = "180°"
+item_2/id = 2
+item_3/text = "270°"
+item_3/id = 3
+script = ExtResource("3_fvih8")
+
+[node name="Color menu" type="PopupMenu" parent="." unique_id=1001085469 groups=["sub viewports"]]
 oversampling_override = 1.0
 size = Vector2i(314, 178)
 content_scale_stretch = 1
@@ -59,7 +72,7 @@ item_5/id = 5
 item_5/disabled = true
 script = ExtResource("3_h61dh")
 
-[node name="Color button Container" type="GridContainer" parent="Color menu"]
+[node name="Color button Container" type="GridContainer" parent="Color menu" unique_id=977488048]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -73,11 +86,11 @@ theme_override_constants/h_separation = 1
 theme_override_constants/v_separation = 1
 columns = 9
 
-[node name="Button" type="Button" parent="Color menu/Color button Container"]
+[node name="Button" type="Button" parent="Color menu/Color button Container" unique_id=1641640046]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button" unique_id=1730891631]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -87,11 +100,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button2" type="Button" parent="Color menu/Color button Container"]
+[node name="Button2" type="Button" parent="Color menu/Color button Container" unique_id=1571372762]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button2"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button2" unique_id=1219893544]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -101,11 +114,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button3" type="Button" parent="Color menu/Color button Container"]
+[node name="Button3" type="Button" parent="Color menu/Color button Container" unique_id=47288871]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button3"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button3" unique_id=1118783496]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -115,11 +128,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button4" type="Button" parent="Color menu/Color button Container"]
+[node name="Button4" type="Button" parent="Color menu/Color button Container" unique_id=2093528435]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button4"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button4" unique_id=529272082]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -129,11 +142,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button5" type="Button" parent="Color menu/Color button Container"]
+[node name="Button5" type="Button" parent="Color menu/Color button Container" unique_id=1569332132]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button5"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button5" unique_id=2145132677]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -143,11 +156,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button6" type="Button" parent="Color menu/Color button Container"]
+[node name="Button6" type="Button" parent="Color menu/Color button Container" unique_id=178541446]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button6"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button6" unique_id=195701504]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -157,11 +170,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button7" type="Button" parent="Color menu/Color button Container"]
+[node name="Button7" type="Button" parent="Color menu/Color button Container" unique_id=1002173684]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button7"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button7" unique_id=655820245]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -171,11 +184,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button8" type="Button" parent="Color menu/Color button Container"]
+[node name="Button8" type="Button" parent="Color menu/Color button Container" unique_id=145359575]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button8"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button8" unique_id=932468499]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -185,11 +198,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button9" type="Button" parent="Color menu/Color button Container"]
+[node name="Button9" type="Button" parent="Color menu/Color button Container" unique_id=990005151]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button9"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button9" unique_id=1995127122]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -199,11 +212,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button10" type="Button" parent="Color menu/Color button Container"]
+[node name="Button10" type="Button" parent="Color menu/Color button Container" unique_id=2071031739]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button10"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button10" unique_id=846198251]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -213,11 +226,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button11" type="Button" parent="Color menu/Color button Container"]
+[node name="Button11" type="Button" parent="Color menu/Color button Container" unique_id=1722511035]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button11"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button11" unique_id=1686080681]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -227,11 +240,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button12" type="Button" parent="Color menu/Color button Container"]
+[node name="Button12" type="Button" parent="Color menu/Color button Container" unique_id=1992936502]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button12"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button12" unique_id=5403477]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -241,11 +254,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button13" type="Button" parent="Color menu/Color button Container"]
+[node name="Button13" type="Button" parent="Color menu/Color button Container" unique_id=464713744]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button13"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button13" unique_id=2026134163]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -255,11 +268,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button14" type="Button" parent="Color menu/Color button Container"]
+[node name="Button14" type="Button" parent="Color menu/Color button Container" unique_id=506151330]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button14"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button14" unique_id=625276125]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -269,11 +282,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button15" type="Button" parent="Color menu/Color button Container"]
+[node name="Button15" type="Button" parent="Color menu/Color button Container" unique_id=1561631467]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button15"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button15" unique_id=1317838330]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -283,11 +296,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button16" type="Button" parent="Color menu/Color button Container"]
+[node name="Button16" type="Button" parent="Color menu/Color button Container" unique_id=1800988215]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button16"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button16" unique_id=1798150581]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,11 +310,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button17" type="Button" parent="Color menu/Color button Container"]
+[node name="Button17" type="Button" parent="Color menu/Color button Container" unique_id=384331395]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button17"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button17" unique_id=1758156336]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -311,11 +324,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button18" type="Button" parent="Color menu/Color button Container"]
+[node name="Button18" type="Button" parent="Color menu/Color button Container" unique_id=890061889]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button18"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button18" unique_id=1413540436]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -325,11 +338,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button19" type="Button" parent="Color menu/Color button Container"]
+[node name="Button19" type="Button" parent="Color menu/Color button Container" unique_id=1956519633]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button19"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button19" unique_id=60433930]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -339,11 +352,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button20" type="Button" parent="Color menu/Color button Container"]
+[node name="Button20" type="Button" parent="Color menu/Color button Container" unique_id=1589389545]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button20"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button20" unique_id=47686984]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -353,11 +366,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button21" type="Button" parent="Color menu/Color button Container"]
+[node name="Button21" type="Button" parent="Color menu/Color button Container" unique_id=1041222243]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button21"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button21" unique_id=1656634251]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -367,11 +380,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button22" type="Button" parent="Color menu/Color button Container"]
+[node name="Button22" type="Button" parent="Color menu/Color button Container" unique_id=602809471]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button22"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button22" unique_id=1690211503]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -381,11 +394,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button23" type="Button" parent="Color menu/Color button Container"]
+[node name="Button23" type="Button" parent="Color menu/Color button Container" unique_id=1070316004]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button23"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button23" unique_id=1425287586]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -395,11 +408,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button24" type="Button" parent="Color menu/Color button Container"]
+[node name="Button24" type="Button" parent="Color menu/Color button Container" unique_id=1111085158]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button24"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button24" unique_id=878274298]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -409,11 +422,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button25" type="Button" parent="Color menu/Color button Container"]
+[node name="Button25" type="Button" parent="Color menu/Color button Container" unique_id=97063636]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button25"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button25" unique_id=393476568]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -423,11 +436,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button26" type="Button" parent="Color menu/Color button Container"]
+[node name="Button26" type="Button" parent="Color menu/Color button Container" unique_id=811007330]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button26"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button26" unique_id=1729350580]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -437,11 +450,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button27" type="Button" parent="Color menu/Color button Container"]
+[node name="Button27" type="Button" parent="Color menu/Color button Container" unique_id=989739571]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button27"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button27" unique_id=1226066321]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -451,11 +464,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button28" type="Button" parent="Color menu/Color button Container"]
+[node name="Button28" type="Button" parent="Color menu/Color button Container" unique_id=2129870946]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button28"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button28" unique_id=838863815]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -465,11 +478,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button29" type="Button" parent="Color menu/Color button Container"]
+[node name="Button29" type="Button" parent="Color menu/Color button Container" unique_id=289007075]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button29"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button29" unique_id=1060857152]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -479,11 +492,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button30" type="Button" parent="Color menu/Color button Container"]
+[node name="Button30" type="Button" parent="Color menu/Color button Container" unique_id=1648939976]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button30"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button30" unique_id=1994426276]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -493,11 +506,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button31" type="Button" parent="Color menu/Color button Container"]
+[node name="Button31" type="Button" parent="Color menu/Color button Container" unique_id=749642725]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button31"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button31" unique_id=666850500]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -507,11 +520,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button32" type="Button" parent="Color menu/Color button Container"]
+[node name="Button32" type="Button" parent="Color menu/Color button Container" unique_id=1863831754]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button32"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button32" unique_id=16246361]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -521,11 +534,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button33" type="Button" parent="Color menu/Color button Container"]
+[node name="Button33" type="Button" parent="Color menu/Color button Container" unique_id=1387412916]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button33"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button33" unique_id=1785455932]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -535,11 +548,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button34" type="Button" parent="Color menu/Color button Container"]
+[node name="Button34" type="Button" parent="Color menu/Color button Container" unique_id=1341509040]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button34"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button34" unique_id=1945558454]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -549,11 +562,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button35" type="Button" parent="Color menu/Color button Container"]
+[node name="Button35" type="Button" parent="Color menu/Color button Container" unique_id=1106955833]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button35"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button35" unique_id=1988206059]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -563,11 +576,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button36" type="Button" parent="Color menu/Color button Container"]
+[node name="Button36" type="Button" parent="Color menu/Color button Container" unique_id=848400967]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button36"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button36" unique_id=597761555]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -577,11 +590,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button37" type="Button" parent="Color menu/Color button Container"]
+[node name="Button37" type="Button" parent="Color menu/Color button Container" unique_id=381196347]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button37"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button37" unique_id=1883284099]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -591,11 +604,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button38" type="Button" parent="Color menu/Color button Container"]
+[node name="Button38" type="Button" parent="Color menu/Color button Container" unique_id=1790358658]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button38"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button38" unique_id=488772916]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -605,11 +618,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button39" type="Button" parent="Color menu/Color button Container"]
+[node name="Button39" type="Button" parent="Color menu/Color button Container" unique_id=1967882222]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button39"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button39" unique_id=576570181]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -619,11 +632,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button40" type="Button" parent="Color menu/Color button Container"]
+[node name="Button40" type="Button" parent="Color menu/Color button Container" unique_id=1002215347]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button40"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button40" unique_id=1899143276]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -633,11 +646,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button41" type="Button" parent="Color menu/Color button Container"]
+[node name="Button41" type="Button" parent="Color menu/Color button Container" unique_id=1674684241]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button41"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button41" unique_id=928266793]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -647,11 +660,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button42" type="Button" parent="Color menu/Color button Container"]
+[node name="Button42" type="Button" parent="Color menu/Color button Container" unique_id=890288615]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button42"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button42" unique_id=127245670]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -661,11 +674,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button43" type="Button" parent="Color menu/Color button Container"]
+[node name="Button43" type="Button" parent="Color menu/Color button Container" unique_id=426765152]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button43"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button43" unique_id=1064241806]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -675,11 +688,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button44" type="Button" parent="Color menu/Color button Container"]
+[node name="Button44" type="Button" parent="Color menu/Color button Container" unique_id=1771753650]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button44"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button44" unique_id=926914019]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -689,11 +702,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button45" type="Button" parent="Color menu/Color button Container"]
+[node name="Button45" type="Button" parent="Color menu/Color button Container" unique_id=1323740539]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button45"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button45" unique_id=562554960]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -703,11 +716,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button46" type="Button" parent="Color menu/Color button Container"]
+[node name="Button46" type="Button" parent="Color menu/Color button Container" unique_id=338897657]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button46"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button46" unique_id=8388140]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -717,11 +730,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button47" type="Button" parent="Color menu/Color button Container"]
+[node name="Button47" type="Button" parent="Color menu/Color button Container" unique_id=1387341138]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button47"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button47" unique_id=986321452]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -731,11 +744,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button48" type="Button" parent="Color menu/Color button Container"]
+[node name="Button48" type="Button" parent="Color menu/Color button Container" unique_id=871994932]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button48"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button48" unique_id=146288855]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -745,11 +758,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button49" type="Button" parent="Color menu/Color button Container"]
+[node name="Button49" type="Button" parent="Color menu/Color button Container" unique_id=1718632921]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button49"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button49" unique_id=1344171314]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -759,11 +772,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button50" type="Button" parent="Color menu/Color button Container"]
+[node name="Button50" type="Button" parent="Color menu/Color button Container" unique_id=1347332344]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button50"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button50" unique_id=496401481]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -773,11 +786,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button51" type="Button" parent="Color menu/Color button Container"]
+[node name="Button51" type="Button" parent="Color menu/Color button Container" unique_id=443166937]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button51"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button51" unique_id=1050881963]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -787,11 +800,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button52" type="Button" parent="Color menu/Color button Container"]
+[node name="Button52" type="Button" parent="Color menu/Color button Container" unique_id=1031699507]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button52"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button52" unique_id=1769734947]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -801,11 +814,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button53" type="Button" parent="Color menu/Color button Container"]
+[node name="Button53" type="Button" parent="Color menu/Color button Container" unique_id=281038838]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button53"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button53" unique_id=1285043316]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -815,11 +828,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
-[node name="Button54" type="Button" parent="Color menu/Color button Container"]
+[node name="Button54" type="Button" parent="Color menu/Color button Container" unique_id=90300123]
 custom_minimum_size = Vector2(28, 23)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button54"]
+[node name="Panel" type="Panel" parent="Color menu/Color button Container/Button54" unique_id=317668111]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -830,3 +843,4 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hffwh")
 
 [connection signal="index_pressed" from="." to="." method="_on_index_pressed"]
+[connection signal="index_pressed" from="Rotation menu" to="Rotation menu" method="_on_index_pressed"]

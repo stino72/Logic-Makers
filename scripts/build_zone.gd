@@ -103,7 +103,13 @@ func gate_edit() -> void:
 		if Input.is_action_just_pressed("toggle configurator") and over_lapping_gate.has_configurator:
 			over_lapping_gate.show_configurator = !over_lapping_gate.show_configurator
 			menus.close_all()
-	
+		
+		if (Input.is_action_just_pressed("rotate left") or Input.is_action_just_pressed("rotate right")) and over_lapping_gate.can_rotate:
+			var rot: int = over_lapping_gate.rot + roundi(Input.get_axis("rotate left", "rotate right"))
+			rot = wrapi(rot, 0, 4)
+			over_lapping_gate.rotate_gate(rot)
+			show_highlight()
+		
 	if not current_gate:
 		return
 	
@@ -123,6 +129,7 @@ func show_highlight() -> void:
 		return
 	
 	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5 + over_lapping_gate.offset
+	highlight.rotation = over_lapping_gate.rotation
 	highlight.size = over_lapping_gate.texture.get_size()
 	highlight.show()
 
@@ -152,7 +159,7 @@ func place_line(conncetion: LineConnection) -> void:
 			return
 		
 		line_start = conncetion
-		show_preview_arrow(conncetion.start_point.global_position, conncetion.rotation, conncetion.owner.gate_color)
+		show_preview_arrow(conncetion.start_point.global_position, conncetion.global_rotation, conncetion.owner.gate_color)
 	
 	if line_start.owner != conncetion.owner:
 		if not is_valid_end(conncetion):

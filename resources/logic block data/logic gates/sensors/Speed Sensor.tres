@@ -45,6 +45,7 @@ metadata/_custom_type_script = "uid://3dubb0rb8upm"
 script = ExtResource("2_tfmuy")
 name = "Speed Sensor"
 texture = ExtResource("3_mp2x4")
+can_rotate = true
 input_count = 1
 variables = Array[ExtResource("5_g3u8u")]([SubResource("Resource_qwsmq"), SubResource("Resource_mp2x4")])
 enums = Array[ExtResource("1_mp2x4")]([SubResource("Resource_g3u8u")])

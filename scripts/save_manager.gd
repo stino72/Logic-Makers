@@ -144,12 +144,13 @@ func generate_save_file() -> String:
 func save_logic_gate(gate: LogicGate) -> Dictionary[String, Variant]:
 	return {
 		"n" = gate.name,
-		"x" = gate.position.x / 128,
-		"y" = gate.position.y / 128,
+		"x" = floorf(gate.position.x / 128),
+		"y" = floorf(gate.position.y / 128),
 		"c" = Colors.TRAILMAKERS_COLORS.find(gate.gate_color),
 		"d" = FILES.find(gate.logic_gate_data.resource_path.replace("res://resources/logic block data/", "")),
+		"r" = gate.rot,
 		"o" = save_configurator(gate.configurator),
-		"t" = gate.note_text.text
+		"t" = gate.note_text.text,
 	}
 
 
@@ -300,6 +301,9 @@ func load_logic_gate(data: Dictionary, version: int) -> void:
 		var color: int = data["c"]
 		color = 53 if color == -1 else color
 		new_gate.set_color(Colors.TRAILMAKERS_COLORS[color])
+	
+	if data.has("r"):
+		new_gate.rotate_gate(data["r"])
 	
 	load_configuator_data(new_gate, data["o"], data["d"], version)
 	

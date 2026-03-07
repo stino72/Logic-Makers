@@ -9,6 +9,7 @@ extends Resource
 @export var color_override: Color = Color.WHITE
 
 @export var size: LogicGate.LOGIC_BLOCK_SIZES = LogicGate.LOGIC_BLOCK_SIZES.SIZE_1X2
+@export var can_rotate: bool = false
 @export var connection_mode: LineConnection.CONNECTION_MODE
 
 @export var uses_logic_output_channels: bool = false

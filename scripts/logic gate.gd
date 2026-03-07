@@ -76,7 +76,6 @@ const SIZE_MARKERS_POS_2X2 = [
 	Vector2(128, -192),
 ]
 
-
 enum LOGIC_BLOCK_SIZES {
 	SIZE_1X1,
 	SIZE_1X2,
@@ -92,6 +91,7 @@ enum LOGIC_BLOCK_SIZES {
 var uses_logic_output_Channels: bool = false
 
 var mouse_off_set: Vector2 = Vector2.ZERO
+var mouse_off_set_rotation: Vector2 = Vector2.ZERO
 
 var is_placed: bool = false
 
@@ -104,6 +104,9 @@ var line_connections: Array[LineConnection]
 
 var has_configurator: bool = true
 var color_able: bool = true
+var can_rotate: bool = false
+
+var rot: int = 0
 
 @onready var line_group: Node2D = %g
 @onready var size_markers_group: Node2D = $"size markers group"
@@ -149,6 +152,8 @@ func set_logic_gate_data(data: LogicGateData) -> void:
 	else:
 		if not Colors.TRAILMAKERS_COLORS.has(gate_color) and gate_color != Colors.BLACK_OVERRIDE:
 			set_color(Color.WHITE)
+	
+	can_rotate = data.can_rotate
 	
 	note_panel.visible = data.Note
 	note_name.text = "[b]" + data.header
@@ -221,7 +226,9 @@ func _process(_delta: float) -> void:
 	if is_placed:
 		return
 	
-	position = (get_global_mouse_position() + mouse_off_set).snappedf(128)
+	position = (get_global_mouse_position() + mouse_off_set + mouse_off_set_rotation).snappedf(128)
+	if rotation != 0:
+		position += Vector2.ONE * 63.999
 	
 	modulate = overlapping_color if is_overlaping() else placing_color
 	
@@ -283,6 +290,48 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 	if not is_placed:
 		return
 	
+	finalize_changes()
+
+
+func rotate_gate(rotation_index: int) -> void:
+	rot = rotation_index
+	
+	match rotation_index:
+		0: # 0 degrees
+			flip_h = false
+			base.flip_v = false
+			rotation = 0
+			position = position.snappedf(128)
+			mouse_off_set_rotation = Vector2.ZERO
+		1: # 90 degrees
+			flip_h = false
+			base.flip_v = true
+			rotation = PI * 0.5
+			position = position.snappedf(128) + Vector2.ONE * 63.999
+			mouse_off_set_rotation = Vector2(-64, -64)
+		2: # 180 degrees
+			flip_h = true
+			base.flip_v = false
+			rotation = 0
+			position = position.snappedf(128)
+			mouse_off_set_rotation = Vector2.ZERO
+		3: # 270 degrees
+			flip_h = true
+			base.flip_v = true
+			rotation = PI * 0.5
+			position = position.snappedf(128) + Vector2.ONE * 63.999
+	
+	if not is_placed:
+		return
+	
+	for i: LineConnection in line_connections:
+		i.update_direction()
+		i.update_lines()
+	
+	finalize_changes()
+
+
+func finalize_changes() -> void:
 	configurator.update_line()
 	
 	await get_tree().physics_frame

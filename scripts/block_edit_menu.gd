@@ -8,10 +8,11 @@ var scale: float = 1
 func _ready() -> void:
 	add_submenu_node_item("Change Type", $"block menu", 5)
 	add_submenu_node_item("Change Color", $"Color menu", 6)
-	add_separator("", 7)
-	add_item("Move", 8)
-	add_separator("", 9)
-	add_item("Delete", 10)
+	add_submenu_node_item("Set Rotation", $"Rotation menu", 7)
+	add_separator("", 8)
+	add_item("Move", 9)
+	add_separator("", 10)
+	add_item("Delete", 11)
 	
 	Global.mobile_set.connect(_on_mobile_set)
 
@@ -23,8 +24,8 @@ func _on_mobile_set(mobile: bool) -> void:
 	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
 	set_item_accelerator(1, KEY_MASK_CTRL | KEY_E)
 	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
-	set_item_accelerator(8, KEY_MASK_CTRL | KEY_X)
-	set_item_accelerator(10, KEY_DELETE)
+	set_item_accelerator(9, KEY_MASK_CTRL | KEY_X)
+	set_item_accelerator(11, KEY_DELETE)
 
 
 func set_popup_size(popup_size: float) -> void:
@@ -54,6 +55,7 @@ func set_disabled(gate: LogicGate) -> void:
 	set_item_disabled(3, not gate.has_configurator)
 	
 	set_item_disabled(6, not gate.color_able)
+	set_item_disabled(7, not gate.can_rotate)
 
 
 func _on_index_pressed(index: int) -> void:
@@ -70,7 +72,7 @@ func _on_index_pressed(index: int) -> void:
 			editing_gate.configurator.position = Vector2.ZERO
 			editing_gate.configurator.update_line()
 			
-		8: # move
+		9: # move
 			if Global.is_mobile:
 				await get_tree().process_frame
 				await get_tree().process_frame
@@ -79,7 +81,7 @@ func _on_index_pressed(index: int) -> void:
 			buildzone.highlight.hide()
 			buildzone.current_gate = editing_gate
 			
-		10: # delete
+		11: # delete
 			editing_gate.delete()
 			
 			buildzone.highlight.hide()
