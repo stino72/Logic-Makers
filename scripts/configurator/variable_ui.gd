@@ -1,6 +1,8 @@
 class_name VariableUI
 extends ConfigProperty
 
+signal set_value_changed(value: float)
+
 @export var name_label: Label
 
 @export var line_edit: LineEdit
@@ -20,6 +22,11 @@ extends ConfigProperty
 var last_valid_text: String = ""
 
 var pinned: bool = false
+
+var set_value = 0:
+	set(i):
+		set_value = i
+		set_value_changed.emit(i)
 
 func _ready() -> void:
 	name_label.text = variable_name
@@ -78,6 +85,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 		value = snappedf(value, 0.0001)
 		line_edit.text = str(value)
 	
+	set_value = value
 	last_valid_text = line_edit.text
 
 
@@ -90,6 +98,8 @@ func _on_slider_value_changed(value: float) -> void:
 		line_edit.text = "%3.2f" % value
 		if line_edit.text.ends_with("0"):
 			line_edit.text = line_edit.text.erase(line_edit.text.length() - 1)
+			
+	set_value = value
 	last_valid_text = line_edit.text
 
 
@@ -110,7 +120,7 @@ func _on_preview_changed(preview: bool) -> void:
 		pin_button.visible = not preview
 	
 	var config: Configurator = get_parent().get_parent()
-	if slider.value == default_value and preview and not config.pinned and not pinned:
+	if set_value == default_value and preview and not config.pinned and not pinned:
 		hide()
 	else:
 		show()

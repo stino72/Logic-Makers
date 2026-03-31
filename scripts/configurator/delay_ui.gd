@@ -18,7 +18,7 @@ func _ready() -> void:
 	select.active = false
 	
 	Global.preview_changed.connect(_on_preview_changed)
-	if delay_slider.value == 0 and durration_slider.value == 0 and Global.is_preview:
+	if delay.set_value == 0 and duration.set_value == 0 and Global.is_preview:
 		hide()
 
 
@@ -40,7 +40,7 @@ func _on_slider_value_changed(value: float) -> void:
 
 func _on_preview_changed(preview: bool) -> void:
 	var config: Configurator = get_parent().get_parent()
-	if delay_slider.value == 0 and durration_slider.value == 0 and preview and not config.pinned:
+	if delay.set_value == 0 and duration.set_value == 0 and preview and not config.pinned:
 		hide()
 	else:
 		show()

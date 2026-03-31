@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://1ujpgs4h8pjl"]
+[gd_scene load_steps=12 format=3 uid="uid://1ujpgs4h8pjl"]
 
 [ext_resource type="Texture2D" uid="uid://c16eygq6jofdb" path="res://textures/logic blocks/Boolean/OR gate.png" id="1_0cgve"]
 [ext_resource type="Script" uid="uid://cpbxj6r4j3ywe" path="res://scripts/logic gate.gd" id="1_8eqh7"]
@@ -31,120 +31,120 @@ content_margin_right = 0.0
 content_margin_bottom = 4.0
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[node name="Logic gate" type="Sprite2D" unique_id=1784508827]
+[node name="Logic gate" type="Sprite2D"]
 texture = ExtResource("1_0cgve")
 script = ExtResource("1_8eqh7")
 metadata/_custom_type_script = "uid://cpbxj6r4j3ywe"
 
-[node name="g" type="Node2D" parent="." unique_id=887542794]
+[node name="g" type="Node2D" parent="."]
 unique_name_in_owner = true
 
-[node name="tc" parent="g" unique_id=368683443 instance=ExtResource("5_0cgve")]
+[node name="tc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(0, -224)
 
-[node name="tr" parent="g" unique_id=390757522 instance=ExtResource("5_0cgve")]
+[node name="tr" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(63.999996, -224)
 
-[node name="tl" parent="g" unique_id=1854548821 instance=ExtResource("5_0cgve")]
+[node name="tl" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-63.999996, -224)
 
-[node name="bc" parent="g" unique_id=2013366729 instance=ExtResource("5_0cgve")]
+[node name="bc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(0, 96)
 rotation = -3.1415925
 
-[node name="br" parent="g" unique_id=44778815 instance=ExtResource("5_0cgve")]
+[node name="br" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(63.999996, 96)
 rotation = -3.1415925
 
-[node name="bl" parent="g" unique_id=1507013787 instance=ExtResource("5_0cgve")]
+[node name="bl" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-63.999996, 96)
 rotation = -3.1415925
 
-[node name="lc" parent="g" unique_id=1326797263 instance=ExtResource("5_0cgve")]
+[node name="lc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, -64)
 rotation = -1.5707964
 
-[node name="lb" parent="g" unique_id=351029612 instance=ExtResource("5_0cgve")]
+[node name="lb" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, 0)
 rotation = -1.5707964
 
-[node name="lt" parent="g" unique_id=710994049 instance=ExtResource("5_0cgve")]
+[node name="lt" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(-160, -128)
 rotation = -1.5707964
 
-[node name="rc" parent="g" unique_id=189862623 instance=ExtResource("5_0cgve")]
+[node name="rc" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(160, -64)
 rotation = 1.5707964
 
-[node name="rb" parent="g" unique_id=1746831487 instance=ExtResource("5_0cgve")]
+[node name="rb" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(160, 0)
 rotation = 1.5707964
 
-[node name="rt" parent="g" unique_id=1098410559 instance=ExtResource("5_0cgve")]
+[node name="rt" parent="g" instance=ExtResource("5_0cgve")]
 position = Vector2(160, -128)
 rotation = 1.5707964
 
-[node name="Area2D" type="Area2D" parent="." unique_id=2050564081]
+[node name="Area2D" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=120241897]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 z_index = 90
 shape = SubResource("RectangleShape2D_iqory")
 
-[node name="base" type="Sprite2D" parent="." unique_id=1202278440]
+[node name="base" type="Sprite2D" parent="."]
 z_index = 1
 texture = ExtResource("4_3rgqt")
 
-[node name="size markers group" type="Node2D" parent="." unique_id=1825932]
+[node name="size markers group" type="Node2D" parent="."]
 
-[node name="bl" type="Marker2D" parent="size markers group" unique_id=1651377322 groups=["size markers"]]
+[node name="bl" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(-128, 64)
 script = ExtResource("5_7xii0")
 
-[node name="debug icon" type="Sprite2D" parent="size markers group/bl" unique_id=1420248815]
+[node name="debug icon" type="Sprite2D" parent="size markers group/bl"]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_p316v")
 
-[node name="br" type="Marker2D" parent="size markers group" unique_id=1848726066 groups=["size markers"]]
+[node name="br" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(128, 64)
 script = ExtResource("5_7xii0")
 
-[node name="debug icon" type="Sprite2D" parent="size markers group/br" unique_id=1549879054]
+[node name="debug icon" type="Sprite2D" parent="size markers group/br"]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_p316v")
 
-[node name="tl" type="Marker2D" parent="size markers group" unique_id=1822170092 groups=["size markers"]]
+[node name="tl" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(-128, -64)
 script = ExtResource("5_7xii0")
 
-[node name="debug icon" type="Sprite2D" parent="size markers group/tl" unique_id=1760197028]
+[node name="debug icon" type="Sprite2D" parent="size markers group/tl"]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_p316v")
 
-[node name="tr" type="Marker2D" parent="size markers group" unique_id=1365418879 groups=["size markers"]]
+[node name="tr" type="Marker2D" parent="size markers group" groups=["size markers"]]
 position = Vector2(128, -64)
 script = ExtResource("5_7xii0")
 
-[node name="debug icon" type="Sprite2D" parent="size markers group/tr" unique_id=638256087]
+[node name="debug icon" type="Sprite2D" parent="size markers group/tr"]
 visible = false
 z_index = 4096
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_p316v")
 
-[node name="configurator anchor" type="Node2D" parent="." unique_id=299726081]
+[node name="configurator anchor" type="Node2D" parent="."]
 
-[node name="configurator" parent="configurator anchor" unique_id=1713516729 node_paths=PackedStringArray("logic_gate") instance=ExtResource("6_3rgqt")]
+[node name="configurator" parent="configurator anchor" node_paths=PackedStringArray("logic_gate") instance=ExtResource("6_3rgqt")]
 visible = false
 offset_top = 0.0
 offset_bottom = 100.0
 logic_gate = NodePath("../..")
 
-[node name="note panel" type="Panel" parent="." unique_id=872120621 groups=["mobile pressed ignore"]]
+[node name="note panel" type="Panel" parent="." groups=["mobile pressed ignore"]]
 visible = false
 offset_left = -128.0
 offset_top = -48.0
@@ -153,7 +153,7 @@ offset_bottom = 64.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0cgve")
 
-[node name="Panel2" type="Panel" parent="note panel" unique_id=130461354 groups=["mobile pressed ignore"]]
+[node name="Panel2" type="Panel" parent="note panel" groups=["mobile pressed ignore"]]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -161,7 +161,7 @@ offset_top = -16.0
 offset_bottom = 8.0
 grow_horizontal = 2
 
-[node name="note name" type="RichTextLabel" parent="note panel/Panel2" unique_id=604381651 groups=["mobile pressed ignore"]]
+[node name="note name" type="RichTextLabel" parent="note panel/Panel2" groups=["mobile pressed ignore"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -174,7 +174,7 @@ text = "[b]Note"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="note text" type="TextEdit" parent="note panel" unique_id=322396643]
+[node name="note text" type="TextEdit" parent="note panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
