@@ -1,59 +1,65 @@
-[gd_scene load_steps=12 format=3 uid="uid://c12x4w7qes2e5"]
+[gd_scene load_steps=15 format=3 uid="uid://c12x4w7qes2e5"]
 
 [ext_resource type="Script" uid="uid://bye0ftkplrmrv" path="res://scripts/configurator/delay_ui.gd" id="1_4aan4"]
 [ext_resource type="Script" uid="uid://nn2dcklhnh5q" path="res://scripts/configurator/variable_ui.gd" id="1_24c3v"]
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="3_j34wq"]
 [ext_resource type="PackedScene" uid="uid://jjbjyp7g07hg" path="res://scenes/ui/configurator/select.tscn" id="4_aixkp"]
-[ext_resource type="Script" uid="uid://csqalmv37rgxu" path="res://scripts/configurator/slider.gd" id="4_q2ra5"]
+[ext_resource type="Texture2D" uid="uid://du3tad7151i7e" path="res://textures/theme/slider button.png" id="5_pk0gj"]
+[ext_resource type="Script" uid="uid://cfy7e50jayr2j" path="res://scripts/slider button.gd" id="6_67adm"]
+[ext_resource type="Texture2D" uid="uid://bs42yldlfw3yu" path="res://textures/theme/slider button disabled.png" id="7_s3tol"]
+[ext_resource type="Texture2D" uid="uid://u335e6kmn5mk" path="res://textures/theme/slider button right.png" id="8_2v2vr"]
+[ext_resource type="Texture2D" uid="uid://dle5nos5wybfr" path="res://textures/theme/slider button right disabled.png" id="9_vjp1o"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aixkp"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iv875"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.3137255)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4iswu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4aan4"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqynh"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gu60"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 corner_detail = 5
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_4aan4"]
-color = Color(0.2901961, 0.36078432, 0.47058824, 1)
-grow_begin = 0.0
-grow_end = 0.0
-thickness = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0plwa"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.050980393, 0.10980392, 0.18039216, 0.54509807)
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j34wq"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pk0gj"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
 corner_detail = 5
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4aan4"]
-
 [node name="delay ui" type="Control"]
-custom_minimum_size = Vector2(176, 140)
+custom_minimum_size = Vector2(176, 166)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 176.0
-offset_bottom = 140.0
+offset_bottom = 166.0
 script = ExtResource("1_4aan4")
 config_type = 2
 
@@ -62,120 +68,204 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 1
+theme_override_constants/separation = 5
 
-[node name="delay slider" type="Control" parent="VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
-custom_minimum_size = Vector2(176, 46)
+[node name="Delay slider" type="Control" parent="VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
+custom_minimum_size = Vector2(176, 50)
 layout_mode = 2
 script = ExtResource("1_24c3v")
 name_label = NodePath("background/Panel/name Label")
 line_edit = NodePath("background/LineEdit")
-slider = NodePath("background/Slider")
+slider = NodePath("background/Panel2/Slider")
 min_value = 0.0
 variable_name = "Delay"
 is_delay = true
+config_type = 2
 
-[node name="background" type="Panel" parent="VBoxContainer/delay slider"]
+[node name="background" type="Panel" parent="VBoxContainer/Delay slider"]
+custom_minimum_size = Vector2(176, 50)
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iv875")
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Delay slider/background"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 32.0
+offset_right = -96.8
+offset_bottom = 25.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_aixkp")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4iswu")
 
-[node name="Panel" type="Panel" parent="VBoxContainer/delay slider/background"]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 88.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4aan4")
-
-[node name="name Label" type="Label" parent="VBoxContainer/delay slider/background/Panel"]
+[node name="name Label" type="Label" parent="VBoxContainer/Delay slider/background/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Variable"
+text = "Delay"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/delay slider/background"]
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Delay slider/background"]
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -88.0
-grow_horizontal = 0
+offset_left = -9.0
+offset_top = 1.0
+offset_right = 87.8
+offset_bottom = -25.0
+grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_j34wq")
-theme_override_styles/normal = SubResource("StyleBoxFlat_iqynh")
+theme_override_styles/normal = SubResource("StyleBoxFlat_5gu60")
 text = "10000"
 alignment = 1
-max_length = 7
+max_length = 12
 context_menu_enabled = false
 emoji_menu_enabled = false
+virtual_keyboard_type = 2
 caret_blink = true
 
-[node name="Slider" type="HSlider" parent="VBoxContainer/delay slider/background"]
+[node name="select" parent="VBoxContainer/Delay slider/background/LineEdit" instance=ExtResource("4_aixkp")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 0.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/Delay slider/background"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -24.0
+offset_right = 88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0plwa")
+
+[node name="Slider" type="HSlider" parent="VBoxContainer/Delay slider/background/Panel2"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -4.0
-offset_bottom = 12.0
+offset_left = 17.0
+offset_top = -24.0
+offset_right = -17.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
-step = 0.1
-value = 30.0
+step = 0.01
 scrollable = false
-script = ExtResource("4_q2ra5")
 
-[node name="select" parent="VBoxContainer/delay slider/background/Slider" instance=ExtResource("4_aixkp")]
+[node name="select" parent="VBoxContainer/Delay slider/background/Panel2/Slider" instance=ExtResource("4_aixkp")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -1.0
-offset_right = 4.0
-offset_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="icon" parent="VBoxContainer/Delay slider/background/Panel2/Slider/select" index="0"]
+offset_left = -17.0
+offset_right = 17.0
+
+[node name="slider left" type="Button" parent="VBoxContainer/Delay slider/background/Panel2" node_paths=PackedStringArray("slider")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0.64
+offset_top = -8.53
+offset_right = 72.64
+offset_bottom = 63.47
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("5_pk0gj")
+flat = true
+script = ExtResource("6_67adm")
+enabled_texture = ExtResource("5_pk0gj")
+disabled_texture = ExtResource("7_s3tol")
+slider = NodePath("../Slider")
+change_amount = -0.1
+
+[node name="slider right" type="Button" parent="VBoxContainer/Delay slider/background/Panel2" node_paths=PackedStringArray("slider")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -18.895004
+offset_top = -8.86
+offset_right = 53.104996
+offset_bottom = 63.14
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("8_2v2vr")
+flat = true
+script = ExtResource("6_67adm")
+enabled_texture = ExtResource("8_2v2vr")
+disabled_texture = ExtResource("9_vjp1o")
+slider = NodePath("../Slider")
+
+[node name="Panel3" type="Panel" parent="VBoxContainer/Delay slider/background"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pk0gj")
+
 [node name="Duration slider" type="Control" parent="VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
-custom_minimum_size = Vector2(176, 46)
+custom_minimum_size = Vector2(176, 50)
 layout_mode = 2
 script = ExtResource("1_24c3v")
 name_label = NodePath("background/Panel/name Label")
 line_edit = NodePath("background/LineEdit")
-slider = NodePath("background/Slider")
+slider = NodePath("background/Panel2/Slider")
 min_value = 0.0
 variable_name = "Duration"
 is_delay = true
+config_type = 2
 
 [node name="background" type="Panel" parent="VBoxContainer/Duration slider"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 32.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_aixkp")
+custom_minimum_size = Vector2(176, 50)
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iv875")
 
 [node name="Panel" type="Panel" parent="VBoxContainer/Duration slider/background"]
 layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 88.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_j34wq")
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -96.8
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4iswu")
 
 [node name="name Label" type="Label" parent="VBoxContainer/Duration slider/background/Panel"]
 layout_mode = 1
@@ -184,83 +274,164 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Variable"
+text = "Duration"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/Duration slider/background"]
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -88.0
-grow_horizontal = 0
+offset_left = -9.0
+offset_top = 1.0
+offset_right = 87.8
+offset_bottom = -25.0
+grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_j34wq")
-theme_override_styles/normal = SubResource("StyleBoxFlat_iqynh")
+theme_override_styles/normal = SubResource("StyleBoxFlat_5gu60")
 text = "10000"
 alignment = 1
-max_length = 7
+max_length = 12
 context_menu_enabled = false
 emoji_menu_enabled = false
+virtual_keyboard_type = 2
 caret_blink = true
 
-[node name="Slider" type="HSlider" parent="VBoxContainer/Duration slider/background"]
+[node name="select" parent="VBoxContainer/Duration slider/background/LineEdit" instance=ExtResource("4_aixkp")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 0.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/Duration slider/background"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -24.0
+offset_right = 88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0plwa")
+
+[node name="Slider" type="HSlider" parent="VBoxContainer/Duration slider/background/Panel2"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -4.0
-offset_bottom = 12.0
+offset_left = 17.0
+offset_top = -24.0
+offset_right = -17.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
-step = 0.1
-value = 30.0
+step = 0.01
 scrollable = false
-script = ExtResource("4_q2ra5")
 
-[node name="select" parent="VBoxContainer/Duration slider/background/Slider" instance=ExtResource("4_aixkp")]
+[node name="select" parent="VBoxContainer/Duration slider/background/Panel2/Slider" instance=ExtResource("4_aixkp")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -1.0
-offset_right = 4.0
-offset_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="icon" parent="VBoxContainer/Duration slider/background/Panel2/Slider/select" index="0"]
+offset_left = -17.0
+offset_right = 17.0
+
+[node name="slider left" type="Button" parent="VBoxContainer/Duration slider/background/Panel2" node_paths=PackedStringArray("slider")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0.64
+offset_top = -8.53
+offset_right = 72.64
+offset_bottom = 63.47
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("5_pk0gj")
+flat = true
+script = ExtResource("6_67adm")
+enabled_texture = ExtResource("5_pk0gj")
+disabled_texture = ExtResource("7_s3tol")
+slider = NodePath("../Slider")
+change_amount = -0.1
+
+[node name="slider right" type="Button" parent="VBoxContainer/Duration slider/background/Panel2" node_paths=PackedStringArray("slider")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -18.895004
+offset_top = -8.86
+offset_right = 53.104996
+offset_bottom = 63.14
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("8_2v2vr")
+flat = true
+script = ExtResource("6_67adm")
+enabled_texture = ExtResource("8_2v2vr")
+disabled_texture = ExtResource("9_vjp1o")
+slider = NodePath("../Slider")
+
+[node name="Panel3" type="Panel" parent="VBoxContainer/Duration slider/background"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pk0gj")
+
 [node name="Pause slider" type="Control" parent="VBoxContainer" node_paths=PackedStringArray("name_label", "line_edit", "slider")]
-modulate = Color(1, 1, 1, 0.49803922)
-custom_minimum_size = Vector2(176, 46)
+custom_minimum_size = Vector2(176, 50)
 layout_mode = 2
 script = ExtResource("1_24c3v")
 name_label = NodePath("background/Panel/name Label")
 line_edit = NodePath("background/LineEdit")
-slider = NodePath("background/Slider")
+slider = NodePath("background/Panel2/Slider")
 min_value = 0.0
 variable_name = "Pause"
 is_delay = true
+config_type = 2
 
 [node name="background" type="Panel" parent="VBoxContainer/Pause slider"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 32.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_aixkp")
+custom_minimum_size = Vector2(176, 50)
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iv875")
 
 [node name="Panel" type="Panel" parent="VBoxContainer/Pause slider/background"]
 layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 88.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_j34wq")
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -96.8
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4iswu")
 
 [node name="name Label" type="Label" parent="VBoxContainer/Pause slider/background/Panel"]
 layout_mode = 1
@@ -269,78 +440,172 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Variable"
+text = "Pause"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="VBoxContainer/Pause slider/background"]
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -88.0
-grow_horizontal = 0
+offset_left = -9.0
+offset_top = 1.0
+offset_right = 87.8
+offset_bottom = -25.0
+grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("3_j34wq")
-theme_override_styles/normal = SubResource("StyleBoxFlat_iqynh")
-theme_override_styles/read_only = SubResource("StyleBoxEmpty_4aan4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_5gu60")
 text = "10000"
 alignment = 1
-max_length = 7
-editable = false
+max_length = 12
 context_menu_enabled = false
 emoji_menu_enabled = false
+virtual_keyboard_type = 2
 caret_blink = true
 
-[node name="Slider" type="HSlider" parent="VBoxContainer/Pause slider/background"]
+[node name="select" parent="VBoxContainer/Pause slider/background/LineEdit" instance=ExtResource("4_aixkp")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 0.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/Pause slider/background"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -24.0
+offset_right = 88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0plwa")
+
+[node name="Slider" type="HSlider" parent="VBoxContainer/Pause slider/background/Panel2"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -4.0
-offset_bottom = 12.0
+offset_left = 17.0
+offset_top = -24.0
+offset_right = -17.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/slider = SubResource("StyleBoxLine_4aan4")
-step = 0.1
-value = 30.0
-editable = false
+step = 0.01
 scrollable = false
-script = ExtResource("4_q2ra5")
 
-[node name="select" parent="VBoxContainer/Pause slider/background/Slider" instance=ExtResource("4_aixkp")]
+[node name="select" parent="VBoxContainer/Pause slider/background/Panel2/Slider" instance=ExtResource("4_aixkp")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -1.0
-offset_right = 4.0
-offset_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[connection signal="focus_entered" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_focus_entered"]
-[connection signal="focus_exited" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_focus_exited"]
-[connection signal="text_changed" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_text_changed"]
-[connection signal="text_submitted" from="VBoxContainer/delay slider/background/LineEdit" to="VBoxContainer/delay slider" method="_on_line_edit_text_submitted"]
-[connection signal="drag_ended" from="VBoxContainer/delay slider/background/Slider" to="VBoxContainer/delay slider/background/Slider" method="_on_drag_ended"]
-[connection signal="drag_started" from="VBoxContainer/delay slider/background/Slider" to="VBoxContainer/delay slider/background/Slider" method="_on_drag_started"]
-[connection signal="value_changed" from="VBoxContainer/delay slider/background/Slider" to="VBoxContainer/delay slider" method="_on_slider_value_changed"]
-[connection signal="set_value_changed" from="VBoxContainer/Duration slider" to="." method="_on_slider_value_changed"]
+[node name="icon" parent="VBoxContainer/Pause slider/background/Panel2/Slider/select" index="0"]
+offset_left = -17.0
+offset_right = 17.0
+
+[node name="slider left" type="Button" parent="VBoxContainer/Pause slider/background/Panel2" node_paths=PackedStringArray("slider")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 0.64
+offset_top = -8.53
+offset_right = 72.64
+offset_bottom = 63.47
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("5_pk0gj")
+flat = true
+script = ExtResource("6_67adm")
+enabled_texture = ExtResource("5_pk0gj")
+disabled_texture = ExtResource("7_s3tol")
+slider = NodePath("../Slider")
+change_amount = -0.1
+
+[node name="slider right" type="Button" parent="VBoxContainer/Pause slider/background/Panel2" node_paths=PackedStringArray("slider")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -18.895004
+offset_top = -8.86
+offset_right = 53.104996
+offset_bottom = 63.14
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("8_2v2vr")
+flat = true
+script = ExtResource("6_67adm")
+enabled_texture = ExtResource("8_2v2vr")
+disabled_texture = ExtResource("9_vjp1o")
+slider = NodePath("../Slider")
+
+[node name="Panel3" type="Panel" parent="VBoxContainer/Pause slider/background"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pk0gj")
+
+[connection signal="focus_entered" from="VBoxContainer/Delay slider/background/LineEdit" to="VBoxContainer/Delay slider" method="_on_line_edit_focus_entered"]
+[connection signal="focus_exited" from="VBoxContainer/Delay slider/background/LineEdit" to="VBoxContainer/Delay slider" method="_on_line_edit_focus_exited"]
+[connection signal="text_changed" from="VBoxContainer/Delay slider/background/LineEdit" to="VBoxContainer/Delay slider" method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="VBoxContainer/Delay slider/background/LineEdit" to="VBoxContainer/Delay slider" method="_on_line_edit_text_submitted"]
+[connection signal="value_changed" from="VBoxContainer/Delay slider/background/Panel2/Slider" to="VBoxContainer/Delay slider" method="_on_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/Delay slider/background/Panel2/slider left" to="VBoxContainer/Delay slider/background/Panel2/slider left" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Delay slider/background/Panel2/slider left" to="VBoxContainer/Delay slider/background/Panel2/slider left" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Delay slider/background/Panel2/slider left" to="VBoxContainer/Delay slider/background/Panel2/slider left" method="_on_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Delay slider/background/Panel2/slider right" to="VBoxContainer/Delay slider/background/Panel2/slider right" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Delay slider/background/Panel2/slider right" to="VBoxContainer/Delay slider/background/Panel2/slider right" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Delay slider/background/Panel2/slider right" to="VBoxContainer/Delay slider/background/Panel2/slider right" method="_on_pressed"]
 [connection signal="focus_entered" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_focus_entered"]
 [connection signal="focus_exited" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="VBoxContainer/Duration slider/background/LineEdit" to="VBoxContainer/Duration slider" method="_on_line_edit_text_submitted"]
-[connection signal="drag_ended" from="VBoxContainer/Duration slider/background/Slider" to="VBoxContainer/Duration slider/background/Slider" method="_on_drag_ended"]
-[connection signal="drag_started" from="VBoxContainer/Duration slider/background/Slider" to="VBoxContainer/Duration slider/background/Slider" method="_on_drag_started"]
-[connection signal="value_changed" from="VBoxContainer/Duration slider/background/Slider" to="VBoxContainer/Duration slider" method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Duration slider/background/Panel2/Slider" to="." method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Duration slider/background/Panel2/Slider" to="VBoxContainer/Duration slider" method="_on_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/Duration slider/background/Panel2/slider left" to="VBoxContainer/Duration slider/background/Panel2/slider left" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Duration slider/background/Panel2/slider left" to="VBoxContainer/Duration slider/background/Panel2/slider left" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Duration slider/background/Panel2/slider left" to="VBoxContainer/Duration slider/background/Panel2/slider left" method="_on_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Duration slider/background/Panel2/slider right" to="VBoxContainer/Duration slider/background/Panel2/slider right" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Duration slider/background/Panel2/slider right" to="VBoxContainer/Duration slider/background/Panel2/slider right" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Duration slider/background/Panel2/slider right" to="VBoxContainer/Duration slider/background/Panel2/slider right" method="_on_pressed"]
 [connection signal="focus_entered" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_focus_entered"]
 [connection signal="focus_exited" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_focus_exited"]
 [connection signal="text_changed" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="VBoxContainer/Pause slider/background/LineEdit" to="VBoxContainer/Pause slider" method="_on_line_edit_text_submitted"]
-[connection signal="drag_ended" from="VBoxContainer/Pause slider/background/Slider" to="VBoxContainer/Pause slider/background/Slider" method="_on_drag_ended"]
-[connection signal="drag_started" from="VBoxContainer/Pause slider/background/Slider" to="VBoxContainer/Pause slider/background/Slider" method="_on_drag_started"]
-[connection signal="value_changed" from="VBoxContainer/Pause slider/background/Slider" to="VBoxContainer/Pause slider" method="_on_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Pause slider/background/Panel2/Slider" to="VBoxContainer/Pause slider" method="_on_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/Pause slider/background/Panel2/slider left" to="VBoxContainer/Pause slider/background/Panel2/slider left" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Pause slider/background/Panel2/slider left" to="VBoxContainer/Pause slider/background/Panel2/slider left" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Pause slider/background/Panel2/slider left" to="VBoxContainer/Pause slider/background/Panel2/slider left" method="_on_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Pause slider/background/Panel2/slider right" to="VBoxContainer/Pause slider/background/Panel2/slider right" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Pause slider/background/Panel2/slider right" to="VBoxContainer/Pause slider/background/Panel2/slider right" method="_on_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/Pause slider/background/Panel2/slider right" to="VBoxContainer/Pause slider/background/Panel2/slider right" method="_on_pressed"]
+
+[editable path="VBoxContainer/Delay slider/background/Panel2/Slider/select"]
+[editable path="VBoxContainer/Duration slider/background/Panel2/Slider/select"]
+[editable path="VBoxContainer/Pause slider/background/Panel2/Slider/select"]
