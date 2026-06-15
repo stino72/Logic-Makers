@@ -1,13 +1,12 @@
-[gd_resource type="Theme" load_steps=30 format=3 uid="uid://bm6r27m2b7x84"]
+[gd_resource type="Theme" load_steps=29 format=3 uid="uid://bm6r27m2b7x84"]
 
 [ext_resource type="Texture2D" uid="uid://f1orqt78wno7" path="res://textures/theme/checked.png" id="1_3twaq"]
-[ext_resource type="Texture2D" uid="uid://brifn8i543h1p" path="res://textures/theme/grabber.png" id="1_tbefs"]
-[ext_resource type="Texture2D" uid="uid://gmgtr40cd3r0" path="res://textures/theme/grabber disabled.png" id="2_n6tut"]
 [ext_resource type="Texture2D" uid="uid://cep0r7r0wey45" path="res://textures/theme/unchecked.png" id="2_oh6i0"]
 [ext_resource type="Texture2D" uid="uid://codcsufqeg1jd" path="res://textures/theme/arrow.png" id="3_picjh"]
 [ext_resource type="Texture2D" uid="uid://00ys8fk8lkgd" path="res://textures/theme/toggle on.png" id="4_lrfj3"]
 [ext_resource type="Texture2D" uid="uid://dcpff0tpika5k" path="res://textures/theme/radio checked.png" id="4_n6tut"]
 [ext_resource type="Texture2D" uid="uid://cnlysaby8kyoo" path="res://textures/theme/toggle off.png" id="5_tuybe"]
+[ext_resource type="Texture2D" uid="uid://dxhtcnrswhdrh" path="res://textures/theme/grabber_new.png" id="6_b0q0d"]
 [ext_resource type="FontFile" uid="uid://b0lmblwvr418x" path="res://fonts/Eurostile-Bold Regular.ttf" id="7_oh6i0"]
 [ext_resource type="Texture2D" uid="uid://ckkll8d43dul6" path="res://textures/theme/arrow left.png" id="8_ccey6"]
 
@@ -34,14 +33,25 @@ content_margin_bottom = 4.0
 bg_color = Color(0.050980393, 0.10980392, 0.18039216, 1)
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6tut"]
-bg_color = Color(0.5411765, 0.62352943, 0.72156864, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_316e7"]
+bg_color = Color(0.9882353, 0.7647059, 0.25882354, 1)
+border_width_bottom = 6
+border_color = Color(0.95686275, 0.61960787, 0.08235294, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_3twaq"]
-color = Color(0.2901961, 0.36078432, 0.47058824, 1)
-grow_begin = 0.0
-grow_end = 0.0
-thickness = 6
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ygjdt"]
+bg_color = Color(0.17254902, 0.27058825, 0.38039216, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n6tut"]
 
@@ -138,12 +148,12 @@ CheckBox/icons/radio_unchecked = null
 CheckBox/icons/unchecked = ExtResource("2_oh6i0")
 CheckButton/icons/checked = ExtResource("4_lrfj3")
 CheckButton/icons/unchecked = ExtResource("5_tuybe")
-HSlider/icons/grabber = ExtResource("1_tbefs")
-HSlider/icons/grabber_disabled = ExtResource("2_n6tut")
-HSlider/icons/grabber_highlight = ExtResource("1_tbefs")
-HSlider/styles/grabber_area = SubResource("StyleBoxFlat_n6tut")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_n6tut")
-HSlider/styles/slider = SubResource("StyleBoxLine_3twaq")
+HSlider/icons/grabber = ExtResource("6_b0q0d")
+HSlider/icons/grabber_disabled = ExtResource("6_b0q0d")
+HSlider/icons/grabber_highlight = ExtResource("6_b0q0d")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_316e7")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_316e7")
+HSlider/styles/slider = SubResource("StyleBoxFlat_ygjdt")
 LineEdit/colors/selection_color = Color(0.5803922, 0.7176471, 0.89411765, 1)
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_n6tut")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_tuybe")
