@@ -37,6 +37,7 @@ func get_image() -> void:
 	ui.hide()
 	
 	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	var rect: Rect2 = Rect2(build_zone.logic_gate_group.get_child(0).global_position, Vector2.ZERO)
 	for i: Node in get_tree().get_nodes_in_group("size markers"):
