@@ -150,7 +150,7 @@ item_3/id = 3
 [node name="Sensors" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1
 theme_override_constants/item_start_padding = 12
-item_count = 8
+item_count = 9
 item_0/text = "Distance Sensor"
 item_0/id = 0
 item_1/text = "Speed Sensor"
@@ -167,6 +167,8 @@ item_6/text = "Position Sensor (Latitude)"
 item_6/id = 6
 item_7/text = "Position Sensor (Longitude)"
 item_7/id = 7
+item_8/text = "Aiming Sensor"
+item_8/id = 8
 
 [node name="Mechanical" type="PopupMenu" parent="." groups=["sub viewports"]]
 content_scale_stretch = 1

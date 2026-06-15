@@ -25,7 +25,7 @@ scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_ctttn")
 
 [node name="start point" type="Marker2D" parent="."]
-position = Vector2(0, 106.666664)
+position = Vector2(0, 200)
 
 [node name="arrow2" type="Sprite2D" parent="."]
 rotation = 3.1415927

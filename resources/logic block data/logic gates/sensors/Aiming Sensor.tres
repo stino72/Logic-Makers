@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="LogicGateData" load_steps=13 format=3 uid="uid://ddej0la7bed5u"]
+
+[ext_resource type="Texture2D" uid="uid://c736q40ehqnnd" path="res://textures/logic blocks/aiming sensor base.png" id="1_vicy6"]
+[ext_resource type="Script" uid="uid://nr33atm6oro3" path="res://scripts/resources/enum_settings.gd" id="2_fw52m"]
+[ext_resource type="Script" uid="uid://b1apdn5e1wggw" path="res://scripts/resources/logic gate data.gd" id="3_ktsix"]
+[ext_resource type="Texture2D" uid="uid://bp6hvdhqinm04" path="res://textures/logic blocks/Sensors/aiming sensor.png" id="4_fw52m"]
+[ext_resource type="Script" uid="uid://d0mg6fl57y8v2" path="res://scripts/resources/toggle_settings.gd" id="5_578y7"]
+[ext_resource type="Script" uid="uid://3dubb0rb8upm" path="res://scripts/resources/variables_settings.gd" id="6_q76wu"]
+
+[sub_resource type="Resource" id="Resource_7o0eo"]
+script = ExtResource("2_fw52m")
+enum_name = "Output mode"
+options = Array[String](["Trigger", "Measurement", "Normalized"])
+default = 2
+pinned = false
+metadata/_custom_type_script = "uid://nr33atm6oro3"
+
+[sub_resource type="Resource" id="Resource_q8oiw"]
+script = ExtResource("5_578y7")
+toggle_name = "Trigger Outside"
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_pq4e6"]
+script = ExtResource("5_578y7")
+toggle_name = "Mute on Input"
+toggle_default = true
+metadata/_custom_type_script = "uid://d0mg6fl57y8v2"
+
+[sub_resource type="Resource" id="Resource_l4ynw"]
+script = ExtResource("6_q76wu")
+variable_name = "Direction (°)"
+min_value = -180.0
+max_value = 180.0
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[sub_resource type="Resource" id="Resource_08klo"]
+script = ExtResource("6_q76wu")
+variable_name = "Width (°)"
+default_value = 90.0
+min_value = 0.0
+max_value = 360.0
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[sub_resource type="Resource" id="Resource_guq3n"]
+script = ExtResource("6_q76wu")
+variable_name = "Output Scale"
+default_value = 1.0
+min_value = -1.0
+max_value = 1.0
+metadata/_custom_type_script = "uid://3dubb0rb8upm"
+
+[resource]
+script = ExtResource("3_ktsix")
+name = "Aiming Sensor"
+texture = ExtResource("4_fw52m")
+base = ExtResource("1_vicy6")
+size = 2
+input_count = 1
+variables = Array[ExtResource("6_q76wu")]([SubResource("Resource_l4ynw"), SubResource("Resource_08klo"), SubResource("Resource_guq3n")])
+enums = Array[ExtResource("2_fw52m")]([SubResource("Resource_7o0eo")])
+toggles = Array[ExtResource("5_578y7")]([SubResource("Resource_q8oiw"), SubResource("Resource_pq4e6")])
+metadata/_custom_type_script = "uid://b1apdn5e1wggw"

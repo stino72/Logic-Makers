@@ -45,7 +45,7 @@ func upate_line() -> void:
 	add_point(start_pos)
 	add_point(center_pos)
 	add_point(end_pos + Vector2(0, 0.001))
-	add_point((end_point.start_point.global_position + end_point.global_position) * 0.5)
+	add_point(end_point.global_position.lerp(end_point.start_point.global_position, 0.3))
 	
 	arrow_head.global_position = end_pos
 	arrow_head.look_at(end_point.start_point.global_position)

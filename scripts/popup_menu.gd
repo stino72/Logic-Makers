@@ -54,6 +54,7 @@ const BLOCKS = {
 	"Sensors Gravity Sensor": preload("uid://cmetqfike2jgs"),
 	"Sensors Position Sensor (Latitude)": preload("uid://cn8whsbgl6cdk"),
 	"Sensors Position Sensor (Longitude)": preload("uid://1dvbpd5wdcvn"),
+	"Sensors Aiming Sensor": preload("uid://ddej0la7bed5u"),
 	"Mechanical Steering Hinge": preload("uid://dvbqjsj48a0sq"),
 	"Mechanical Rotating Servo": preload("uid://d2aredftoj6yy"),
 	"Mechanical Piston": preload("uid://cf7adxjhv2d2b"),
