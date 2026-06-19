@@ -38,7 +38,7 @@ metadata/_custom_type_script = "uid://3dubb0rb8upm"
 
 [resource]
 script = ExtResource("2_0f5m6")
-name = "piston"
+name = "Piston"
 texture = ExtResource("3_csx02")
 base = ExtResource("1_0f5m6")
 connection_mode = 1
