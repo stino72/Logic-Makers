@@ -3,6 +3,7 @@ extends ConfigProperty
 
 @onready var delay_slider: HSlider = $"VBoxContainer/Delay slider/background/Panel2/Slider"
 @onready var durration_slider: HSlider = $"VBoxContainer/Duration slider/background/Panel2/Slider"
+@onready var duration_line_edit: LineEdit = $"VBoxContainer/Duration slider/background/LineEdit"
 
 @onready var pause_line_edit: LineEdit = $"VBoxContainer/Pause slider/background/LineEdit"
 @onready var pause_slider: HSlider = $"VBoxContainer/Pause slider/background/Panel2/Slider"
@@ -16,19 +17,19 @@ extends ConfigProperty
 
 func _ready() -> void:
 	select.active = false
-	
+
 	Global.preview_changed.connect(_on_preview_changed)
 	if delay.set_value == 0 and duration.set_value == 0 and Global.is_preview:
 		hide()
-		
+
 	set_pause_active(false)
 
 
-func _on_slider_value_changed(value: float) -> void:
+func _on_duration_slider_set_value_changed(value: float) -> void:
 	if not pause_line_edit or not pause_slider:
 		return
-	
-	set_pause_active(value != 0)
+
+	set_pause_active(value != 0.0)
 
 
 func set_pause_active(state: bool) -> void:
