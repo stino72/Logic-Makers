@@ -1,0 +1,8 @@
+- fix bug with the pause slider (done)
+- pass save files through the url (done)
+- share link button (done)
+- embeds images
+- desktop app (which has pretty much existed since the start)
+- refactor a lot (done)
+- make it open source
+- Gallery with example logic (if I have time)
