@@ -44,14 +44,13 @@ func _on_toggled(_toggled_on: bool) -> void:
 
 
 func _on_save_button_pressed() -> void:
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	if not is_file_name_valid(selected_name):
 		return
 
 	if OS.get_name() == "Web":
-		buildzone.image_export_manager.export_image_web(selected_name)
+		Global.buildzone.image_export_manager.export_image_web(selected_name)
 	else:
-		buildzone.image_export_manager.export_image_app(selected_path + "/" + selected_name)
+		Global.buildzone.image_export_manager.export_image_app(selected_path + "/" + selected_name)
 
 
 func _on_location_button_pressed() -> void:

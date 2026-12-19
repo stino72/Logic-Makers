@@ -65,7 +65,7 @@ var allowed_keys: Array[Key] = [
 	Key.KEY_DOWN,
 	Key.KEY_LEFT,
 	Key.KEY_RIGHT,
-	
+
 	#Key.KEY_F1, # override for move mouse up
 	#Key.KEY_F2, # override for move mouse down
 	#Key.KEY_F3, # override for move mouse left
@@ -90,7 +90,7 @@ var allowed_mouse_buttons: Array[MouseButton] = [
 func _ready() -> void:
 	output_icon.texture = icon
 	input_name_label.text = input_name
-	
+
 	#Global.virtual_keyboard_text_changed.connect(_on_virtual_keyboard_text_changed)
 
 
@@ -102,19 +102,19 @@ func set_input_icon(new_icon: CompressedTexture2D, new_input_name: String) -> vo
 func _input(event: InputEvent) -> void:
 	if not waiting_for_input:
 		return
-	
+
 	if event is InputEventKey:
 		if not event.is_pressed() or event.is_echo() or Global.is_mobile:
 			return
-		
+
 		if allowed_keys.has(event.keycode):
 			set_icon(event.keycode)
 			waiting_for_input = false
-		
+
 	elif event is InputEventMouseButton:
 		if not event.pressed:
 			return
-		
+
 		if allowed_mouse_buttons.has(event.button_index):
 			set_icon(event.button_index)
 			waiting_for_input = false
@@ -124,23 +124,23 @@ func set_icon(key) -> void:
 	#print(key)
 	if key == Key.KEY_NONE:
 		return
-	 
+
 	current_key = key
 	button.text = ""
 	button.release_focus()
-	
+
 	var is_mouse: bool = key == 1 or key == 2
-	
+
 	if not is_mouse:
 		input_icon.set_key.call_deferred(key)
 		input_icon.show()
 	else:
 		mouse_input_icon.set_key.call_deferred(key)
 		mouse_input_icon.show()
-	
+
 	await get_tree().process_frame
 	button.disabled = false
-	
+
 	await get_tree().process_frame
 	Global.is_editing_text = false
 
@@ -177,16 +177,16 @@ func _on_button_pressed() -> void:
 func _process(_delta: float) -> void:
 	if not Global.is_mobile or not waiting_for_input:
 		return
-	
+
 	if mobile_input.text != "":
 		_on_virtual_keyboard_text_changed(mobile_input.text)
 
 
 func _on_virtual_keyboard_text_changed(new_text: String) -> void:
-	if not waiting_for_input: 
+	if not waiting_for_input:
 		return
 	var key_code: Key = OS.find_keycode_from_string(new_text[0].to_lower())
-	
+
 	DisplayServer.virtual_keyboard_hide()
 	if allowed_keys.has(key_code):
 		set_icon(key_code)

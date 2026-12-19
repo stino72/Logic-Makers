@@ -35,19 +35,21 @@ func _ready() -> void:
 
 
 func _on_preview_changed(perview: bool) -> void:
-	if perview:
-		highlight.hide()
-		connection_highlight.hide()
+	if not perview:
+		return
 
-		menus.close_all()
+	highlight.hide()
+	connection_highlight.hide()
 
-		if current_gate:
-			current_gate.delete()
-			current_gate = null
+	menus.close_all()
 
-		if line_start:
-			line_start = null
-			preview_arrow.hide()
+	if current_gate:
+		current_gate.delete()
+		current_gate = null
+
+	if line_start:
+		line_start = null
+		preview_arrow.hide()
 
 
 func new_gate(data: LogicGateData) -> void:

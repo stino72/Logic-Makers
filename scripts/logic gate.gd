@@ -61,7 +61,7 @@ const SIZE_MARKERS_POS_1X1 = [
 	Vector2(-128, -64),
 	Vector2(0, -64),
 ]
- 
+
 const SIZE_MARKERS_POS_1X2 = [
 	Vector2(-128, 64),
 	Vector2(128, 64),
@@ -124,53 +124,53 @@ var rot: int = 0
 
 func _ready() -> void:
 	collision_shape.shape = collision_shape.shape.duplicate()
-	
+
 	for i: Node in line_group.get_children():
 		if i is LineConnection:
 			line_connections.append(i)
-	
+
 	set_logic_gate_data(logic_gate_data)
-	
+
 	configurator.hide()
 
 
 func set_logic_gate_data(data: LogicGateData) -> void:
 	note_text.text = ""
-	
+
 	logic_gate_data = data
 	texture = data.texture
 	base.texture = data.base
-	
+
 	has_configurator = data.configurator
-	
+
 	if not has_configurator:
 		show_configurator = false
-	
+
 	color_able = data.color_able
-	
+
 	if not color_able:
-		set_color(data.color_override) 
+		set_color(data.color_override)
 	else:
 		if not Colors.TRAILMAKERS_COLORS.has(gate_color) and gate_color != Colors.BLACK_OVERRIDE:
 			set_color(Color.WHITE)
-	
+
 	can_rotate = data.can_rotate
-	
+
 	note_panel.visible = data.Note
 	note_name.text = "[b]" + data.header
-	
+
 	uses_logic_output_Channels = data.uses_logic_output_channels
-	
+
 	set_size(data.size)
-	
+
 	set_connection_mode(data.connection_mode)
-	
+
 	for i: Node in configurator.container.get_children():
 		i.hide()
 		i.queue_free()
-	
+
 	setup_configure()
-	
+
 	await get_tree().process_frame
 	if not can_rotate:
 		rotate_gate(0)
@@ -192,8 +192,8 @@ func setup_configure() -> void:
 		input.input_positive.default_keybind = logic_gate_data.default_input_positive
 		input.input_negative.default_keybind = logic_gate_data.default_input_negative
 		input.update_icons()
-	
-	for i: VariableSettings in logic_gate_data.variables: 
+
+	for i: VariableSettings in logic_gate_data.variables:
 		var variable: VariableUI = VARIABLE_UI.instantiate()
 		variable.variable_name = i.variable_name
 		variable.default_value = i.default_value
@@ -201,10 +201,10 @@ func setup_configure() -> void:
 		variable.max_value = i.max_value
 		variable.is_int = i.is_int
 		configurator.container.add_child(variable, true)
-	
+
 	if logic_gate_data.has_timing_settings:
 		configurator.container.add_child(DELAY_UI.instantiate(), true)
-	
+
 	for i: EnumSettings in logic_gate_data.enums:
 		var enum_ui: EnumUI = ENUM_UI.instantiate()
 		enum_ui.enum_name = i.enum_name
@@ -212,31 +212,31 @@ func setup_configure() -> void:
 		enum_ui.default = i.default
 		enum_ui.pinned = i.pinned
 		configurator.container.add_child(enum_ui, true)
-	
+
 	if logic_gate_data.has_output_channels:
 		var logic_output_channel: LogicOutputChannel = LOGIC_OUTPUT_CHANNEL.instantiate()
 		logic_output_channel.logic_gate = self
 		configurator.container.add_child(logic_output_channel, true)
-	
+
 	for i: ToggleSettings in logic_gate_data.toggles:
 		var toggle: ToggleUI = TOGGLE_UI.instantiate()
 		toggle.toggle_name = i.toggle_name
 		toggle.toggle_default = i.toggle_default
 		configurator.container.add_child(toggle, true)
-	
+
 	configurator.update_configurator()
 
 
 func _process(_delta: float) -> void:
 	if is_placed:
 		return
-	
+
 	position = (get_global_mouse_position() + mouse_off_set + mouse_off_set_rotation).snappedf(128)
 	if rotation != 0:
 		position += Vector2.ONE * 63.999
-	
+
 	modulate = overlapping_color if is_overlaping() else placing_color
-	
+
 	for i: LineConnection in line_group.get_children():
 		i.update_lines()
 
@@ -248,16 +248,15 @@ func place() -> void:
 	z_index = 10
 	line_group.show()
 	note_text.focus_mode = Control.FOCUS_ALL
-	
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	area_2d.mouse_entered.connect(buildzone._on_logic_gate_mouse_entered.bind(self))
-	area_2d.mouse_exited.connect(buildzone._on_logic_gate_mouse_exited.bind(self))
+
+	area_2d.mouse_entered.connect(Global.buildzone._on_logic_gate_mouse_entered.bind(self))
+	area_2d.mouse_exited.connect(Global.buildzone._on_logic_gate_mouse_exited.bind(self))
 
 
 func set_color(color: Color) -> void:
 	if color == Color.BLACK:
 		color = Colors.BLACK_OVERRIDE
-	
+
 	gate_color = color
 	base.self_modulate = gate_color
 	for i: LineConnection in line_group.get_children():
@@ -291,16 +290,16 @@ func set_size(size: LOGIC_BLOCK_SIZES) -> void:
 			set_line_connction_pos(LINE_CONNECTER_POS_2X2)
 			set_size_markers_pos(SIZE_MARKERS_POS_2X2)
 			mouse_off_set = Vector2(0, 64)
-	
+
 	if not is_placed:
 		return
-	
+
 	finalize_changes()
 
 
 func rotate_gate(rotation_index: int) -> void:
 	rot = rotation_index
-	
+
 	match rotation_index:
 		0: # 0 degrees
 			flip_h = false
@@ -325,29 +324,28 @@ func rotate_gate(rotation_index: int) -> void:
 			base.flip_v = true
 			rotation = PI * 0.5
 			position = position.snappedf(128) + Vector2.ONE * 63.999
-	
+
 	if not is_placed:
 		return
-	
+
 	configurator_anchor.global_rotation = 0
-	
+
 	for i: LineConnection in line_connections:
 		i.update_direction()
 		i.update_lines()
-	
+
 	finalize_changes()
 
 
 func finalize_changes() -> void:
 	configurator.update_line()
-	
+
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	
+
 	if area_2d.has_overlapping_areas():
 		pick_up()
-		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		buildzone.current_gate = self
+		Global.buildzone.current_gate = self
 
 
 func set_line_connction_pos(pos: PackedVector2Array) -> void:
@@ -357,7 +355,7 @@ func set_line_connction_pos(pos: PackedVector2Array) -> void:
 			line_connections[i].disabled = true
 			line_connections[i].delete_lines()
 			continue
-		
+
 		if not Global.is_preview:
 			line_connections[i].show()
 		line_connections[i].disabled = false
@@ -378,10 +376,9 @@ func pick_up() -> void:
 	z_index = 100
 	line_group.hide()
 	note_text.focus_mode = Control.FOCUS_NONE
-	
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	area_2d.mouse_entered.disconnect(buildzone._on_logic_gate_mouse_entered)
-	area_2d.mouse_exited.disconnect(buildzone._on_logic_gate_mouse_exited)
+
+	area_2d.mouse_entered.disconnect(Global.buildzone._on_logic_gate_mouse_entered)
+	area_2d.mouse_exited.disconnect(Global.buildzone._on_logic_gate_mouse_exited)
 
 
 func delete() -> void:

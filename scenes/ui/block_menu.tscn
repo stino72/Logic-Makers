@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dbrokfyw0njuv"]
 
-[ext_resource type="Script" uid="uid://dpp3p50pvpqnt" path="res://scripts/popup_menu.gd" id="1_0gr6x"]
+[ext_resource type="Script" uid="uid://dvqgg2h4i2evj" path="res://scripts/block_menu.gd" id="1_0gr6x"]
 
 [node name="block menu" type="PopupMenu" groups=["sub viewports"]]
 oversampling_override = 1.0

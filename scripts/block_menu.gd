@@ -66,7 +66,7 @@ const BLOCKS = {
 
 @export var editmode: bool = false
 
-var scale: float = 1 
+var scale: float = 1
 
 func _ready() -> void:
 	add_submenu_node_item("Boolean", $Boolean, 1)
@@ -80,18 +80,18 @@ func _ready() -> void:
 	add_submenu_node_item("Sensors", $Sensors, 8)
 	add_submenu_node_item("Mechanical", $Mechanical, 9)
 	add_submenu_node_item("Generic", $Generic, 10)
-	
+
 	for i: PopupMenu in get_children():
 		i.index_pressed.connect(_on_index_pressed.bind(i))
-	
+
 	# generates the Dictionary for "BLOCKS"
-	#for i: PopupMenu in get_children():
-		#for j: int in i.item_count: 
-			#print("	" + "%c" % 34 + i.name + " " + i.get_item_text(j) + "%c" % 34 + ": null,")
-		
-	#for i: String in BLOCKS:
-		#var node_path: String = BLOCKS[i].resource_path
-		#print("	" + "%c" % 34 + node_path.replace("res://resources/logic block data/", "") + "%c" % 34 + ",")
+	# for i: PopupMenu in get_children():
+	# 	for j: int in i.item_count:
+	# 		print("\t\"" + i.name + " " + i.get_item_text(j) + "\": null,")
+	#
+	# for i: String in BLOCKS:
+	# 	var node_path: String = BLOCKS[i].resource_path
+	# 	print("\t\"" + node_path.replace("res://resources/logic block data/", "") + "\",")
 
 
 func set_popup_size(popup_size: float) -> void:
@@ -101,13 +101,12 @@ func set_popup_size(popup_size: float) -> void:
 
 
 func toggle_menu() -> void:
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	buildzone.menus.block_edit_menu.hide()
-	
+	Global.buildzone.menus.block_edit_menu.hide()
+
 	if not visible:
 		popup(Rect2i(get_tree().root.get_mouse_position(), Vector2i(int(200 * scale), 0)))
 		set_popup_size(scale)
-	else: 
+	else:
 		hide()
 
 
@@ -116,15 +115,13 @@ func _on_index_pressed(index: int, menu: PopupMenu) -> void:
 	var data: LogicGateData = BLOCKS[key]
 	if data == null:
 		return
-	
+
 	if editmode:
 		var block_edit_menu: BlockEditMenu = get_parent()
 		block_edit_menu.editing_gate.set_logic_gate_data(data)
 	else:
-		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		
 		if Global.is_mobile:
 			await get_tree().process_frame
 			await get_tree().process_frame
-		
-		buildzone.new_gate(data)
+
+		Global.buildzone.new_gate(data)

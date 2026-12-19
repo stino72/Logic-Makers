@@ -19,7 +19,7 @@ var text_override: Dictionary[Key, String] = {
 	Key.KEY_BRACKETRIGHT : "}",
 	Key.KEY_SEMICOLON : ";",
 	Key.KEY_APOSTROPHE : "[font_size=12]Quote",
-	Key.KEY_BACKSLASH : "%c" % 92,
+	Key.KEY_BACKSLASH : "\\",
 	Key.KEY_COMMA : ",",
 	Key.KEY_PERIOD : ".",
 	Key.KEY_SLASH : "/",
@@ -32,15 +32,15 @@ var text_override: Dictionary[Key, String] = {
 @onready var label: RichTextLabel = %Label
 
 func set_key(new_key: Key) -> void:
-	if text_override.has(new_key):
+	if new_key in text_override:
 		label.text = "[b]" + text_override[new_key]
 	else:
 		label.text = "[b]" + OS.get_keycode_string(new_key)
-	
-	
-	if size_override.has(new_key):
+
+
+	if new_key in size_override:
 		size.x = size_override[new_key]
 	else:
-		size.x = 24 
-	
+		size.x = 24
+
 	position.x = default_pos + 12 - size.x / 2

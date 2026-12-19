@@ -23,52 +23,53 @@ func _ready() -> void:
 	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
 		popup.set_message_size(mobile_ui_size)
 		ui.set_ui_size(mobile_ui_size)
-		
+
 		block_menu.scale = mobile_ui_size
 		block_edit_menu.scale = mobile_ui_size
-		
+
 		Global.is_mobile = true
-	
+
 	Global.mobile_set.emit(Global.is_mobile)
+
 
 func get_pressed_element() -> Node:
 	var mouse_pos = owner.get_global_mouse_position()
-	
+
 	var hover: Control = get_viewport().gui_get_hovered_control()
 	if hover:
 		if not hover.is_in_group("mobile pressed ignore"):
 			return hover
-	
+
 	var focus_owner: Control = get_viewport().gui_get_focus_owner()
 	if focus_owner:
 		focus_owner.release_focus()
-	
+
 	var space_state: PhysicsDirectSpaceState2D = get_tree().root.get_world_2d().direct_space_state
 	var par: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
 	par.position = mouse_pos
 	par.collide_with_areas = true
 	var result: Array[Dictionary] = space_state.intersect_point(par, 3)
-	
+
 	if not result:
 		return null
-	
-	for hit in result: 
+
+	for hit in result:
 		if hit.collider.owner is LogicGate:
 			return hit.collider.owner
-	
+
 	for hit in result:
-		if hit.collider.owner is LineConnection: 
+		if hit.collider.owner is LineConnection:
 			if hit.collider.owner.disabled:
 				continue
 			return hit.collider.owner
-	
+
 	return null
 
 
 func _process(_delta: float) -> void:
 	if not Global.is_mobile == true or Global.is_preview:
 		return
-	
+
 	if Input.is_action_just_pressed("mobile press"):
 		hold_timer.start()
 		hold_start_pos = owner.get_global_mouse_position()
@@ -79,10 +80,10 @@ func _process(_delta: float) -> void:
 			build_zone.show_highlight()
 			build_zone.current_gate = null
 			return
-		
+
 		if hold_timer.time_left:
 			pressed()
-		
+
 		hold_timer.stop()
 
 
@@ -120,8 +121,8 @@ func delete_connection(connection: LineConnection) -> void:
 func _on_hold_timer_timeout() -> void:
 	if build_zone.current_gate:
 		return
-	
+
 	if hold_start_pos.distance_to(owner.get_global_mouse_position()) > 0.1:
 		return
-	
+
 	held_down()

@@ -24,11 +24,10 @@ var connected_lines: Array[ConnectionLine]
 
 func _ready() -> void:
 	update_direction()
-	
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	line_connection_area.mouse_entered.connect(buildzone._on_line_connection_mouse_entered.bind(self))
-	line_connection_area.mouse_exited.connect(buildzone._on_line_connection_mouse_exited.bind(self))
-	
+
+	line_connection_area.mouse_entered.connect(Global.buildzone._on_line_connection_mouse_entered.bind(self))
+	line_connection_area.mouse_exited.connect(Global.buildzone._on_line_connection_mouse_exited.bind(self))
+
 	Global.preview_changed.connect(_on_preview_changed)
 	if Global.is_preview:
 		hide()
@@ -45,7 +44,7 @@ func update_direction() -> void:
 func update_lines() -> void:
 	for i: ConnectionLine in connected_lines:
 		i.upate_line()
-	
+
 	set_marker()
 
 
@@ -53,7 +52,7 @@ func delete_lines() -> void:
 	var lines: Array[ConnectionLine] = connected_lines.duplicate()
 	for i: ConnectionLine in lines:
 		i.delete()
-	
+
 	set_marker()
 
 
