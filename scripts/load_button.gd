@@ -10,8 +10,7 @@ func _ready() -> void:
 
 
 func _on_pressed() -> void:
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	if buildzone.logic_gate_group.get_child_count() != 0:
+	if SaveManager.has_objects_to_save():
 		Global.notif.show_notifcation("Deleting", "If you load a file all your current work will be deleted. Are you sure?")
 		Global.notif.show_option_1("Yes", true, load_file)
 		Global.notif.show_option_2("No")
@@ -23,8 +22,7 @@ func load_file() -> void:
 	if OS.get_name() == "Web":
 		file_access_web.open(".json")
 	else:
-		DisplayServer.file_dialog_show("Load file", 
-		"res://local save files/", "", 
+		DisplayServer.file_dialog_show("Load file", "res://local save files/", "",
 		false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILE, ["*.json"], loaded_file_app)
 
 
@@ -46,8 +44,7 @@ func _on_progress(current_bytes: int, total_bytes: int) -> void:
 
 func _on_file_loaded_web(file_name: String, _type: String, base64_data: String) -> void:
 	Global.notif.hide_notifcation()
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	var error: SaveManager.LOAD_ERROR = await buildzone.save_manager.load_file(Marshalls.base64_to_utf8(base64_data))
+	var error: SaveManager.LOAD_ERROR = await SaveManager.load_file(Marshalls.base64_to_utf8(base64_data))
 	if error == SaveManager.LOAD_ERROR.load_completed:
 		Global.loaded_file_name = file_name
 	set_notification(error)
@@ -56,13 +53,12 @@ func _on_file_loaded_web(file_name: String, _type: String, base64_data: String) 
 func loaded_file_app(status: bool, selected_paths: PackedStringArray, _selected_filter_index: int) -> void:
 	if status:
 		var path: String = selected_paths[0]
-		
-		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		var error: SaveManager.LOAD_ERROR = await buildzone.save_manager.load_from_disk(path)
+
+		var error: SaveManager.LOAD_ERROR = await SaveManager.load_from_disk(path)
 		if error == SaveManager.LOAD_ERROR.load_completed:
 			Global.loaded_file_name = path.get_file()
 			Global.loaded_file_path = path.get_base_dir()
-			
+
 		set_notification(error)
 
 
@@ -84,5 +80,5 @@ func set_notification(error: SaveManager.LOAD_ERROR) -> void:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] JSON parse error")
 		SaveManager.LOAD_ERROR.invalid_file:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] Invalid Json file")
-	
+
 	Global.notif.show_option_1("Ok")

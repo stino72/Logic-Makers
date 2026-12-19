@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 func _on_toggled(_toggled_on: bool) -> void:
 	if OS.get_name() != "Web":
 		return
-	
+
 	line_edit.text = Global.loaded_file_name
 	is_file_name_valid(line_edit.text)
 
@@ -34,14 +34,13 @@ func _on_toggled(_toggled_on: bool) -> void:
 func _on_save_button_pressed() -> void:
 	if OS.get_name() != "Web":
 		return
-	
+
 	if is_file_name_valid(line_edit.text):
-		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		var error: SaveManager.SAVE_ERROR = buildzone.save_manager.save_to_web(line_edit.text)
+		var error: SaveManager.SAVE_ERROR = SaveManager.save_to_web(line_edit.text)
 		if error == SaveManager.SAVE_ERROR.save_completed:
 			button_pressed = false
 			Global.loaded_file_name = line_edit.text
-		
+
 		set_notification(error)
 
 
@@ -59,18 +58,17 @@ func is_file_name_valid(file_name: String) -> bool:
 		info_label.text = EMPTY_FILE_NAME_MESSAGE
 		save_button.disabled = true
 		return false
-	
+
 	if not file_name.is_valid_filename():
 		info_label.text = INVALID_CHAR_MESSAGE
 		save_button.disabled = true
 		return false
-	
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	if not buildzone.save_manager.has_objects_to_save():
+
+	if not SaveManager.has_objects_to_save():
 		info_label.text = NOTHING_TO_SAVE_MESSAGE
 		save_button.disabled = true
 		return false
-	
+
 	info_label.text = VALID_FILE_NAME
 	save_button.disabled = false
 	return true
@@ -79,15 +77,14 @@ func is_file_name_valid(file_name: String) -> bool:
 func _on_pressed() -> void:
 	if OS.get_name() == "Web":
 		return
-	
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	if not buildzone.save_manager.has_objects_to_save():
+
+	if not SaveManager.has_objects_to_save():
 		Global.notif.show_notifcation("Save", "[b]Save Failed: [/b] Nothing to save")
 		Global.notif.show_option_1("Ok")
 		return
-	
-	DisplayServer.file_dialog_show("Load file", 
-	Global.loaded_file_path, Global.loaded_file_name, 
+
+	DisplayServer.file_dialog_show("Load file",
+	Global.loaded_file_path, Global.loaded_file_name,
 	false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE, ["*.json"], saved_file)
 
 
@@ -96,13 +93,12 @@ func saved_file(status: bool, selected_paths: PackedStringArray, _selected_filte
 		var path: String = selected_paths[0]
 		if not path.ends_with(".json"):
 			path += ".json"
-		
-		var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-		var error: SaveManager.SAVE_ERROR = buildzone.save_manager.save_to_disk(path)
+
+		var error: SaveManager.SAVE_ERROR = SaveManager.save_to_disk(path)
 		if error == SaveManager.SAVE_ERROR.save_completed:
 			Global.loaded_file_name = path.get_file()
 			Global.loaded_file_path = path.get_base_dir()
-		
+
 		set_notification(error)
 
 
@@ -116,7 +112,7 @@ func set_notification(error: SaveManager.SAVE_ERROR) -> void:
 			Global.notif.show_notifcation("Save", "[b]Save Failed:[/b] Store file error")
 		SaveManager.SAVE_ERROR.nothing_to_save:
 			Global.notif.show_notifcation("Save", "[b]Save Failed:[/b] Nothing to save")
-	
+
 	Global.notif.show_option_1("Ok")
 
 

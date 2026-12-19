@@ -1,0 +1,20 @@
+extends Node
+
+
+func _ready() -> void:
+	if OS.get_name() == "Web":
+		load_save_web()
+
+
+func load_save_web() -> void:
+	var input: String = JavaScriptBridge.eval("window.location.search", true)
+
+	input = input.lstrip("?")
+	input = input.replace("%22", "\"")
+	input = input.replace("%20", " ")
+
+	if input == null or input == "":
+		return
+
+	await get_tree().process_frame
+	SaveManager.load_file(input)

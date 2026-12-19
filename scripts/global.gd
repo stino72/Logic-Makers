@@ -12,6 +12,8 @@ var is_editing_text: bool = false
 var loaded_file_path: String = "res://local save files/"
 var loaded_file_name: String = "Logic.json"
 
+var buildzone: BuildZone = null
+
 var notif: Notifcation = null
 
 var is_mobile = false
@@ -31,21 +33,21 @@ func set_preview(state: bool) -> void:
 
 func add_extension(file_name: String, extension: String) -> String:
 	var e: String = file_name.get_extension()
-	
+
 	if e == extension:
 		return file_name
 	elif e:
 		return file_name.replace(e, extension)
-	
+
 	if not file_name.ends_with("."):
 		file_name += "."
-	
+
 	file_name += extension
-	
+
 	return file_name
 
 
 func clamp_caret(caret_colum: int, file_name: String) -> int:
 	var l: int = file_name.get_extension().length() + 1
-	
+
 	return clampi(caret_colum, 0, file_name.length() - l)

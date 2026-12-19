@@ -47,7 +47,7 @@ func _on_save_button_pressed() -> void:
 	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
 	if not is_file_name_valid(selected_name):
 		return
-	
+
 	if OS.get_name() == "Web":
 		buildzone.image_export_manager.export_image_web(selected_name)
 	else:
@@ -57,14 +57,14 @@ func _on_save_button_pressed() -> void:
 func _on_location_button_pressed() -> void:
 	if OS.get_name() == "Web":
 		return
-	
+
 	var path: String
 	if not selected_path:
 		path = OS.get_system_dir(OS.SYSTEM_DIR_PICTURES) + "/Logic diagram.png"
 	else:
 		path = selected_path + "/" + selected_name
-	
-	DisplayServer.file_dialog_show("Export Image", path.get_base_dir(), path.get_file(), 
+
+	DisplayServer.file_dialog_show("Export Image", path.get_base_dir(), path.get_file(),
 	false, DisplayServer.FILE_DIALOG_MODE_SAVE_FILE, ["*.png"], set_file_location)
 
 
@@ -82,18 +82,17 @@ func is_file_name_valid(file_name: String) -> bool:
 		info_label.text = EMPTY_FILE_NAME_MESSAGE
 		export_button.disabled = true
 		return false
-	
+
 	if not file_name.is_valid_filename():
 		info_label.text = INVALID_CHAR_MESSAGE
 		export_button.disabled = true
 		return false
-	
-	var buildzone: BuildZone = get_tree().get_nodes_in_group("build zone")[0]
-	if not buildzone.save_manager.has_objects_to_save():
+
+	if not SaveManager.has_objects_to_save():
 		info_label.text = NOTHING_TO_SAVE_MESSAGE
 		export_button.disabled = true
 		return false
-	
+
 	info_label.text = VALID_FILE_NAME
 	export_button.disabled = false
 	return true

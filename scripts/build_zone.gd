@@ -25,26 +25,26 @@ var show_preview: bool = false
 @onready var logic_gate_group: Node2D = $"logic gate group"
 @onready var connection_line_group: Node2D = $"connection line group"
 
-@onready var save_manager: SaveManager = $"save manager"
 @onready var image_export_manager: ImageExportManager = $"image export manager"
 
 func _ready() -> void:
 	highlight.hide()
 	connection_highlight.hide()
 	Global.preview_changed.connect(_on_preview_changed)
+	Global.buildzone = self
 
 
 func _on_preview_changed(perview: bool) -> void:
 	if perview:
 		highlight.hide()
 		connection_highlight.hide()
-		
+
 		menus.close_all()
-		
+
 		if current_gate:
 			current_gate.delete()
 			current_gate = null
-		
+
 		if line_start:
 			line_start = null
 			preview_arrow.hide()
@@ -62,17 +62,17 @@ func new_gate(data: LogicGateData) -> void:
 func _process(_delta: float) -> void:
 	if Global.is_preview or Global.is_mobile:
 		return
-	
+
 	if line_start and Input.is_action_just_pressed("delete"):
 		line_start = null
 		preview_arrow.hide()
 		return
-	
+
 	if Input.is_action_just_pressed("new gate") and current_gate == null and not line_start and not Global.is_editing_text:
 		highlight.hide()
 		block_menu.toggle_menu()
 		return
-	
+
 	if (over_lapping_gate or current_gate) and not line_start:
 		gate_edit()
 	elif over_lapping_connection:
@@ -81,42 +81,42 @@ func _process(_delta: float) -> void:
 
 func gate_edit() -> void:
 	connection_highlight.hide()
-	
+
 	if current_gate == null and over_lapping_gate:
-		
+
 		if Input.is_action_just_pressed("delete"):
 			block_edit_menu.toggle_menu(over_lapping_gate)
 			return
-		
+
 		if Input.is_action_just_pressed("move") and not Global.is_editing_text:
 			over_lapping_gate.pick_up()
 			highlight.hide()
 			current_gate = over_lapping_gate
 			menus.close_all()
-		
+
 		if Input.is_action_just_pressed("delete gate"):
 			over_lapping_gate.delete()
 			highlight.hide()
 			over_lapping_gate = null
 			menus.close_all()
-		
+
 		if Input.is_action_just_pressed("toggle configurator") and over_lapping_gate.has_configurator:
 			over_lapping_gate.show_configurator = !over_lapping_gate.show_configurator
 			menus.close_all()
-		
+
 		if (Input.is_action_just_pressed("rotate left") or Input.is_action_just_pressed("rotate right")) and over_lapping_gate.can_rotate:
 			var rot: int = over_lapping_gate.rot + roundi(Input.get_axis("rotate left", "rotate right"))
 			rot = wrapi(rot, 0, 4)
 			over_lapping_gate.rotate_gate(rot)
 			show_highlight()
-		
+
 	if not current_gate:
 		return
-	
+
 	if Input.is_action_just_pressed("delete"):
 		current_gate.delete()
 		current_gate = null
-	
+
 	if Input.is_action_just_pressed("place") and not current_gate.is_overlaping():
 		current_gate.place()
 		over_lapping_gate = current_gate
@@ -127,7 +127,7 @@ func gate_edit() -> void:
 func show_highlight() -> void:
 	if line_start or Global.is_preview:
 		return
-	
+
 	highlight.position = over_lapping_gate.position - over_lapping_gate.texture.get_size() * 0.5 + over_lapping_gate.offset
 	highlight.rotation = over_lapping_gate.rotation
 	highlight.size = over_lapping_gate.texture.get_size()
@@ -140,14 +140,14 @@ func connection_edit() -> void:
 		return
 	if line_start and (not is_valid_end(over_lapping_connection) or line_start.owner == over_lapping_connection.owner):
 		return
-	
+
 	connection_highlight.global_position = over_lapping_connection.global_position - Vector2(19.2, 19.2)
 	connection_highlight.show()
-	
+
 	if Input.is_action_just_pressed("place"):
 		place_line(over_lapping_connection)
 		return
-	
+
 	if Input.is_action_just_pressed("delete"):
 		var size: int = over_lapping_connection.connected_lines.size()
 		if size > 0:
@@ -158,14 +158,14 @@ func place_line(conncetion: LineConnection) -> void:
 	if line_start == null:
 		if not is_valid_start(conncetion):
 			return
-		
+
 		line_start = conncetion
 		show_preview_arrow(conncetion.start_point.global_position, conncetion.global_rotation, conncetion.owner.gate_color)
-	
+
 	if line_start.owner != conncetion.owner:
 		if not is_valid_end(conncetion):
 			return
-		
+
 		var line: ConnectionLine = CONNECTION_LINE.instantiate()
 		connection_line_group.add_child(line, true)
 		line.create_line(line_start, conncetion)
@@ -174,12 +174,12 @@ func place_line(conncetion: LineConnection) -> void:
 
 
 func is_valid_start(conncetion: LineConnection) -> bool:
-	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or 
+	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or
 	conncetion.connection_mode == LineConnection.CONNECTION_MODE.only_output)
 
 
 func is_valid_end(conncetion: LineConnection) -> bool:
-	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or 
+	return (conncetion.connection_mode == LineConnection.CONNECTION_MODE.input_and_output or
 	conncetion.connection_mode == LineConnection.CONNECTION_MODE.only_input)
 
 
@@ -187,21 +187,21 @@ func clear() -> void:
 	if current_gate:
 		current_gate.delete()
 		current_gate = null
-	
+
 	if over_lapping_gate:
 		over_lapping_gate = null
-		
+
 	highlight.hide()
-	
+
 	if over_lapping_connection:
 		over_lapping_connection = null
-		
+
 	connection_highlight.hide()
-	
+
 	preview_arrow.hide()
-	
+
 	menus.close_all()
-	
+
 	for i: Node in logic_gate_group.get_children():
 		if i is LogicGate:
 			i.delete()
@@ -241,7 +241,7 @@ func _on_line_connection_mouse_entered(connection: LineConnection) -> void:
 func _on_line_connection_mouse_exited(connection: LineConnection) -> void:
 	if Global.is_mobile:
 		return
-	
+
 	if over_lapping_connection == connection:
 		over_lapping_connection = null
 		connection_highlight.hide()
