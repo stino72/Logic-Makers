@@ -16,5 +16,7 @@ func load_save_web() -> void:
 	if input == null or input == "":
 		return
 
+	input = SaveManager.json_decompress(input)
+
 	await get_tree().process_frame
 	SaveManager.load_file(input)

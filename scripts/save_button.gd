@@ -5,11 +5,15 @@ const INVALID_CHAR_MESSAGE = "File name has invalid characters"
 const NOTHING_TO_SAVE_MESSAGE = "Nothing to Save"
 const VALID_FILE_NAME = "File name is valid"
 
+const URL = "logicmakers.stino72.nl/?"
+
 var last_text_mobile: String = ""
+var share_link = URL
 
 @onready var line_edit: LineEdit = $"menu/save button/VBoxContainer/LineEdit"
 @onready var info_label: Label = $"menu/save button/VBoxContainer/info label"
 @onready var save_button: Button = $"menu/save button/VBoxContainer/save button"
+@onready var share_link_line: LineEdit = $"menu/save button/VBoxContainer/share link"
 
 func _ready() -> void:
 	toggle_mode = true if OS.get_name() == "Web" else false
@@ -23,12 +27,24 @@ func _process(_delta: float) -> void:
 			last_text_mobile = line_edit.text
 
 
-func _on_toggled(_toggled_on: bool) -> void:
-	if OS.get_name() != "Web":
+func _on_toggled(toggled_on: bool) -> void:
+	if OS.get_name() != "Web" or toggled_on == false:
 		return
 
 	line_edit.text = Global.loaded_file_name
 	is_file_name_valid(line_edit.text)
+
+	if SaveManager.has_objects_to_save():
+		var save: String = SaveManager.generate_save_file()
+		save = SaveManager.json_compress(save)
+		save = save.replace(" ", "%20")
+
+		share_link = URL + save
+	else:
+		share_link = URL
+
+	share_link_line.text = share_link
+
 
 
 func _on_save_button_pressed() -> void:
@@ -131,3 +147,7 @@ func _on_line_edit_focus_entered() -> void:
 	if Global.is_mobile:
 		line_edit.caret_force_displayed = true
 		line_edit.caret_column = line_edit.text.length() - 5
+
+
+func _on_share_link_text_changed(_new_text: String) -> void:
+	share_link_line.text = share_link

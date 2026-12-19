@@ -142,8 +142,8 @@ func generate_save_file() -> String:
 func save_logic_gate(gate: LogicGate) -> Dictionary[String, Variant]:
 	return {
 		"n" = gate.name,
-		"x" = floorf(gate.position.x / 128),
-		"y" = floorf(gate.position.y / 128),
+		"x" = int(floorf(gate.position.x / 128)),
+		"y" = int(floorf(gate.position.y / 128)),
 		"c" = Colors.TRAILMAKERS_COLORS.find(gate.gate_color),
 		"d" = FILES.find(gate.logic_gate_data.resource_path.replace("res://resources/logic block data/", "")),
 		"r" = gate.rot,
@@ -395,3 +395,60 @@ func load_connection_line(data: Dictionary, _version: int) -> void:
 	line.create_line(Global.buildzone.logic_gate_group.get_node(data["s"]), Global.buildzone.logic_gate_group.get_node(data["e"]))
 	pass
 #endregion
+
+
+func json_compress(json: String) -> String:
+	json = json.substr(1, json.length() - 3
+)
+
+	var regex := RegEx.new()
+	regex.compile('"(.)":')
+	json = regex.sub(json, "$1", true)
+
+	json = json.replace(".0,", ",")
+
+	regex.compile('},{(?=(?:[^"]*"[^"]*")*[^"]*$)')
+	json = regex.sub(json, ";", true)
+
+	json = json.replace("/g/t", "@")
+	json = json.replace("/g/r", "~")
+	json = json.replace("/g/b", "$")
+	json = json.replace("/g/l", "`")
+
+	regex.compile(',([a-z])(?=(?:[^"]*"[^"]*")*[^"]*$)')
+
+	var out: String = ""
+	var last: int = 0
+	for f in regex.search_all(json):
+		out += json.substr(last, f.get_start() - last)
+		out += f.get_string(1).to_upper()
+		last = f.get_end()
+
+	return out + json.substr(last)
+
+
+func json_decompress(json: String) -> String:
+	var regex := RegEx.new()
+	regex.compile('([A-Z])(?=(?:[^"]*"[^"]*")*[^"]*$)')
+
+	var out: String = ""
+	var last: int = 0
+	for f in regex.search_all(json):
+		out += json.substr(last, f.get_start() - last)
+		out += "," + f.get_string(1).to_lower()
+		last = f.get_end()
+
+	json = out + json.substr(last)
+
+	json = json.replace("`", "/g/l")
+	json = json.replace("$", "/g/b")
+	json = json.replace("~", "/g/r")
+	json = json.replace("@", "/g/t")
+
+	regex.compile(';(?=(?:[^"]*"[^"]*")*[^"]*$)')
+	json = regex.sub(json, "},{", true)
+
+	regex.compile('([a-z])(?=(?:[^"]*"[^"]*")*[^"]*$)')
+	json = regex.sub(json, '"$1":', true)
+
+	return "{" + json + "]}"

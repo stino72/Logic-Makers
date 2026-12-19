@@ -117,13 +117,12 @@ menu = NodePath("menu")
 close_button = NodePath("menu/close button")
 
 [node name="menu" type="NinePatchRect" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_right = 232.0
-offset_bottom = 160.0
+offset_bottom = 234.0
 grow_vertical = 0
 mouse_filter = 0
 texture = ExtResource("1_v80eg")
@@ -240,6 +239,27 @@ layout_mode = 2
 mouse_filter = 1
 text = "some thing some thing usefull"
 
+[node name="TextureRect2" type="TextureRect" parent="menu/save button/VBoxContainer"]
+material = SubResource("ShaderMaterial_ouwjl")
+layout_mode = 2
+texture = ExtResource("9_gakur")
+
+[node name="Label2" type="Label" parent="menu/save button/VBoxContainer"]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("2_1piqi")
+text = "Share Link:"
+vertical_alignment = 2
+
+[node name="share link" type="LineEdit" parent="menu/save button/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.99215686, 0.7607843, 0.25882354, 1)
+text = "logicmakers.stino72.nl/?"
+select_all_on_focus = true
+caret_blink = true
+
 [node name="select" parent="." instance=ExtResource("8_m0p6f")]
 layout_mode = 1
 anchors_preset = 15
@@ -295,5 +315,6 @@ vertical_alignment = 1
 [connection signal="text_changed" from="menu/save button/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="menu/save button/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="menu/save button/VBoxContainer/save button" to="." method="_on_save_button_pressed"]
+[connection signal="text_changed" from="menu/save button/VBoxContainer/share link" to="." method="_on_share_link_text_changed"]
 
 [editable path="select"]
