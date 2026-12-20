@@ -5,7 +5,7 @@ const INVALID_CHAR_MESSAGE = "File name has invalid characters"
 const NOTHING_TO_SAVE_MESSAGE = "Nothing to Save"
 const VALID_FILE_NAME = "File name is valid"
 
-const URL = "logicmakers.stino72.nl/?"
+const URL = "https://logicmakers.stino72.nl/?"
 
 var last_text_mobile: String = ""
 var share_link = URL
