@@ -19,4 +19,9 @@ func load_save_web() -> void:
 	input = SaveManager.json_decompress(input)
 
 	await get_tree().process_frame
-	SaveManager.load_file(input)
+	var error = await SaveManager.load_file(input)
+
+	if error == SaveManager.LOAD_ERROR.load_completed:
+		return
+
+	Global.buildzone.ui.load_button.set_notification(error, true)

@@ -3,6 +3,7 @@ extends CanvasLayer
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var control: Control = $Control
+@onready var load_button: LoadButton = $"Control/HBoxContainer/load button"
 
 func _ready() -> void:
 	#Global.preview_changed.connect(_on_preview_changed)

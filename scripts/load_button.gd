@@ -1,3 +1,4 @@
+class_name LoadButton
 extends QuickBarButton
 
 var file_access_web: FileAccessWeb = FileAccessWeb.new()
@@ -62,7 +63,7 @@ func loaded_file_app(status: bool, selected_paths: PackedStringArray, _selected_
 		set_notification(error)
 
 
-func set_notification(error: SaveManager.LOAD_ERROR) -> void:
+func set_notification(error: SaveManager.LOAD_ERROR, launch_arg: bool = false) -> void:
 	match error:
 		SaveManager.LOAD_ERROR.load_completed:
 			Global.notif.show_notifcation("Load", "Loading completed")
@@ -76,8 +77,10 @@ func set_notification(error: SaveManager.LOAD_ERROR) -> void:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] Gates left in build mode")
 		SaveManager.LOAD_ERROR.connections_left:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] Connections left in build mode")
-		SaveManager.LOAD_ERROR.parse_error:
+		SaveManager.LOAD_ERROR.parse_error when launch_arg == false:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] JSON parse error")
+		SaveManager.LOAD_ERROR.parse_error when launch_arg == true:
+			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] JSON parse error\nDiscord sometimes truncates the links on embeds, Try clicking the actual link.")
 		SaveManager.LOAD_ERROR.invalid_file:
 			Global.notif.show_notifcation("Load", "[b]Load Failed:[/b] Invalid Json file")
 
