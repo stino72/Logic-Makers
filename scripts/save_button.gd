@@ -151,3 +151,7 @@ func _on_line_edit_focus_entered() -> void:
 
 func _on_share_link_text_changed(_new_text: String) -> void:
 	share_link_line.text = share_link
+
+
+func _on_copy_button_pressed() -> void:
+	DisplayServer.clipboard_set(share_link)
